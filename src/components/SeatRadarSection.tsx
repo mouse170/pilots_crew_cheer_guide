@@ -379,9 +379,10 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                 {t('legendRed')} ({trafficCounts.red})
               </span>
             </div>
-            <span className="tabular-nums text-[#93a7cb]">
-              {activeGear.shortLabel} · ≤{activeGear.greenMaxMeters}m / ≤
-              {activeGear.yellowMaxMeters}m
+            <span className="text-[#ff8a3d] font-medium">
+              {lang === 'ko'
+                ? '지도 구역을 클릭해 좌석 선택'
+                : '點擊圖面分區即可切換座位'}
             </span>
           </div>
 
@@ -599,7 +600,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                       <path
                         d={zone.svgShape}
                         fill={isSelected ? '#f36f21' : baseFill}
-                        fillOpacity={isSelected ? 0.36 : 0.85}
+                        fillOpacity={isSelected ? 0.42 : 0.85}
                         stroke={
                           isSelected
                             ? '#ff8a3d'
@@ -607,7 +608,8 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                               ? 'rgba(243,111,33,0.42)'
                               : 'rgba(148,163,184,0.28)'
                         }
-                        strokeWidth={isSelected ? 2.8 : 1.2}
+                        strokeWidth={isSelected ? 3 : 1.2}
+                        className="hover:fill-[#f36f21] hover:fill-opacity-30 ui-transition"
                       />
                       <text
                         x={zone.svgLabelPos.x}
@@ -684,18 +686,36 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                   <circle
                     cx={userSvg.x}
                     cy={userSvg.y}
-                    r="11"
+                    r="12"
                     fill="#f36f21"
-                    fillOpacity="0.3"
+                    fillOpacity="0.32"
                   />
                   <circle
                     cx={userSvg.x}
                     cy={userSvg.y}
-                    r="6"
+                    r="6.5"
                     fill="#ff8a3d"
                     stroke="#ffffff"
                     strokeWidth="2"
                   />
+                  <rect
+                    x={userSvg.x - 16}
+                    y={userSvg.y - 25}
+                    width="32"
+                    height="14"
+                    rx="4"
+                    fill="#f36f21"
+                  />
+                  <text
+                    x={userSvg.x}
+                    y={userSvg.y - 15}
+                    textAnchor="middle"
+                    fill="#ffffff"
+                    fontSize="9.5"
+                    fontWeight="700"
+                  >
+                    {lang === 'ko' ? '내 자리' : '我的座位'}
+                  </text>
                 </g>
 
                 {/* First-Half Cheerleader Avatar Pins with Live Traffic-Light Rings */}
@@ -777,9 +797,102 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
         <div className="flex flex-col gap-5 lg:col-span-5">
           {/* Active Zone Fine-Tuner */}
           <div className="rounded-2xl border border-white/10 bg-[#0f1c38] p-5">
-            <div className="flex items-start justify-between gap-3">
+            <div>
+              <label
+                htmlFor="seat-zone-select"
+                className="block text-xs font-medium text-[#93a7cb]"
+              >
+                {lang === 'ko' ? '내 좌석 구역 선택' : '選擇我的座位區域'}
+              </label>
+              <select
+                id="seat-zone-select"
+                value={seatSelection.zoneId}
+                onChange={(e) =>
+                  handleSelectZone(e.target.value as AudienceZoneId)
+                }
+                className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#081126] px-3.5 py-2.5 text-sm font-semibold text-[#f4f7fc] focus:border-[#f36f21] focus:outline-none ui-transition"
+              >
+                <optgroup
+                  label={
+                    lang === 'ko'
+                      ? '북측 오렌지존 (R–L)'
+                      : '北側橙客席（R–L）'
+                  }
+                >
+                  {AUDIENCE_ZONES.filter((z) => z.group === 'north_orange').map(
+                    (z) => (
+                      <option key={z.id} value={z.id}>
+                        {lang === 'ko' ? z.labelKo : z.labelZh}
+                      </option>
+                    )
+                  )}
+                </optgroup>
+                <optgroup
+                  label={
+                    lang === 'ko'
+                      ? '남측 1F 곡면 스탠드 (I–C)'
+                      : '南側 1F 弧形看台（I–C）'
+                  }
+                >
+                  {AUDIENCE_ZONES.filter((z) => z.group === 'south_1f').map(
+                    (z) => (
+                      <option key={z.id} value={z.id}>
+                        {lang === 'ko' ? z.labelKo : z.labelZh}
+                      </option>
+                    )
+                  )}
+                </optgroup>
+                <optgroup
+                  label={
+                    lang === 'ko'
+                      ? '코트사이드 (마하석 · VIP · 런웨이)'
+                      : '場邊席（馬赫席 · VIP · 跑道席）'
+                  }
+                >
+                  {AUDIENCE_ZONES.filter((z) => z.group === 'courtside').map(
+                    (z) => (
+                      <option key={z.id} value={z.id}>
+                        {lang === 'ko' ? z.labelKo : z.labelZh}
+                      </option>
+                    )
+                  )}
+                </optgroup>
+                <optgroup
+                  label={
+                    lang === 'ko'
+                      ? '동/서측 (K · T · 플라이어석)'
+                      : '東西側看台（K · T · 飛人席）'
+                  }
+                >
+                  {AUDIENCE_ZONES.filter((z) => z.group === 'side_stand').map(
+                    (z) => (
+                      <option key={z.id} value={z.id}>
+                        {lang === 'ko' ? z.labelKo : z.labelZh}
+                      </option>
+                    )
+                  )}
+                </optgroup>
+                <optgroup
+                  label={
+                    lang === 'ko'
+                      ? '2F 타워석 (자유석)'
+                      : '2F 塔台席（自由入座）'
+                  }
+                >
+                  {AUDIENCE_ZONES.filter((z) => z.group === 'upper_2f').map(
+                    (z) => (
+                      <option key={z.id} value={z.id}>
+                        {lang === 'ko' ? z.labelKo : z.labelZh}
+                      </option>
+                    )
+                  )}
+                </optgroup>
+              </select>
+            </div>
+
+            <div className="mt-4 flex items-start justify-between gap-3 border-t border-white/8 pt-3.5">
               <div>
-                <h3 className="font-display text-lg font-bold text-[#f4f7fc]">
+                <h3 className="font-display text-base font-bold text-[#f4f7fc]">
                   {lang === 'ko'
                     ? seatPoint.zone.labelKo
                     : seatPoint.zone.labelZh}
@@ -791,8 +904,8 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                 </p>
               </div>
               <span className="shrink-0 font-display text-sm font-bold text-[#ff8a3d] tabular-nums">
-                {seatSelection.row} {t('rowUnit')} · {t('estSeatLabel')}{' '}
-                {seatPoint.estimatedSeatNumber} {t('seatUnit')}
+                {seatSelection.row} {t('rowUnit')} · {seatPoint.estimatedSeatNumber}{' '}
+                {t('seatUnit')}
               </span>
             </div>
 
@@ -828,15 +941,35 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
               />
             </div>
 
-            {/* Lateral Position Control */}
+            {/* Lateral Position & Exact Seat Number Control */}
             <div className="mt-4">
               <div className="flex items-center justify-between text-xs text-[#c4d1e8]">
-                <span className="font-medium">{t('lateralLabel')}</span>
-                <span className="tabular-nums text-[#93a7cb]">
-                  1–{seatPoint.zone.seatCountPerRow} {t('seatUnit')}
+                <label htmlFor="seat-num-slider" className="font-medium">
+                  {t('lateralLabel')}（1–{seatPoint.zone.seatCountPerRow}{' '}
+                  {t('seatUnit')}）
+                </label>
+                <span className="tabular-nums font-semibold text-[#f4f7fc]">
+                  {seatPoint.estimatedSeatNumber} {t('seatUnit')}
                 </span>
               </div>
-              <div className="mt-2 grid grid-cols-3 gap-1.5 rounded-xl bg-[#081126] p-1 text-xs font-medium">
+              <input
+                id="seat-num-slider"
+                type="range"
+                min={1}
+                max={seatPoint.zone.seatCountPerRow}
+                value={seatPoint.estimatedSeatNumber}
+                onChange={(e) => {
+                  const num = Number(e.target.value);
+                  const max = Math.max(2, seatPoint.zone.seatCountPerRow);
+                  const ratio = ((num - 1) / (max - 1)) * 2 - 1;
+                  onSeatSelectionChange({
+                    ...seatSelection,
+                    seatRatio: ratio,
+                  });
+                }}
+                className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#1c2e57] accent-[#f36f21]"
+              />
+              <div className="mt-2.5 grid grid-cols-3 gap-1.5 rounded-xl bg-[#081126] p-1 text-xs font-medium">
                 {[
                   { label: t('lateralLeft'), val: -0.75 },
                   { label: t('lateralCenter'), val: 0 },
