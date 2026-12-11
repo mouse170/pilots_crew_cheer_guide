@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import type { CheerStationZoneId } from '../data/arena';
-import type { PilotsCrewMember } from '../data/members';
+import { getZodiacSign, type PilotsCrewMember } from '../data/members';
 import { useLanguage } from '../i18n/LanguageContext';
 import { MemberPortrait } from './MemberPortrait';
 import { MEMBER_EXTRAS } from '../data/memberExtras';
@@ -36,6 +36,7 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
   if (!member) return null;
 
   const isBirthdayMonth = member.birthMonth === new Date().getMonth() + 1;
+  const zodiac = getZodiacSign(member.birthMonth, member.birthDay);
 
   return (
     <div
@@ -46,14 +47,14 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/12 bg-[#0f1c38] shadow-[0_24px_64px_rgba(0,0,0,0.6)]"
+        className="relative max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-2xl border border-white/12 bg-[#0f1c38] p-5 shadow-[0_24px_64px_rgba(0,0,0,0.6)] sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label={t('modalClose')}
-          className="absolute top-3.5 right-3.5 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[#081126]/80 text-[#c4d1e8] hover:bg-[#f36f21] hover:text-white ui-transition cursor-pointer"
+          className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[#081126]/80 text-[#c4d1e8] hover:bg-[#f36f21] hover:text-white ui-transition cursor-pointer"
         >
           <svg
             className="h-5 w-5"
@@ -70,26 +71,25 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
           </svg>
         </button>
 
-        <div className="grid grid-cols-1 sm:grid-cols-12">
-          <div className="relative aspect-[4/5] sm:col-span-5 sm:aspect-auto bg-[#081126]">
-            <MemberPortrait
-              member={member}
-              variant="portrait"
-              priority
-              className="h-full w-full"
-            />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0f1c38] to-transparent sm:hidden" />
-          </div>
-
-          <div className="flex flex-col justify-between p-5 sm:col-span-7 sm:p-6">
-            <div>
-              <div className="flex items-baseline gap-2.5">
-                <span className="font-display text-2xl font-bold text-[#ff8a3d] tabular-nums">
+        <div>
+          {/* Compact crisp avatar header (prevents upscaling artifacts) */}
+          <div className="flex items-center gap-4 pr-10">
+            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-[#081126] ring-2 ring-[#f36f21]/70 sm:h-24 sm:w-24">
+              <MemberPortrait
+                member={member}
+                variant="avatar"
+                priority
+                className="h-full w-full"
+              />
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-baseline gap-2">
+                <span className="font-display text-xl font-bold text-[#ff8a3d] tabular-nums sm:text-2xl">
                   #{member.number}
                 </span>
                 <h3
                   id="member-dialog-title"
-                  className="font-display text-2xl font-bold text-[#f4f7fc]"
+                  className="truncate font-display text-xl font-bold text-[#f4f7fc] sm:text-2xl"
                 >
                   {getMemberName(member)}
                 </h3>
@@ -101,95 +101,103 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
                   : `${member.nameEn ? `${member.nameEn} · ` : ''}${member.nameKo} · ${getCategoryLabel(member.category)}`}
               </p>
 
-              <p className="mt-4 text-sm leading-relaxed text-[#d7e2f4]">
-                {lang === 'ko' ? member.bioKo : member.bioZh}
-              </p>
-
-              {MEMBER_EXTRAS[member.id] && (
-                <div className="mt-4">
-                  <h4 className="text-xs font-semibold text-[#93a7cb]">
-                    {lang === 'ko' ? '경력 및 하이라이트' : '經歷與亮點'}
-                  </h4>
-                  <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-[#d7e2f4] marker:text-[#f36f21]">
-                    {(lang === 'ko'
-                      ? MEMBER_EXTRAS[member.id].ko
-                      : MEMBER_EXTRAS[member.id].zh
-                    ).map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
-                  <p className="mt-2 text-xs text-[#7388ad]">
-                    {lang === 'ko' ? '출처' : '資料來源'}：
-                    {MEMBER_EXTRAS[member.id].sources.join('、')}
-                  </p>
-                </div>
-              )}
-
-              <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-white/10 pt-4 text-sm">
-                <div>
-                  <dt className="text-xs text-[#93a7cb]">{t('modalJoinSeason')}</dt>
-                  <dd className="mt-0.5 font-medium text-[#f4f7fc] tabular-nums">
-                    {member.joinSeason}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-[#93a7cb]">{t('modalBirthday')}</dt>
-                  <dd className="mt-0.5 font-medium text-[#f4f7fc] tabular-nums">
-                    {member.birthday}
-                    {isBirthdayMonth && (
-                      <span className="ml-1.5 text-xs font-semibold text-[#ff8a3d]">
-                        · {t('birthdayBadge')}
-                      </span>
-                    )}
-                  </dd>
-                </div>
-                {(member.crossLeagueZh || member.crossLeagueKo) && (
-                  <div className="col-span-2">
-                    <dt className="text-xs text-[#93a7cb]">
-                      {t('modalCrossLeague')}
-                    </dt>
-                    <dd className="mt-0.5 font-medium text-[#f4f7fc]">
-                      {lang === 'ko' ? member.crossLeagueKo : member.crossLeagueZh}
-                    </dd>
-                  </div>
+              <p className="mt-1 text-xs font-medium text-[#c4d1e8] tabular-nums">
+                {zodiac.symbol} {lang === 'ko' ? zodiac.ko : zodiac.zh} ·{' '}
+                {member.birthday}
+                {isBirthdayMonth && (
+                  <span className="ml-1.5 font-semibold text-[#ff8a3d]">
+                    · {t('birthdayBadge')}
+                  </span>
                 )}
-                <div className="col-span-2">
-                  <dt className="text-xs text-[#93a7cb]">
-                    {t('modalCurrentStation')}
-                    {currentMatchLabel ? `（${currentMatchLabel}）` : ''}
-                  </dt>
-                  <dd className="mt-0.5 font-medium text-[#ff8a3d]">
-                    {currentStationZone
-                      ? `${currentStationZone} ${t('modalZoneSuffix')}`
-                      : t('modalNotAssigned')}
-                  </dd>
-                </div>
-              </dl>
+              </p>
             </div>
+          </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/10 pt-4">
-              <a
-                href={member.igUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#f36f21] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#ff8538] ui-transition"
-              >
-                <span>{t('openIg')}</span>
-                <span className="text-xs opacity-90">{member.igHandle}</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => onToggleFavorite(member.id)}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-sm font-medium ui-transition cursor-pointer ${
-                  isFavorite
-                    ? 'border-[#f36f21] bg-[#f36f21]/15 text-[#ff8a3d]'
-                    : 'border-white/15 bg-[#081126] text-[#c4d1e8] hover:border-white/30 hover:text-white'
-                }`}
-              >
-                <span>{isFavorite ? '♥' : '♡'}</span>
-                <span>{isFavorite ? t('favoriteRemove') : t('favoriteAdd')}</span>
-              </button>
+          <p className="mt-4 text-sm leading-relaxed text-[#d7e2f4]">
+            {lang === 'ko' ? member.bioKo : member.bioZh}
+          </p>
+
+          {MEMBER_EXTRAS[member.id] && (
+            <div className="mt-4 border-t border-white/10 pt-4">
+              <h4 className="text-xs font-semibold text-[#93a7cb]">
+                {lang === 'ko' ? '경력 및 하이라이트' : '經歷與亮點'}
+              </h4>
+              <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-[#d7e2f4] marker:text-[#f36f21]">
+                {(lang === 'ko'
+                  ? MEMBER_EXTRAS[member.id].ko
+                  : MEMBER_EXTRAS[member.id].zh
+                ).map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+              <p className="mt-2 text-xs text-[#7388ad]">
+                {lang === 'ko' ? '출처' : '資料來源'}：
+                {MEMBER_EXTRAS[member.id].sources.join('、')}
+              </p>
             </div>
+          )}
+
+          <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-white/10 pt-4 text-sm">
+            <div>
+              <dt className="text-xs text-[#93a7cb]">{t('modalJoinSeason')}</dt>
+              <dd className="mt-0.5 font-medium text-[#f4f7fc] tabular-nums">
+                {member.joinSeason}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-[#93a7cb]">
+                {lang === 'ko' ? '별자리 · 생일' : '星座 · 生日'}
+              </dt>
+              <dd className="mt-0.5 font-medium text-[#f4f7fc] tabular-nums">
+                {zodiac.symbol} {lang === 'ko' ? zodiac.ko : zodiac.zh}（
+                {member.birthday}）
+              </dd>
+            </div>
+            {(member.crossLeagueZh || member.crossLeagueKo) && (
+              <div className="col-span-2">
+                <dt className="text-xs text-[#93a7cb]">
+                  {t('modalCrossLeague')}
+                </dt>
+                <dd className="mt-0.5 font-medium text-[#f4f7fc]">
+                  {lang === 'ko' ? member.crossLeagueKo : member.crossLeagueZh}
+                </dd>
+              </div>
+            )}
+            <div className="col-span-2">
+              <dt className="text-xs text-[#93a7cb]">
+                {t('modalCurrentStation')}
+                {currentMatchLabel ? `（${currentMatchLabel}）` : ''}
+              </dt>
+              <dd className="mt-0.5 font-medium text-[#ff8a3d]">
+                {currentStationZone
+                  ? `${currentStationZone} ${t('modalZoneSuffix')}`
+                  : t('modalNotAssigned')}
+              </dd>
+            </div>
+          </dl>
+
+          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-white/10 pt-4">
+            <a
+              href={member.igUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#f36f21] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#ff8538] ui-transition"
+            >
+              <span>{t('openIg')}</span>
+              <span className="text-xs opacity-90">{member.igHandle}</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => onToggleFavorite(member.id)}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-sm font-medium ui-transition cursor-pointer ${
+                isFavorite
+                  ? 'border-[#f36f21] bg-[#f36f21]/15 text-[#ff8a3d]'
+                  : 'border-white/15 bg-[#081126] text-[#c4d1e8] hover:border-white/30 hover:text-white'
+              }`}
+            >
+              <span>{isFavorite ? '♥' : '♡'}</span>
+              <span>{isFavorite ? t('favoriteRemove') : t('favoriteAdd')}</span>
+            </button>
           </div>
         </div>
       </div>

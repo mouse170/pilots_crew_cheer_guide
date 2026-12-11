@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   MEMBERS,
+  getZodiacSign,
   type MemberCategory,
   type PilotsCrewMember,
 } from '../data/members';
@@ -186,6 +187,7 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
           {filteredMembers.map((member) => {
             const isFav = favoriteIds.includes(member.id);
             const isBday = member.birthMonth === currentMonth;
+            const zodiac = getZodiacSign(member.birthMonth, member.birthDay);
             const igId = member.igHandle.replace(/^@/, '');
             const zhKey = `${member.id}-zh`;
             const koKey = `${member.id}-ko`;
@@ -221,7 +223,8 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                   </div>
 
                   <p className="mt-0.5 truncate text-xs text-[#93a7cb]">
-                    {member.nameKo}
+                    {member.nameKo} · {zodiac.symbol}{' '}
+                    {lang === 'ko' ? zodiac.ko : zodiac.zh}
                   </p>
 
                   <a
