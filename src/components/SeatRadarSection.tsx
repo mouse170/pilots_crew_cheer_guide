@@ -29,7 +29,6 @@ import {
   ZONE_TOY_PIANO_HZ,
   playNextRickNote,
   playPianoNote,
-  startRickrollSong,
 } from '../utils/pianoAudio';
 import { MemberPortrait } from './MemberPortrait';
 
@@ -91,22 +90,12 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
   const [showFullTable, setShowFullTable] = useState(false);
   const [audiencePerspective, setAudiencePerspective] = useState(true);
   const [showRickMv, setShowRickMv] = useState(false);
-  const [rickBeatStep, setRickBeatStep] = useState(0);
   const zoneSliderLastIdxRef = useRef<number | null>(null);
   const zoneSliderLastDirRef = useRef<'left' | 'right' | null>(null);
   const zoneSliderStrokeStartIdxRef = useRef<number | null>(null);
   const zoneSliderStrokeCountedRef = useRef(false);
   const zoneSliderReversalCountRef = useRef(0);
   const zoneSliderLastTimeRef = useRef(0);
-
-  // Ad-free built-in synth playback when Easter Egg MV modal is open
-  useEffect(() => {
-    if (!showRickMv) return;
-    const stop = startRickrollSong((step) => setRickBeatStep(step));
-    return () => {
-      stop();
-    };
-  }, [showRickMv]);
 
   // Physical keyboard toy-piano Easter egg (does not alter current UI)
   useEffect(() => {
@@ -1764,114 +1753,55 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
         )}
       </div>
 
-      {/* Built-in Synth MV Modal (triggered by 4 back-and-forth zone slider swings) */}
-      {showRickMv && (() => {
-        const modStep = rickBeatStep % 64;
-        const activeLyric =
-          modStep < 16
-            ? 'Never gonna give you up'
-            : modStep < 32
-              ? 'Never gonna let you down'
-              : 'Never gonna run around and desert you';
-        const isAccent = rickBeatStep % 4 === 0;
-        return (
+      {/* Annual Theme Song Easter Egg Modal (triggered by 4 back-and-forth >=3-zone slider swings) */}
+      {showRickMv && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Pilots Crew 年度主題曲"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#081126]/80 p-4 backdrop-blur-sm"
+          onClick={() => setShowRickMv(false)}
+        >
           <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Never Gonna Give You Up MV"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#081126]/80 p-4 backdrop-blur-sm"
-            onClick={() => setShowRickMv(false)}
+            className="w-full max-w-xl rounded-2xl border border-[#ff8a3d]/40 bg-[#0b1330] p-4 text-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
           >
-            <div
-              className="w-full max-w-xl rounded-2xl border border-[#ff8a3d]/40 bg-[#0b1330] p-4 text-white shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="mb-3 flex items-center justify-between gap-2">
-                <span className="font-display text-sm font-bold text-[#ff9e5e]">
-                  Never Gonna Give You Up
-                </span>
-                <div className="flex items-center gap-3 text-xs">
-                  <a
-                    href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-slate-300 underline hover:text-white"
-                  >
-                    YouTube ↗
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setShowRickMv(false)}
-                    className="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-semibold text-white hover:bg-white/20 cursor-pointer"
-                  >
-                    {lang === 'ko' ? '닫기' : '關閉'}
-                  </button>
-                </div>
-              </div>
-
-              <div className="relative flex aspect-video w-full flex-col items-center justify-between overflow-hidden rounded-xl border border-white/10 bg-gradient-to-b from-[#161b48] via-[#1f163b] to-[#0a0f24] p-5 text-center">
-                {/* Pulsing Stage Spotlight */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 transition-opacity duration-150"
-                  style={{
-                    opacity: isAccent ? 0.55 : 0.25,
-                    background:
-                      'radial-gradient(circle at 50% 38%, rgba(243,111,33,0.45), transparent 62%)',
-                  }}
-                />
-
-                <div className="relative z-10 text-[11px] font-semibold tracking-widest text-[#ff9e5e]/85 uppercase">
-                  Pilots Crew · Secret Stage
-                </div>
-
-                {/* Animated Center Emblem + Synchronized Lyrics */}
-                <div className="relative z-10 flex flex-col items-center gap-3">
-                  <div
-                    className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#ff8a3d] bg-[#0b1330]/80 shadow-[0_0_24px_rgba(243,111,33,0.5)] transition-transform duration-150"
-                    style={{
-                      transform: isAccent
-                        ? 'scale(1.12) rotate(-4deg)'
-                        : 'scale(1) rotate(3deg)',
-                    }}
-                  >
-                    <span className="font-display text-2xl font-extrabold text-[#ff9e5e]">
-                      ♪
-                    </span>
-                  </div>
-                  <p className="font-display text-lg font-extrabold tracking-tight text-white sm:text-2xl">
-                    {activeLyric}
-                  </p>
-                </div>
-
-                {/* 16-Bar Live Equalizer */}
-                <div className="relative z-10 flex h-10 w-full max-w-sm items-end justify-center gap-1.5">
-                  {Array.from({ length: 16 }, (_, i) => {
-                    const wave =
-                      ((Math.sin(rickBeatStep * 0.65 + i * 0.7) + 1) * 0.5) * 75 +
-                      20;
-                    return (
-                      <span
-                        key={i}
-                        className="w-2 rounded-t-sm transition-all duration-100"
-                        style={{
-                          height: `${Math.round(wave)}%`,
-                          backgroundColor:
-                            i % 3 === 0
-                              ? '#f36f21'
-                              : i % 3 === 1
-                                ? '#ec6fa3'
-                                : '#38bdf8',
-                        }}
-                      />
-                    );
-                  })}
-                </div>
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <span className="font-display text-sm font-bold text-[#ff9e5e]">
+                {lang === 'ko'
+                  ? 'Pilots Crew 연간 테마송'
+                  : 'Pilots Crew 年度主題曲'}
+              </span>
+              <div className="flex items-center gap-3 text-xs">
+                <a
+                  href="https://youtu.be/cSoyh7lPSCQ"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-300 underline hover:text-white"
+                >
+                  YouTube ↗
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowRickMv(false)}
+                  className="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-semibold text-white hover:bg-white/20 cursor-pointer"
+                >
+                  {lang === 'ko' ? '닫기' : '關閉'}
+                </button>
               </div>
             </div>
+            <div className="aspect-video w-full overflow-hidden rounded-xl bg-black">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/cSoyh7lPSCQ?autoplay=1&rel=0"
+                title="Pilots Crew 年度主題曲"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="h-full w-full border-0"
+              />
+            </div>
           </div>
-        );
-      })()}
+        </div>
+      )}
     </section>
   );
 };
