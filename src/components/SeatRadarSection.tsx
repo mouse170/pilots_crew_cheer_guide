@@ -344,12 +344,29 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
       </div>
 
       {/* 4 Camera Gear Segmented Selector with Custom 3D Icons */}
-      <div className="mt-6">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-5 sm:mt-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-sm font-semibold text-[var(--foreground)]">
             {t('gearSectionLabel')}
           </span>
-          <span className="text-xs text-[var(--muted-foreground)]">
+          {/* Mobile: compact visual legend (圖說) */}
+          <div className="flex items-center gap-2 text-[11px] font-semibold sm:hidden">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#22c55e]/15 px-2 py-0.5 text-[#15803d]">
+              <span className="h-2 w-2 rounded-full bg-[#22c55e]" />
+              ≤{activeGear.greenMaxMeters}m
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#f59e0b]/15 px-2 py-0.5 text-[#b45309]">
+              <span className="h-2 w-2 rounded-full bg-[#f59e0b]" />
+              ≤{activeGear.yellowMaxMeters}m
+            </span>
+            {activeGear.canCrossCourtYellow && (
+              <span className="rounded-full bg-[var(--primary)]/12 px-2 py-0.5 text-[var(--primary)]">
+                {lang === 'ko' ? '맞은편 가능' : '可跨場'}
+              </span>
+            )}
+          </div>
+          {/* Desktop: full concise summary */}
+          <span className="hidden text-xs text-[var(--muted-foreground)] sm:inline">
             {lang === 'ko' ? activeGear.summaryTipKo : activeGear.summaryTipZh}
           </span>
         </div>
@@ -357,7 +374,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
         <div
           role="radiogroup"
           aria-label={t('gearSectionLabel')}
-          className="mt-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4"
+          className="mt-2 grid grid-cols-2 gap-2 sm:mt-2.5 sm:grid-cols-4 sm:gap-2.5"
         >
           {CAMERA_GEARS.map((gear) => {
             const active = gear.id === selectedGear;
@@ -368,7 +385,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                 role="radio"
                 aria-checked={active}
                 onClick={() => onSelectGear(gear.id)}
-                className={`flex items-center gap-3 rounded-xl border p-2.5 xl:p-3.5 text-left ui-transition cursor-pointer ${
+                className={`flex items-center gap-2 sm:gap-3 rounded-xl border p-2 sm:p-2.5 xl:p-3.5 text-left ui-transition cursor-pointer ${
                   active
                     ? 'border-[var(--primary)] bg-[var(--card)] shadow-[0_0_0_1px_rgba(243,111,33,0.45),0_6px_16px_rgba(243,111,33,0.12)]'
                     : 'border-[var(--border)] bg-[var(--card)]/85 hover:border-[var(--primary)]/45 hover:bg-[var(--card)]'
@@ -377,15 +394,30 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                 <img
                   src={gear.iconPath}
                   alt={gear.labelZh}
-                  className="h-11 w-11 shrink-0 object-contain sm:h-12 sm:w-12"
+                  className="h-9 w-9 shrink-0 object-contain sm:h-12 sm:w-12"
                   width={48}
                   height={48}
                 />
-                <div className="min-w-0">
-                  <div className="truncate text-sm font-semibold text-[var(--foreground)]">
-                    {lang === 'ko' ? gear.labelKo : gear.labelZh}
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-xs sm:text-sm font-bold text-[var(--foreground)]">
+                    <span className="sm:hidden">{gear.shortLabel}</span>
+                    <span className="hidden sm:inline">
+                      {lang === 'ko' ? gear.labelKo : gear.labelZh}
+                    </span>
                   </div>
-                  <div className="truncate text-xs text-[var(--muted-foreground)]">
+                  {/* Mobile: visual green/yellow range dots (圖說) */}
+                  <div className="mt-0.5 flex items-center gap-1.5 text-[10px] font-semibold tabular-nums sm:hidden">
+                    <span className="inline-flex items-center gap-0.5 text-[#15803d]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" />
+                      {gear.greenMaxMeters}m
+                    </span>
+                    <span className="inline-flex items-center gap-0.5 text-[#b45309]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#f59e0b]" />
+                      {gear.yellowMaxMeters}m
+                    </span>
+                  </div>
+                  {/* Desktop: lens hint */}
+                  <div className="hidden truncate text-xs text-[var(--muted-foreground)] sm:block">
                     {lang === 'ko' ? gear.lensHintKo : gear.lensHintZh}
                   </div>
                 </div>
