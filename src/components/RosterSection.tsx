@@ -328,14 +328,22 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                       <img
                         src={`./images/zones/${stationZone.toLowerCase()}.png`}
                         alt={
-                          lang === 'ko'
-                            ? `${stationZone}구역 응원`
-                            : `${stationZone} 區應援`
+                          member.category === 'mc'
+                            ? lang === 'ko'
+                              ? `MC · ${stationZone}구역 앞`
+                              : `MC · ${stationZone} 區前`
+                            : lang === 'ko'
+                              ? `${stationZone}구역 응원`
+                              : `${stationZone} 區應援`
                         }
                         title={
-                          lang === 'ko'
-                            ? `오늘 출근 · ${stationZone}구역`
-                            : `當日有班 · ${stationZone} 區應援`
+                          member.category === 'mc'
+                            ? lang === 'ko'
+                              ? `전담 MC · ${stationZone}구역 앞 스태프석 (응원 미참여)`
+                              : `專任 MC · ${stationZone} 區前工作人員席（不參與應援）`
+                            : lang === 'ko'
+                              ? `오늘 출근 · ${stationZone}구역`
+                              : `當日有班 · ${stationZone} 區應援`
                         }
                         className="absolute -right-1.5 -bottom-1 h-6 w-6 sm:h-7 sm:w-7 xl:h-8 xl:w-8 object-contain drop-shadow-[0_2px_4px_rgba(8,17,38,0.45)]"
                         width={32}

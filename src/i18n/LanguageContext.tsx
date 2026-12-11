@@ -45,7 +45,7 @@ const DICT = {
     rosterLead:
       '完整收錄 2026–27 賽季 22 位現役與應援成員（含韓籍七仙女），支援主推收藏、本月壽星篩選與官方 IG 直達。',
     filterAll: '全部成員',
-    filterMc: '應援 MC',
+    filterMc: 'MC',
     filterTw: '台籍成員',
     filterKr: '韓籍七仙女',
     filterFav: '我的主推',
@@ -123,7 +123,7 @@ const DICT = {
     rosterLead:
       '2026–27 시즌 전체 22명 멤버(한국인 7인 포함)의 프로필, 최애 즐겨찾기, 이달의 생일 필터 및 공식 인스타그램을 제공합니다.',
     filterAll: '전체 멤버',
-    filterMc: '응원 MC',
+    filterMc: 'MC',
     filterTw: '대만 멤버',
     filterKr: '한국인 7인',
     filterFav: '내 최애',
@@ -206,7 +206,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({
     lang === 'ko' ? member.nameKo : member.nameZh;
 
   const getCategoryLabel = (cat: MemberCategory) => {
-    if (cat === 'mc') return lang === 'ko' ? '응원 MC' : '應援 MC';
+    if (cat === 'mc') return 'MC';
     if (cat === 'kr_member') return lang === 'ko' ? '한국인 멤버' : '韓籍成員';
     return lang === 'ko' ? '대만 멤버' : '台籍成員';
   };

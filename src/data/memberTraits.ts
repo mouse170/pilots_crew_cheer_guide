@@ -8,7 +8,7 @@ export interface MemberTraitDef {
 export const MEMBER_TRAITS: MemberTraitDef[] = [
   // Role & Era
   { id: 'captain', labelZh: '隊長資歷', labelKo: '주장 경력', group: 'role' },
-  { id: 'mc', labelZh: 'MC 主持', labelKo: 'MC 진행', group: 'role' },
+  { id: 'mc', labelZh: '專任 MC', labelKo: '전담 MC', group: 'role' },
   { id: 'trainee_grad', labelZh: '實習空姐轉正', labelKo: '연습생 정식 승격', group: 'role' },
   { id: 'kr_seven', labelZh: '韓籍七仙女', labelKo: '한국인 7선녀', group: 'role' },
   { id: 'new_2627', labelZh: '2026-27 新加盟', labelKo: '2026-27 신규 합류', group: 'role' },
@@ -29,7 +29,7 @@ export const MEMBER_TRAITS: MemberTraitDef[] = [
 export const MEMBER_TRAIT_MAP: Record<string, string[]> = {
   tanya: ['mc', 'perf_arts'],
   umia: ['captain', 'dance_pro'],
-  shen: ['mc', 'dragon_beauties', 'uni_girls'],
+  shen: ['dragon_beauties', 'uni_girls'],
   ning: ['dragon_beauties', 'tokki_cutie', 'audition', 'perf_arts'],
   kelly: ['tokki_cutie', 'dance_pro', 'perf_arts'],
   yuna: ['uni_girls', 'perf_arts'],
