@@ -78,35 +78,37 @@ export const ArenaParallaxHero: React.FC<ArenaParallaxHeroProps> = ({
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a
             href="#top"
-            className="flex items-center gap-2.5 text-[#f4f7fc] hover:text-[#ff8a3d] ui-transition"
+            className="flex shrink-0 items-center gap-2 text-[#f4f7fc] hover:text-[#ff8a3d] ui-transition whitespace-nowrap"
           >
             <img
               src="./images/icons/radar-emblem.png"
               alt="Pilots Crew"
-              className="h-8 w-8 shrink-0 object-contain"
+              className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
               width={32}
               height={32}
             />
-            <span className="font-display text-lg font-bold tracking-tight sm:text-xl">
+            <span className="font-display text-base font-bold tracking-tight sm:text-xl">
               Pilots Crew
             </span>
           </a>
 
           <nav
             aria-label="主導覽"
-            className="flex items-center gap-4 sm:gap-7 text-sm font-medium"
+            className="flex items-center gap-3 sm:gap-7 text-xs sm:text-sm font-medium"
           >
             <a
               href="#radar-section"
               className="text-[#c4d1e8] hover:text-[#ff8a3d] ui-transition whitespace-nowrap"
             >
-              {t('navRadar')}
+              <span className="sm:hidden">{lang === 'ko' ? '레이더' : '雷達'}</span>
+              <span className="hidden sm:inline">{t('navRadar')}</span>
             </a>
             <a
               href="#roster-section"
               className="text-[#c4d1e8] hover:text-[#ff8a3d] ui-transition whitespace-nowrap"
             >
-              {t('navRoster')}
+              <span className="sm:hidden">{lang === 'ko' ? '도감' : '圖鑑'}</span>
+              <span className="hidden sm:inline">{t('navRoster')}</span>
             </a>
             <a
               href="#schedule-section"
@@ -119,12 +121,12 @@ export const ArenaParallaxHero: React.FC<ArenaParallaxHeroProps> = ({
             <div
               role="group"
               aria-label="語言切換"
-              className="inline-flex rounded-lg border border-white/15 bg-[#0f1c38]/80 p-0.5 text-xs font-medium"
+              className="inline-flex shrink-0 rounded-lg border border-white/15 bg-[#0f1c38]/80 p-0.5 text-xs font-medium whitespace-nowrap"
             >
               <button
                 type="button"
                 onClick={() => lang !== 'zh-TW' && toggleLang()}
-                className={`rounded-md px-2.5 py-1 ui-transition cursor-pointer ${
+                className={`rounded-md px-2 py-1 sm:px-2.5 ui-transition cursor-pointer whitespace-nowrap ${
                   lang === 'zh-TW'
                     ? 'bg-[#f36f21] text-white'
                     : 'text-[#c4d1e8] hover:text-white'
@@ -135,7 +137,7 @@ export const ArenaParallaxHero: React.FC<ArenaParallaxHeroProps> = ({
               <button
                 type="button"
                 onClick={() => lang !== 'ko' && toggleLang()}
-                className={`rounded-md px-2.5 py-1 ui-transition cursor-pointer ${
+                className={`rounded-md px-2 py-1 sm:px-2.5 ui-transition cursor-pointer whitespace-nowrap ${
                   lang === 'ko'
                     ? 'bg-[#f36f21] text-white'
                     : 'text-[#c4d1e8] hover:text-white'

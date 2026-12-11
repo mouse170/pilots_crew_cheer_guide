@@ -101,11 +101,18 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
                   : `${member.nameEn ? `${member.nameEn} · ` : ''}${member.nameKo} · ${getCategoryLabel(member.category)}`}
               </p>
 
-              <p className="mt-1 text-xs font-medium text-[#c4d1e8] tabular-nums">
-                {zodiac.symbol} {lang === 'ko' ? zodiac.ko : zodiac.zh} ·{' '}
-                {member.birthday}
+              <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#c4d1e8] tabular-nums">
+                <img
+                  src={zodiac.iconPath}
+                  alt={lang === 'ko' ? zodiac.ko : zodiac.zh}
+                  className="h-4 w-4 shrink-0 object-contain"
+                  width={16}
+                  height={16}
+                />
+                <span>{lang === 'ko' ? zodiac.ko : zodiac.zh}</span>
+                <span>· {member.birthday}</span>
                 {isBirthdayMonth && (
-                  <span className="ml-1.5 font-semibold text-[#ff8a3d]">
+                  <span className="font-semibold text-[#ff8a3d]">
                     · {t('birthdayBadge')}
                   </span>
                 )}
@@ -148,9 +155,17 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
               <dt className="text-xs text-[#93a7cb]">
                 {lang === 'ko' ? '별자리 · 생일' : '星座 · 生日'}
               </dt>
-              <dd className="mt-0.5 font-medium text-[#f4f7fc] tabular-nums">
-                {zodiac.symbol} {lang === 'ko' ? zodiac.ko : zodiac.zh}（
-                {member.birthday}）
+              <dd className="mt-0.5 flex items-center gap-1.5 font-medium text-[#f4f7fc] tabular-nums">
+                <img
+                  src={zodiac.iconPath}
+                  alt={lang === 'ko' ? zodiac.ko : zodiac.zh}
+                  className="h-4 w-4 shrink-0 object-contain"
+                  width={16}
+                  height={16}
+                />
+                <span>
+                  {lang === 'ko' ? zodiac.ko : zodiac.zh}（{member.birthday}）
+                </span>
               </dd>
             </div>
             {(member.crossLeagueZh || member.crossLeagueKo) && (

@@ -513,23 +513,47 @@ export const MEMBER_MAP = new Map<string, PilotsCrewMember>(
 );
 
 export interface ZodiacInfo {
+  id:
+    | 'aquarius'
+    | 'pisces'
+    | 'aries'
+    | 'taurus'
+    | 'gemini'
+    | 'cancer'
+    | 'leo'
+    | 'virgo'
+    | 'libra'
+    | 'scorpio'
+    | 'sagittarius'
+    | 'capricorn';
   zh: string;
   ko: string;
-  symbol: string;
+  iconPath: string;
 }
 
 export function getZodiacSign(month: number, day: number): ZodiacInfo {
   const md = month * 100 + day;
-  if (md >= 120 && md <= 218) return { zh: '水瓶座', ko: '물병자리', symbol: '♒' };
-  if (md >= 219 && md <= 320) return { zh: '雙魚座', ko: '물고기자리', symbol: '♓' };
-  if (md >= 321 && md <= 419) return { zh: '牡羊座', ko: '양자리', symbol: '♈' };
-  if (md >= 420 && md <= 520) return { zh: '金牛座', ko: '황소자리', symbol: '♉' };
-  if (md >= 521 && md <= 621) return { zh: '雙子座', ko: '쌍둥이자리', symbol: '♊' };
-  if (md >= 622 && md <= 722) return { zh: '巨蟹座', ko: '게자리', symbol: '♋' };
-  if (md >= 723 && md <= 822) return { zh: '獅子座', ko: '사자자리', symbol: '♌' };
-  if (md >= 823 && md <= 922) return { zh: '處女座', ko: '처녀자리', symbol: '♍' };
-  if (md >= 923 && md <= 1023) return { zh: '天秤座', ko: '천칭자리', symbol: '♎' };
-  if (md >= 1024 && md <= 1122) return { zh: '天蠍座', ko: '전갈자리', symbol: '♏' };
-  if (md >= 1123 && md <= 1221) return { zh: '射手座', ko: '사수자리', symbol: '♐' };
-  return { zh: '摩羯座', ko: '염소자리', symbol: '♑' };
+  if (md >= 120 && md <= 218)
+    return { id: 'aquarius', zh: '水瓶座', ko: '물병자리', iconPath: './images/zodiac/aquarius.png' };
+  if (md >= 219 && md <= 320)
+    return { id: 'pisces', zh: '雙魚座', ko: '물고기자리', iconPath: './images/zodiac/pisces.png' };
+  if (md >= 321 && md <= 419)
+    return { id: 'aries', zh: '牡羊座', ko: '양자리', iconPath: './images/zodiac/aries.png' };
+  if (md >= 420 && md <= 520)
+    return { id: 'taurus', zh: '金牛座', ko: '황소자리', iconPath: './images/zodiac/taurus.png' };
+  if (md >= 521 && md <= 621)
+    return { id: 'gemini', zh: '雙子座', ko: '쌍둥이자리', iconPath: './images/zodiac/gemini.png' };
+  if (md >= 622 && md <= 722)
+    return { id: 'cancer', zh: '巨蟹座', ko: '게자리', iconPath: './images/zodiac/cancer.png' };
+  if (md >= 723 && md <= 822)
+    return { id: 'leo', zh: '獅子座', ko: '사자자리', iconPath: './images/zodiac/leo.png' };
+  if (md >= 823 && md <= 922)
+    return { id: 'virgo', zh: '處女座', ko: '처녀자리', iconPath: './images/zodiac/virgo.png' };
+  if (md >= 923 && md <= 1023)
+    return { id: 'libra', zh: '天秤座', ko: '천칭자리', iconPath: './images/zodiac/libra.png' };
+  if (md >= 1024 && md <= 1122)
+    return { id: 'scorpio', zh: '天蠍座', ko: '전갈자리', iconPath: './images/zodiac/scorpio.png' };
+  if (md >= 1123 && md <= 1221)
+    return { id: 'sagittarius', zh: '射手座', ko: '사수자리', iconPath: './images/zodiac/sagittarius.png' };
+  return { id: 'capricorn', zh: '摩羯座', ko: '염소자리', iconPath: './images/zodiac/capricorn.png' };
 }

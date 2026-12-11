@@ -208,31 +208,46 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-baseline gap-1.5">
-                    <h3 className="truncate font-display text-base font-bold text-[#f4f7fc]">
+                  <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                    <h3 className="font-display text-base font-bold text-[#f4f7fc] whitespace-nowrap">
                       {member.nameZh}
                     </h3>
                     <span className="shrink-0 font-display text-sm font-bold text-[#ff8a3d] tabular-nums">
                       #{member.number}
                     </span>
                     {isBday && (
-                      <span className="shrink-0 text-xs font-semibold text-[#ff8a3d]">
-                        · {t('birthdayBadge')}
+                      <span
+                        title={t('birthdayBadge')}
+                        className="shrink-0 text-xs font-semibold text-[#ff8a3d] whitespace-nowrap"
+                      >
+                        🎂 {lang === 'ko' ? '생일' : '壽星'}
                       </span>
                     )}
                   </div>
 
                   <p className="mt-0.5 truncate text-xs text-[#93a7cb]">
-                    {member.nameKo} · {zodiac.symbol}{' '}
-                    {lang === 'ko' ? zodiac.ko : zodiac.zh}
+                    {member.nameKo}
                   </p>
+
+                  <div className="mt-1 flex items-center gap-1.5 text-xs text-[#c4d1e8]">
+                    <img
+                      src={zodiac.iconPath}
+                      alt={lang === 'ko' ? zodiac.ko : zodiac.zh}
+                      className="h-4 w-4 shrink-0 object-contain"
+                      width={16}
+                      height={16}
+                    />
+                    <span className="whitespace-nowrap">
+                      {lang === 'ko' ? zodiac.ko : zodiac.zh}
+                    </span>
+                  </div>
 
                   <a
                     href={member.igUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="mt-1 inline-block max-w-full truncate text-xs font-medium text-[#ff8a3d] hover:text-white ui-transition"
+                    className="mt-0.5 block truncate text-xs font-medium text-[#ff8a3d] hover:text-white ui-transition"
                   >
                     {member.igHandle}
                   </a>
