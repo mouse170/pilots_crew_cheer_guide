@@ -21,10 +21,35 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
   onToggleFavorite,
   onOpenMemberDetail,
 }) => {
-  const { lang, t, getMemberName, getCategoryLabel } = useLanguage();
+  const { lang, t } = useLanguage();
   const [filter, setFilter] = useState<RosterFilter>('all');
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('default');
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  const copyText = async (
+    text: string,
+    key: string,
+    e: React.MouseEvent
+  ) => {
+    e.stopPropagation();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    setCopiedKey(key);
+    window.setTimeout(() => {
+      setCopiedKey((prev) => (prev === key ? null : prev));
+    }, 1500);
+  };
 
   const currentMonth = new Date().getMonth() + 1;
 
@@ -157,25 +182,60 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
             : '目前沒有符合條件的成員。'}
         </div>
       ) : (
-        <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filteredMembers.map((member) => {
             const isFav = favoriteIds.includes(member.id);
             const isBday = member.birthMonth === currentMonth;
+            const igId = member.igHandle.replace(/^@/, '');
+            const zhKey = `${member.id}-zh`;
+            const koKey = `${member.id}-ko`;
+            const igKey = `${member.id}-ig`;
+
             return (
               <article
                 key={member.id}
                 onClick={() => onOpenMemberDetail(member)}
-                className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0f1c38] hover:border-[#f36f21]/60 hover:-translate-y-0.5 ui-transition"
+                className="group flex cursor-pointer items-center gap-3 rounded-xl border border-white/10 bg-[#0f1c38] p-3 hover:border-[#f36f21]/60 ui-transition"
               >
-                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#081126]">
+                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-[#081126] ring-2 ring-[#f36f21]/50">
                   <MemberPortrait
                     member={member}
-                    variant="portrait"
-                    className="h-full w-full group-hover:scale-[1.03] ui-transition"
+                    variant="avatar"
+                    className="h-full w-full"
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0f1c38] via-[#0f1c38]/40 to-transparent" />
+                </div>
 
-                  {/* Favorite interactive toggle */}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline gap-1.5">
+                    <h3 className="truncate font-display text-base font-bold text-[#f4f7fc]">
+                      {member.nameZh}
+                    </h3>
+                    <span className="shrink-0 font-display text-sm font-bold text-[#ff8a3d] tabular-nums">
+                      #{member.number}
+                    </span>
+                    {isBday && (
+                      <span className="shrink-0 text-xs font-semibold text-[#ff8a3d]">
+                        · {t('birthdayBadge')}
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="mt-0.5 truncate text-xs text-[#93a7cb]">
+                    {member.nameKo}
+                  </p>
+
+                  <a
+                    href={member.igUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="mt-1 inline-block max-w-full truncate text-xs font-medium text-[#ff8a3d] hover:text-white ui-transition"
+                  >
+                    {member.igHandle}
+                  </a>
+                </div>
+
+                <div className="flex shrink-0 flex-col items-end gap-2">
                   <button
                     type="button"
                     aria-label={isFav ? t('favoriteRemove') : t('favoriteAdd')}
@@ -183,56 +243,59 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                       e.stopPropagation();
                       onToggleFavorite(member.id);
                     }}
-                    className={`absolute top-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md ui-transition cursor-pointer ${
+                    className={`flex h-7 w-7 items-center justify-center rounded-full text-xs ui-transition cursor-pointer ${
                       isFav
                         ? 'bg-[#f36f21] text-white'
-                        : 'bg-[#081126]/65 text-[#c4d1e8] hover:bg-[#081126] hover:text-white'
+                        : 'bg-[#081126]/80 text-[#c4d1e8] hover:bg-[#081126] hover:text-white'
                     }`}
                   >
                     {isFav ? '♥' : '♡'}
                   </button>
-                </div>
 
-                <div className="flex flex-1 flex-col justify-between p-3.5">
-                  <div>
-                    <div className="flex items-baseline justify-between gap-2">
-                      <h3 className="truncate font-display text-base font-bold text-[#f4f7fc]">
-                        {getMemberName(member)}
-                      </h3>
-                      <span className="shrink-0 font-display text-sm font-bold text-[#ff8a3d] tabular-nums">
-                        #{member.number}
-                      </span>
-                    </div>
-
-                    <p className="mt-0.5 truncate text-xs text-[#93a7cb]">
-                      {lang === 'ko'
-                        ? `${member.nameZh} · ${getCategoryLabel(member.category)}`
-                        : `${member.nameKo} · ${getCategoryLabel(member.category)}`}
-                    </p>
-
-                    <p className="mt-2 text-xs text-[#c4d1e8] tabular-nums">
-                      {member.birthday}
-                      {isBday && (
-                        <span className="ml-1.5 font-semibold text-[#ff8a3d]">
-                          · {t('birthdayBadge')}
-                        </span>
-                      )}
-                    </p>
-                  </div>
-
-                  <div className="mt-3 flex items-center justify-between border-t border-white/8 pt-2.5 text-xs">
-                    <a
-                      href={member.igUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="truncate font-medium text-[#ff8a3d] hover:text-white ui-transition"
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      aria-label={
+                        lang === 'ko' ? '중국어 이름 복사' : '複製中文姓名'
+                      }
+                      title={lang === 'ko' ? '중국어 이름 복사' : '複製中文姓名'}
+                      onClick={(e) => copyText(member.nameZh, zhKey, e)}
+                      className={`rounded-md border px-2 py-0.5 text-xs ui-transition cursor-pointer ${
+                        copiedKey === zhKey
+                          ? 'border-[#22c55e] bg-[#22c55e]/15 text-[#4ade80]'
+                          : 'border-white/12 text-[#c4d1e8] hover:border-[#f36f21] hover:text-white'
+                      }`}
                     >
-                      {member.igHandle}
-                    </a>
-                    <span className="shrink-0 text-[#93a7cb] group-hover:text-[#f4f7fc] ui-transition">
-                      {t('viewDetail')}
-                    </span>
+                      {copiedKey === zhKey ? '✓' : '中'}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={
+                        lang === 'ko' ? '한국어 이름 복사' : '複製韓文姓名'
+                      }
+                      title={lang === 'ko' ? '한국어 이름 복사' : '複製韓文姓名'}
+                      onClick={(e) => copyText(member.nameKo, koKey, e)}
+                      className={`rounded-md border px-2 py-0.5 text-xs ui-transition cursor-pointer ${
+                        copiedKey === koKey
+                          ? 'border-[#22c55e] bg-[#22c55e]/15 text-[#4ade80]'
+                          : 'border-white/12 text-[#c4d1e8] hover:border-[#f36f21] hover:text-white'
+                      }`}
+                    >
+                      {copiedKey === koKey ? '✓' : '韓'}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={lang === 'ko' ? 'IG ID 복사' : '複製 IG ID'}
+                      title={lang === 'ko' ? 'IG ID 복사' : '複製 IG ID'}
+                      onClick={(e) => copyText(igId, igKey, e)}
+                      className={`rounded-md border px-2 py-0.5 text-xs ui-transition cursor-pointer ${
+                        copiedKey === igKey
+                          ? 'border-[#22c55e] bg-[#22c55e]/15 text-[#4ade80]'
+                          : 'border-white/12 text-[#c4d1e8] hover:border-[#f36f21] hover:text-white'
+                      }`}
+                    >
+                      {copiedKey === igKey ? '✓' : 'IG'}
+                    </button>
                   </div>
                 </div>
               </article>
