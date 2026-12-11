@@ -94,6 +94,8 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
   const [rickBeatStep, setRickBeatStep] = useState(0);
   const zoneSliderLastIdxRef = useRef<number | null>(null);
   const zoneSliderLastDirRef = useRef<'left' | 'right' | null>(null);
+  const zoneSliderStrokeStartIdxRef = useRef<number | null>(null);
+  const zoneSliderStrokeCountedRef = useRef(false);
   const zoneSliderReversalCountRef = useRef(0);
   const zoneSliderLastTimeRef = useRef(0);
 
@@ -1133,9 +1135,11 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                         )
                       );
                     const now = Date.now();
-                    if (now - zoneSliderLastTimeRef.current > 5000) {
+                    if (now - zoneSliderLastTimeRef.current > 8000) {
                       zoneSliderReversalCountRef.current = 0;
                       zoneSliderLastDirRef.current = null;
+                      zoneSliderStrokeStartIdxRef.current = prevIdx;
+                      zoneSliderStrokeCountedRef.current = false;
                     }
                     zoneSliderLastTimeRef.current = now;
 
@@ -1143,22 +1147,38 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                       playNextRickNote();
                     }
 
-                    if (nextIdx > prevIdx) {
-                      if (zoneSliderLastDirRef.current === 'left') {
+                    const moveDir: 'left' | 'right' | null =
+                      nextIdx > prevIdx
+                        ? 'right'
+                        : nextIdx < prevIdx
+                          ? 'left'
+                          : null;
+
+                    if (moveDir) {
+                      if (zoneSliderLastDirRef.current !== moveDir) {
+                        // Started a new monotonic sweep in the opposite direction
+                        zoneSliderLastDirRef.current = moveDir;
+                        zoneSliderStrokeStartIdxRef.current = prevIdx;
+                        zoneSliderStrokeCountedRef.current = false;
+                      }
+
+                      const startIdx =
+                        zoneSliderStrokeStartIdxRef.current ?? prevIdx;
+                      if (
+                        !zoneSliderStrokeCountedRef.current &&
+                        Math.abs(nextIdx - startIdx) >= 3
+                      ) {
+                        zoneSliderStrokeCountedRef.current = true;
                         zoneSliderReversalCountRef.current += 1;
                       }
-                      zoneSliderLastDirRef.current = 'right';
-                    } else if (nextIdx < prevIdx) {
-                      if (zoneSliderLastDirRef.current === 'right') {
-                        zoneSliderReversalCountRef.current += 1;
-                      }
-                      zoneSliderLastDirRef.current = 'left';
                     }
                     zoneSliderLastIdxRef.current = nextIdx;
 
                     if (zoneSliderReversalCountRef.current >= 4) {
                       zoneSliderReversalCountRef.current = 0;
                       zoneSliderLastDirRef.current = null;
+                      zoneSliderStrokeStartIdxRef.current = null;
+                      zoneSliderStrokeCountedRef.current = false;
                       setShowRickMv(true);
                     }
 
