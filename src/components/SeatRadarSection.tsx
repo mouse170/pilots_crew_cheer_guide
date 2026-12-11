@@ -434,45 +434,6 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
           </div>
 
           <div className="relative overflow-hidden rounded-xl border border-[var(--border)] bg-[#141a3d]">
-            {onDutyOshiEvals.length > 0 && (
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#081126]/95 px-3.5 py-2.5">
-                <span className="text-xs font-bold tracking-wide text-[#ff9e5e]">
-                  {lang === 'ko' ? '♥ 내 최애 거리' : '♥ 我的主推距離'}
-                </span>
-                <div className="flex flex-wrap items-center gap-2">
-                  {onDutyOshiEvals.map((ev) => {
-                    const member = MEMBER_MAP.get(ev.memberId);
-                    if (!member) return null;
-                    const distColor =
-                      ev.trafficLight === 'green'
-                        ? 'text-[#4ade80]'
-                        : ev.trafficLight === 'yellow'
-                          ? 'text-[#fbbf24]'
-                          : 'text-[#f87171]';
-                    return (
-                      <button
-                        key={`radar-hud-${ev.memberId}`}
-                        type="button"
-                        onClick={() => onOpenMemberDetail(member)}
-                        className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#121e45] px-2.5 py-1 text-left hover:border-[#ff8a3d] ui-transition cursor-pointer"
-                      >
-                        <span
-                          className={`h-2.5 w-2.5 shrink-0 rounded-full ${TRAFFIC_DOT[ev.trafficLight]}`}
-                        />
-                        <span className="text-sm sm:text-base font-bold text-white">
-                          {getMemberName(member)}
-                        </span>
-                        <span
-                          className={`text-sm sm:text-base font-extrabold tabular-nums ${distColor}`}
-                        >
-                          {ev.distanceMeters} m
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
             <svg
               viewBox="0 0 1000 660"
               className="h-auto w-full select-none"
@@ -1019,6 +980,113 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                 )}
               </g>
             </svg>
+          </div>
+
+          {/* Below Radar: Favorite Oshi Distance + Shootable Members (Avatar & Name Only) */}
+          <div className="mt-4 space-y-3.5">
+            {onDutyOshiEvals.length > 0 && (
+              <div className="rounded-xl border border-[var(--primary)]/30 bg-[#0b1330] px-4 py-3">
+                <div className="text-xs font-bold tracking-wide text-[#ff9e5e]">
+                  {lang === 'ko' ? '♥ 내 최애 거리' : '♥ 我的主推距離'}
+                </div>
+                <div className="mt-2 flex flex-wrap items-center gap-2.5">
+                  {onDutyOshiEvals.map((ev) => {
+                    const member = MEMBER_MAP.get(ev.memberId);
+                    if (!member) return null;
+                    const distColor =
+                      ev.trafficLight === 'green'
+                        ? 'text-[#4ade80]'
+                        : ev.trafficLight === 'yellow'
+                          ? 'text-[#fbbf24]'
+                          : 'text-[#f87171]';
+                    return (
+                      <button
+                        key={`radar-below-oshi-${ev.memberId}`}
+                        type="button"
+                        onClick={() => onOpenMemberDetail(member)}
+                        className="inline-flex items-center gap-2.5 rounded-lg border border-white/15 bg-[#14204a] px-3 py-1.5 text-left hover:border-[#ff8a3d] ui-transition cursor-pointer"
+                      >
+                        <span
+                          className={`h-2.5 w-2.5 shrink-0 rounded-full ${TRAFFIC_DOT[ev.trafficLight]}`}
+                        />
+                        <span className="text-sm sm:text-base font-bold text-white">
+                          {getMemberName(member)}
+                        </span>
+                        <span
+                          className={`text-sm sm:text-base font-extrabold tabular-nums ${distColor}`}
+                        >
+                          {ev.distanceMeters} m
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {(() => {
+              const shootable = evaluations.filter(
+                (ev) => ev.trafficLight === 'green' || ev.trafficLight === 'yellow'
+              );
+              return (
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--content)]/65 px-4 py-3.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-bold text-[var(--foreground)]">
+                      {lang === 'ko'
+                        ? `현재 렌즈 촬영 가능 멤버 (${shootable.length}명)`
+                        : `鏡頭可拍到成員清單（${shootable.length} 位）`}
+                    </span>
+                    <span className="text-[11px] text-[var(--muted-foreground)]">
+                      {lang === 'ko' ? '초록 · 노랑 구간' : '綠燈 · 黃燈範圍'}
+                    </span>
+                  </div>
+                  {shootable.length === 0 ? (
+                    <p className="mt-2 text-xs text-[var(--muted-foreground)]">
+                      {lang === 'ko'
+                        ? '현재 선택한 장비의 촬영 가능 거리 내 멤버가 없습니다.'
+                        : '目前器材可拍攝範圍內無成員。'}
+                    </p>
+                  ) : (
+                    <div className="mt-3 grid grid-cols-5 gap-2.5 sm:grid-cols-7">
+                      {shootable.map((ev) => {
+                        const member = MEMBER_MAP.get(ev.memberId);
+                        if (!member) return null;
+                        const isFav = favoriteIds.includes(member.id);
+                        return (
+                          <button
+                            key={`shootable-${ev.memberId}`}
+                            type="button"
+                            onClick={() => onOpenMemberDetail(member)}
+                            className="flex flex-col items-center text-center group cursor-pointer"
+                          >
+                            <div
+                              className={`relative h-11 w-11 overflow-hidden rounded-full ring-2 ${TRAFFIC_RING[ev.trafficLight]} group-hover:scale-105 ui-transition`}
+                            >
+                              <MemberPortrait
+                                member={member}
+                                variant="avatar"
+                                className="h-full w-full"
+                              />
+                              {isFav && (
+                                <span
+                                  aria-hidden="true"
+                                  className="absolute right-0 bottom-0 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--primary)] text-[9px] text-white"
+                                >
+                                  ♥
+                                </span>
+                              )}
+                            </div>
+                            <span className="mt-1 w-full truncate text-xs font-semibold text-[var(--foreground)]">
+                              {getMemberName(member)}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
           </div>
         </div>
 
