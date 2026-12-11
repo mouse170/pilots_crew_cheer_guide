@@ -961,7 +961,7 @@ export const CHEER_STATION_ANCHORS: Record<CheerStationZoneId, CheerStationAncho
     facing: { x: 0, y: -1 },
     slotAxis: { x: 1, y: 0 },
     svgAnchor: { x: 431, y: 112 },
-    svgSlotOffset: { x: 13, y: 0 },
+    svgSlotOffset: { x: 16, y: 0 },
   },
   O: {
     zone: 'O',
@@ -981,7 +981,7 @@ export const CHEER_STATION_ANCHORS: Record<CheerStationZoneId, CheerStationAncho
     facing: { x: 0, y: -1 },
     slotAxis: { x: 1, y: 0 },
     svgAnchor: { x: 569, y: 112 },
-    svgSlotOffset: { x: 16, y: 0 },
+    svgSlotOffset: { x: 13, y: 0 },
   },
   M: {
     zone: 'M',
@@ -1243,7 +1243,7 @@ export function evaluateMemberSight(
   ) {
     orientation = 'behind_turn';
   } else if (isMc) {
-    // MC 駐點 P 區前面對全場主持，對側看台不視為純背向，依距離與角度判定可拍性
+    // MC 駐點 N 區前工作人員席面對全場主持，對側看台不視為純背向，依距離與角度判定可拍性
     orientation = faceAngleDeg <= 56 ? 'front' : 'angled';
   } else if (!isSameSide && !isAdjacentEastSouth && faceAngleDeg > 105) {
     orientation = 'cross_court_back';

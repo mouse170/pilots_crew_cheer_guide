@@ -53,9 +53,9 @@ export const FIRST_HALF_STATION_MATCHES: FirstHalfStationMatch[] = [
     stations: {
       R: ['kelly'],
       Q: ['dabin'],
-      P: ['minseo', 'baixuan', 'tanya'],
+      P: ['minseo', 'baixuan'],
       O: ['seoyoon', 'anqi'],
-      N: ['umia', 'hyohee'],
+      N: ['umia', 'hyohee', 'tanya'],
       M: ['saebyeol'],
       L: ['yipei'],
       K: ['weiwei', 'elsa'],
@@ -66,8 +66,8 @@ export const FIRST_HALF_STATION_MATCHES: FirstHalfStationMatch[] = [
       D: ['eva'],
     },
     mcIds: ['tanya'],
-    noteZh: '本場上半場共安排 17 位啦啦隊成員與 MC 若潼（固定駐點 P 區前）分駐北側橙客席 R–L、東側 K 區與南側 1F H–D 區；下半場站位不予呈現。',
-    noteKo: '전반전 총 17명의 멤버와 MC 타냐(P구역 앞 고정)가 북측 R–L, 동측 K, 남측 1F H–D 구역에 배치되며 후반전은 표시하지 않습니다.',
+    noteZh: '本場上半場共安排 17 位啦啦隊成員與 MC 若潼（固定駐點 N 區前工作人員席）分駐北側橙客席 R–L、東側 K 區與南側 1F H–D 區；下半場站位不予呈現。',
+    noteKo: '전반전 총 17명의 멤버와 MC 타냐(N구역 앞 스태프석 고정)가 북측 R–L, 동측 K, 남측 1F H–D 구역에 배치되며 후반전은 표시하지 않습니다.',
   },
 ];
 

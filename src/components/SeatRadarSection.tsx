@@ -110,7 +110,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
     };
     const missingMcs = activeMatch.mcIds.filter((id) => !stationedSet.has(id));
     if (missingMcs.length > 0) {
-      effectiveStations.P = [...(effectiveStations.P ?? []), ...missingMcs];
+      effectiveStations.N = [...(effectiveStations.N ?? []), ...missingMcs];
     }
 
     for (const [zoneKey, memberIds] of Object.entries(effectiveStations) as [
