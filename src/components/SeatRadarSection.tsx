@@ -287,10 +287,10 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
             height={48}
           />
           <div>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl xl:text-4xl">
               {t('radarHeading')}
             </h2>
-            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
+            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base xl:text-lg">
               {t('radarLead')}
             </p>
           </div>

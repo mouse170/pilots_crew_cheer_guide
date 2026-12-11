@@ -139,10 +139,10 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
       className="mx-auto max-w-7xl xl:max-w-[1400px] border-t border-[var(--border)] px-4 py-14 sm:px-6 lg:px-8"
     >
       <div>
-        <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl">
+        <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl xl:text-4xl">
           {t('rosterHeading')}
         </h2>
-        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
+        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base xl:text-lg">
           {t('rosterLead')}
         </p>
       </div>
