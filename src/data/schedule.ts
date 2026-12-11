@@ -131,6 +131,9 @@ export function getMatchFirstHalfMemberIds(
       if (!result.includes(id)) result.push(id);
     }
   }
+  for (const mcId of match.mcIds) {
+    if (!result.includes(mcId)) result.push(mcId);
+  }
   return result;
 }
 

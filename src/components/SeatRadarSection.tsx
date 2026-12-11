@@ -97,15 +97,31 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
     [seatSelection]
   );
 
-  // Evaluate EVERY first-half stationed member from the current user seat & camera gear
+  // Evaluate EVERY first-half stationed member (plus active MCs stationed at P)
   const evaluations: MemberSightEvaluation[] = useMemo(() => {
     const list: MemberSightEvaluation[] = [];
-    for (const [zoneKey, memberIds] of Object.entries(activeMatch.stations) as [
+    const stationedSet = new Set<string>();
+    for (const ids of Object.values(activeMatch.stations)) {
+      if (ids) ids.forEach((id) => stationedSet.add(id));
+    }
+
+    const effectiveStations: Partial<Record<CheerStationZoneId, string[]>> = {
+      ...activeMatch.stations,
+    };
+    const missingMcs = activeMatch.mcIds.filter((id) => !stationedSet.has(id));
+    if (missingMcs.length > 0) {
+      effectiveStations.P = [...(effectiveStations.P ?? []), ...missingMcs];
+    }
+
+    for (const [zoneKey, memberIds] of Object.entries(effectiveStations) as [
       CheerStationZoneId,
       string[],
     ][]) {
       if (!memberIds) continue;
       memberIds.forEach((mId, idx) => {
+        const isMc =
+          activeMatch.mcIds.includes(mId) ||
+          MEMBER_MAP.get(mId)?.category === 'mc';
         list.push(
           evaluateMemberSight(
             seatPoint,
@@ -113,7 +129,8 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
             zoneKey,
             idx,
             memberIds.length,
-            selectedGear
+            selectedGear,
+            isMc
           )
         );
       });

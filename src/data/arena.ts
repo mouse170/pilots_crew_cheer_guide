@@ -1185,7 +1185,8 @@ export function evaluateMemberSight(
   stationZone: CheerStationZoneId,
   slotIndex: number,
   slotTotal: number,
-  gearId: CameraGearId
+  gearId: CameraGearId,
+  isMc: boolean = false
 ): MemberSightEvaluation {
   const anchor = CHEER_STATION_ANCHORS[stationZone];
   const gear = getCameraGearProfile(gearId);
@@ -1241,6 +1242,9 @@ export function evaluateMemberSight(
     Math.abs(bearingFromFanDeg) > 95
   ) {
     orientation = 'behind_turn';
+  } else if (isMc) {
+    // MC 駐點 P 區前面對全場主持，對側看台不視為純背向，依距離與角度判定可拍性
+    orientation = faceAngleDeg <= 56 ? 'front' : 'angled';
   } else if (!isSameSide && !isAdjacentEastSouth && faceAngleDeg > 105) {
     orientation = 'cross_court_back';
   } else if (faceAngleDeg <= 56) {
