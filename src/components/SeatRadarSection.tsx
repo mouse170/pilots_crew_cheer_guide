@@ -1043,42 +1043,93 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-[0_4px_20px_rgba(24,31,68,0.05)]">
             <div>
               <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-[var(--muted-foreground)]">
-                  {lang === 'ko' ? '내 좌석 구역 선택' : '選擇我的座位區域'}
-                </span>
+                <label
+                  htmlFor="zone-slider"
+                  className="font-medium text-[var(--muted-foreground)]"
+                >
+                  {lang === 'ko'
+                    ? '내 좌석 구역 선택 (R–L / K / H–D)'
+                    : '選擇我的座位區域（L–R / K / D–H）'}
+                </label>
                 <span className="font-semibold text-[var(--primary)]">
                   {lang === 'ko'
                     ? `${seatPoint.zone.code}구역`
                     : `${seatPoint.zone.code} 區`}
                 </span>
               </div>
+
+              <input
+                id="zone-slider"
+                type="range"
+                min={0}
+                max={Math.max(0, SELECTABLE_AUDIENCE_ZONES.length - 1)}
+                step={1}
+                value={Math.max(
+                  0,
+                  SELECTABLE_AUDIENCE_ZONES.findIndex(
+                    (z) => z.id === seatPoint.zone.id
+                  )
+                )}
+                onChange={(e) => {
+                  const target = SELECTABLE_AUDIENCE_ZONES[Number(e.target.value)];
+                  if (target) handleSelectZone(target.id);
+                }}
+                className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[var(--content)] accent-[var(--primary)]"
+              />
+
               <div
                 role="radiogroup"
                 aria-label={
                   lang === 'ko' ? '내 좌석 구역 선택' : '選擇我的座位區域'
                 }
-                className="mt-2 flex flex-nowrap items-center gap-1 overflow-x-auto pb-1"
+                className="mt-2.5 flex flex-col gap-1.5"
               >
-                {SELECTABLE_AUDIENCE_ZONES.map((z) => {
-                  const isActive = z.id === seatPoint.zone.id;
-                  return (
-                    <button
-                      key={z.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={isActive}
-                      onClick={() => handleSelectZone(z.id)}
-                      title={lang === 'ko' ? z.labelKo : z.labelZh}
-                      className={`shrink-0 min-w-[2rem] flex-1 rounded-lg border px-1.5 py-1.5 text-center font-display text-xs font-bold ui-transition cursor-pointer ${
-                        isActive
-                          ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs'
-                          : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)]'
-                      }`}
-                    >
-                      {z.code}
-                    </button>
-                  );
-                })}
+                {/* Row 1: North Orange Stand (R–L) */}
+                <div className="grid grid-cols-7 gap-1.5">
+                  {SELECTABLE_AUDIENCE_ZONES.slice(0, 7).map((z) => {
+                    const isActive = z.id === seatPoint.zone.id;
+                    return (
+                      <button
+                        key={z.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={isActive}
+                        onClick={() => handleSelectZone(z.id)}
+                        title={lang === 'ko' ? z.labelKo : z.labelZh}
+                        className={`rounded-lg border py-1.5 text-center font-display text-xs font-bold ui-transition cursor-pointer ${
+                          isActive
+                            ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs'
+                            : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)]'
+                        }`}
+                      >
+                        {z.code}
+                      </button>
+                    );
+                  })}
+                </div>
+                {/* Row 2: East K + South 1F Terminal Stand (H–D) */}
+                <div className="grid grid-cols-6 gap-1.5">
+                  {SELECTABLE_AUDIENCE_ZONES.slice(7).map((z) => {
+                    const isActive = z.id === seatPoint.zone.id;
+                    return (
+                      <button
+                        key={z.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={isActive}
+                        onClick={() => handleSelectZone(z.id)}
+                        title={lang === 'ko' ? z.labelKo : z.labelZh}
+                        className={`rounded-lg border py-1.5 text-center font-display text-xs font-bold ui-transition cursor-pointer ${
+                          isActive
+                            ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs'
+                            : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)]'
+                        }`}
+                      >
+                        {z.code}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
