@@ -2,6 +2,8 @@
 import {
   AUDIENCE_ZONES,
   CAMERA_GEARS,
+  SELECTABLE_AUDIENCE_ZONES,
+  SELECTABLE_ZONE_IDS,
   computeUserSeatPoint,
   evaluateMemberSight,
   getCameraGearProfile,
@@ -186,7 +188,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
   const yellowRadiusPx = activeGear.yellowMaxMeters * 13.4;
 
   const handleSelectZone = (zoneId: AudienceZoneId) => {
-    const targetZone = AUDIENCE_ZONES.find((z) => z.id === zoneId);
+    const targetZone = SELECTABLE_AUDIENCE_ZONES.find((z) => z.id === zoneId);
     if (!targetZone) return;
     onSeatSelectionChange({
       zoneId,
@@ -572,17 +574,37 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                   strokeWidth="1.2"
                 />
 
-                {/* Clickable Audience Zones */}
-                {AUDIENCE_ZONES.map((zone) => {
-                  const isSelected = zone.id === seatSelection.zoneId;
+                {/* Non-stationed arena areas rendered as dimmed background context */}
+                {AUDIENCE_ZONES.filter(
+                  (z) => !SELECTABLE_ZONE_IDS.includes(z.id)
+                ).map((zone) => (
+                  <g key={zone.id} pointerEvents="none" opacity={0.28}>
+                    <path
+                      d={zone.svgShape}
+                      fill="#131f3a"
+                      stroke="rgba(148,163,184,0.18)"
+                      strokeWidth="1"
+                    />
+                    <text
+                      x={zone.svgLabelPos.x}
+                      y={zone.svgLabelPos.y}
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                      fill="#64748b"
+                      fontSize="10"
+                    >
+                      {zone.code}
+                    </text>
+                  </g>
+                ))}
+
+                {/* Clickable Cheerleader-Stationed Zones (13 zones: R–L, K, 1F H–D) */}
+                {SELECTABLE_AUDIENCE_ZONES.map((zone) => {
+                  const isSelected = zone.id === seatPoint.zone.id;
                   const baseFill =
-                    zone.group === 'north_orange' || zone.id === 'K' || zone.id === 'T'
+                    zone.group === 'north_orange' || zone.id === 'K'
                       ? '#1d2d56'
-                      : zone.group === 'south_1f'
-                        ? '#2b2434'
-                        : zone.group === 'upper_2f'
-                          ? '#261b26'
-                          : '#1c2a42';
+                      : '#2b2434';
 
                   return (
                     <g
@@ -602,15 +624,15 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                       <path
                         d={zone.svgShape}
                         fill={isSelected ? '#f36f21' : baseFill}
-                        fillOpacity={isSelected ? 0.42 : 0.85}
+                        fillOpacity={isSelected ? 0.44 : 0.9}
                         stroke={
                           isSelected
                             ? '#ff8a3d'
                             : zone.group === 'south_1f'
-                              ? 'rgba(243,111,33,0.42)'
-                              : 'rgba(148,163,184,0.28)'
+                              ? 'rgba(243,111,33,0.5)'
+                              : 'rgba(148,163,184,0.36)'
                         }
-                        strokeWidth={isSelected ? 3 : 1.2}
+                        strokeWidth={isSelected ? 3 : 1.4}
                         className="hover:fill-[#f36f21] hover:fill-opacity-30 ui-transition"
                       />
                       <text
@@ -618,12 +640,8 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                         y={zone.svgLabelPos.y}
                         textAnchor="middle"
                         dominantBaseline="middle"
-                        fill={isSelected ? '#ffffff' : '#d7e2f4'}
-                        fontSize={
-                          zone.group === 'south_1f' || zone.group === 'north_orange'
-                            ? '16'
-                            : '12'
-                        }
+                        fill={isSelected ? '#ffffff' : '#e2e8f0'}
+                        fontSize="16"
                         fontWeight={isSelected ? '700' : '600'}
                         fontFamily="Space Grotesk, Noto Sans TC, sans-serif"
                         pointerEvents="none"
@@ -808,7 +826,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
               </label>
               <select
                 id="seat-zone-select"
-                value={seatSelection.zoneId}
+                value={seatPoint.zone.id}
                 onChange={(e) =>
                   handleSelectZone(e.target.value as AudienceZoneId)
                 }
@@ -821,7 +839,20 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                       : '北側橙客席（R–L）'
                   }
                 >
-                  {AUDIENCE_ZONES.filter((z) => z.group === 'north_orange').map(
+                  {SELECTABLE_AUDIENCE_ZONES.filter(
+                    (z) => z.group === 'north_orange'
+                  ).map((z) => (
+                    <option key={z.id} value={z.id}>
+                      {lang === 'ko' ? z.labelKo : z.labelZh}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup
+                  label={
+                    lang === 'ko' ? '동측 오렌지존 (K)' : '東側橙客席（K）'
+                  }
+                >
+                  {SELECTABLE_AUDIENCE_ZONES.filter((z) => z.id === 'K').map(
                     (z) => (
                       <option key={z.id} value={z.id}>
                         {lang === 'ko' ? z.labelKo : z.labelZh}
@@ -832,62 +863,17 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                 <optgroup
                   label={
                     lang === 'ko'
-                      ? '남측 1F 곡면 스탠드 (I–C)'
-                      : '南側 1F 弧形看台（I–C）'
+                      ? '남측 1F 곡면 스탠드 (H–D)'
+                      : '南側 1F 弧形看台（H–D）'
                   }
                 >
-                  {AUDIENCE_ZONES.filter((z) => z.group === 'south_1f').map(
-                    (z) => (
-                      <option key={z.id} value={z.id}>
-                        {lang === 'ko' ? z.labelKo : z.labelZh}
-                      </option>
-                    )
-                  )}
-                </optgroup>
-                <optgroup
-                  label={
-                    lang === 'ko'
-                      ? '코트사이드 (마하석 · VIP · 런웨이)'
-                      : '場邊席（馬赫席 · VIP · 跑道席）'
-                  }
-                >
-                  {AUDIENCE_ZONES.filter((z) => z.group === 'courtside').map(
-                    (z) => (
-                      <option key={z.id} value={z.id}>
-                        {lang === 'ko' ? z.labelKo : z.labelZh}
-                      </option>
-                    )
-                  )}
-                </optgroup>
-                <optgroup
-                  label={
-                    lang === 'ko'
-                      ? '동/서측 (K · T · 플라이어석)'
-                      : '東西側看台（K · T · 飛人席）'
-                  }
-                >
-                  {AUDIENCE_ZONES.filter((z) => z.group === 'side_stand').map(
-                    (z) => (
-                      <option key={z.id} value={z.id}>
-                        {lang === 'ko' ? z.labelKo : z.labelZh}
-                      </option>
-                    )
-                  )}
-                </optgroup>
-                <optgroup
-                  label={
-                    lang === 'ko'
-                      ? '2F 타워석 (자유석)'
-                      : '2F 塔台席（自由入座）'
-                  }
-                >
-                  {AUDIENCE_ZONES.filter((z) => z.group === 'upper_2f').map(
-                    (z) => (
-                      <option key={z.id} value={z.id}>
-                        {lang === 'ko' ? z.labelKo : z.labelZh}
-                      </option>
-                    )
-                  )}
+                  {SELECTABLE_AUDIENCE_ZONES.filter(
+                    (z) => z.group === 'south_1f'
+                  ).map((z) => (
+                    <option key={z.id} value={z.id}>
+                      {lang === 'ko' ? z.labelKo : z.labelZh}
+                    </option>
+                  ))}
                 </optgroup>
               </select>
             </div>

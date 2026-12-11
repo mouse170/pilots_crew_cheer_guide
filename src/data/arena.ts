@@ -813,6 +813,26 @@ export const AUDIENCE_ZONE_MAP = new Map<AudienceZoneId, AudienceZoneSpec>(
   AUDIENCE_ZONES.map((z) => [z.id, z])
 );
 
+/** 僅保留有啦啦隊實際站位的 13 個看台分區（北側 R–L、東側 K、南側 1F H–D） */
+export const SELECTABLE_ZONE_IDS: AudienceZoneId[] = [
+  'R',
+  'Q',
+  'P',
+  'O',
+  'N',
+  'M',
+  'L',
+  'K',
+  '1F_H',
+  '1F_G',
+  '1F_F',
+  '1F_E',
+  '1F_D',
+];
+
+export const SELECTABLE_AUDIENCE_ZONES: AudienceZoneSpec[] =
+  AUDIENCE_ZONES.filter((z) => SELECTABLE_ZONE_IDS.includes(z.id));
+
 export interface CheerStationAnchor {
   zone: CheerStationZoneId;
   side: 'north' | 'south' | 'east';
@@ -1024,7 +1044,11 @@ export function seatNumberToRatio(
 }
 
 export function computeUserSeatPoint(sel: UserSeatSelection): ComputedSeatPoint {
-  const zone = AUDIENCE_ZONE_MAP.get(sel.zoneId) ?? AUDIENCE_ZONES[3]; // default O
+  const rawZone = AUDIENCE_ZONE_MAP.get(sel.zoneId);
+  const zone =
+    rawZone && SELECTABLE_ZONE_IDS.includes(rawZone.id)
+      ? rawZone
+      : (AUDIENCE_ZONE_MAP.get('O') ?? AUDIENCE_ZONES[3]);
   const clampedRow = Math.max(1, Math.min(zone.rowCount, sel.row));
   const clampedRatio = Math.max(-1, Math.min(1, sel.seatRatio));
 
