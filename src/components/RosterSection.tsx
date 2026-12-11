@@ -130,7 +130,7 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
   return (
     <section
       id="roster-section"
-      className="mx-auto max-w-7xl border-t border-[var(--border)] px-4 py-14 sm:px-6 lg:px-8"
+      className="mx-auto max-w-7xl xl:max-w-[1400px] border-t border-[var(--border)] px-4 py-14 sm:px-6 lg:px-8"
     >
       <div>
         <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl">
@@ -157,7 +157,7 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setFilter(tab.id)}
-                className={`shrink-0 rounded-lg px-3.5 py-2 text-sm font-medium ui-transition cursor-pointer ${
+                className={`shrink-0 rounded-lg px-3.5 py-2 xl:px-4 xl:py-2.5 text-sm xl:text-base font-medium ui-transition cursor-pointer ${
                   active
                     ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
                     : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
@@ -224,7 +224,7 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                     prev === trait.id ? null : trait.id
                   )
                 }
-                className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ui-transition cursor-pointer ${
+                className={`rounded-full border px-2.5 py-1 xl:px-3.5 xl:py-1.5 text-[11px] xl:text-xs font-medium ui-transition cursor-pointer ${
                   active
                     ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs'
                     : 'border-[var(--border)] bg-[var(--content)]/60 text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)]'
@@ -295,7 +295,7 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                       e.stopPropagation();
                       onToggleFavorite(member.id);
                     }}
-                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] ui-transition cursor-pointer ${
+                    className={`flex h-6 w-6 xl:h-8 xl:w-8 shrink-0 items-center justify-center rounded-full text-[11px] xl:text-sm ui-transition cursor-pointer ${
                       isFav
                         ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
                         : 'bg-[var(--content)] text-[var(--muted-foreground)] hover:bg-[var(--primary)]/15 hover:text-[var(--primary)]'
@@ -365,7 +365,7 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                 )}
 
                 {/* Bottom Row: Copy Chinese / Korean / IG ID */}
-                <div className="mt-2 grid grid-cols-3 gap-1 pt-1.5 border-t border-[var(--border)]/60">
+                <div className="mt-2 xl:mt-3 grid grid-cols-3 gap-1 xl:gap-1.5 pt-1.5 xl:pt-2 border-t border-[var(--border)]/60">
                   <button
                     type="button"
                     aria-label={
@@ -373,7 +373,7 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                     }
                     title={lang === 'ko' ? '중국어 이름 복사' : '複製中文姓名'}
                     onClick={(e) => copyText(member.nameZh, zhKey, e)}
-                    className={`rounded border py-0.5 text-[10px] sm:text-xs font-medium ui-transition cursor-pointer ${
+                    className={`rounded xl:rounded-md border py-0.5 xl:py-1.5 text-[10px] sm:text-xs xl:text-sm font-medium ui-transition cursor-pointer ${
                       copiedKey === zhKey
                         ? 'border-[var(--status-green)] bg-[#dcfce7] text-[#15803d]'
                         : 'border-[var(--border)] bg-[var(--content)]/60 text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)]'
@@ -388,7 +388,7 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                     }
                     title={lang === 'ko' ? '한국어 이름 복사' : '複製韓文姓名'}
                     onClick={(e) => copyText(member.nameKo, koKey, e)}
-                    className={`rounded border py-0.5 text-[10px] sm:text-xs font-medium ui-transition cursor-pointer ${
+                    className={`rounded xl:rounded-md border py-0.5 xl:py-1.5 text-[10px] sm:text-xs xl:text-sm font-medium ui-transition cursor-pointer ${
                       copiedKey === koKey
                         ? 'border-[var(--status-green)] bg-[#dcfce7] text-[#15803d]'
                         : 'border-[var(--border)] bg-[var(--content)]/60 text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)]'
@@ -401,7 +401,7 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                     aria-label={lang === 'ko' ? 'IG ID 복사' : '複製 IG ID'}
                     title={lang === 'ko' ? 'IG ID 복사' : '複製 IG ID'}
                     onClick={(e) => copyText(igId, igKey, e)}
-                    className={`rounded border py-0.5 text-[10px] sm:text-xs font-medium ui-transition cursor-pointer ${
+                    className={`rounded xl:rounded-md border py-0.5 xl:py-1.5 text-[10px] sm:text-xs xl:text-sm font-medium ui-transition cursor-pointer ${
                       copiedKey === igKey
                         ? 'border-[var(--status-green)] bg-[#dcfce7] text-[#15803d]'
                         : 'border-[var(--border)] bg-[var(--content)]/60 text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)]'

@@ -285,7 +285,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
   return (
     <section
       id="radar-section"
-      className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8"
+      className="relative mx-auto max-w-7xl xl:max-w-[1400px] px-4 py-14 sm:px-6 lg:px-8"
     >
       {/* Section Header */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -368,7 +368,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                 role="radio"
                 aria-checked={active}
                 onClick={() => onSelectGear(gear.id)}
-                className={`flex items-center gap-3 rounded-xl border p-2.5 text-left ui-transition cursor-pointer ${
+                className={`flex items-center gap-3 rounded-xl border p-2.5 xl:p-3.5 text-left ui-transition cursor-pointer ${
                   active
                     ? 'border-[var(--primary)] bg-[var(--card)] shadow-[0_0_0_1px_rgba(243,111,33,0.45),0_6px_16px_rgba(243,111,33,0.12)]'
                     : 'border-[var(--border)] bg-[var(--card)]/85 hover:border-[var(--primary)]/45 hover:bg-[var(--card)]'
@@ -477,7 +477,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                 role="switch"
                 aria-checked={audiencePerspective}
                 onClick={() => setAudiencePerspective((v) => !v)}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 sm:px-2.5 sm:py-1 text-[11px] sm:text-xs font-semibold ui-transition cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 sm:px-2.5 sm:py-1 xl:px-3.5 xl:py-1.5 text-[11px] sm:text-xs xl:text-sm font-semibold ui-transition cursor-pointer ${
                   audiencePerspective
                     ? 'border-[var(--primary)] bg-[var(--primary)]/12 text-[var(--primary)]'
                     : 'border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
@@ -1073,7 +1073,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                         key={`radar-below-oshi-${ev.memberId}`}
                         type="button"
                         onClick={() => onOpenMemberDetail(member)}
-                        className="inline-flex items-center gap-1.5 sm:gap-2.5 rounded-lg border border-white/15 bg-[#14204a] px-2 py-1 sm:px-3 sm:py-1.5 text-left hover:border-[#ff8a3d] ui-transition cursor-pointer"
+                        className="inline-flex items-center gap-1.5 sm:gap-2.5 rounded-lg border border-white/15 bg-[#14204a] px-2 py-1 sm:px-3 sm:py-1.5 xl:px-4 xl:py-2 text-left hover:border-[#ff8a3d] ui-transition cursor-pointer"
                       >
                         <span
                           className={`h-2 w-2 sm:h-2.5 sm:w-2.5 shrink-0 rounded-full ${TRAFFIC_DOT[ev.trafficLight]}`}
@@ -1185,7 +1185,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                     const target = SELECTABLE_AUDIENCE_ZONES[nextIdx];
                     if (target) handleSelectZone(target.id);
                   }}
-                  className="mt-1.5 sm:mt-2 h-1.5 sm:h-2 w-full cursor-pointer appearance-none rounded-lg bg-[var(--content)] accent-[var(--primary)]"
+                  className="mt-1.5 sm:mt-2 h-1.5 sm:h-2 xl:h-2.5 w-full cursor-pointer appearance-none rounded-lg bg-[var(--content)] accent-[var(--primary)]"
                 />
 
                 <div
@@ -1211,7 +1211,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                             handleSelectZone(z.id);
                           }}
                           title={lang === 'ko' ? z.labelKo : z.labelZh}
-                          className={`rounded-md sm:rounded-lg border py-1 sm:py-1.5 text-center font-display text-[11px] sm:text-xs font-bold ui-transition cursor-pointer ${
+                          className={`rounded-md sm:rounded-lg border py-1 sm:py-1.5 xl:py-2.5 text-center font-display text-[11px] sm:text-xs xl:text-sm font-bold ui-transition cursor-pointer ${
                             isActive
                               ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs'
                               : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)]'
@@ -1238,7 +1238,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                             handleSelectZone(z.id);
                           }}
                           title={lang === 'ko' ? z.labelKo : z.labelZh}
-                          className={`rounded-md sm:rounded-lg border py-1 sm:py-1.5 text-center font-display text-[11px] sm:text-xs font-bold ui-transition cursor-pointer ${
+                          className={`rounded-md sm:rounded-lg border py-1 sm:py-1.5 xl:py-2.5 text-center font-display text-[11px] sm:text-xs xl:text-sm font-bold ui-transition cursor-pointer ${
                             isActive
                               ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs'
                               : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)]'
@@ -1307,12 +1307,12 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                         row: Number(e.target.value),
                       })
                     }
-                    className="mt-1.5 sm:mt-2 h-1.5 sm:h-2 w-full cursor-pointer appearance-none rounded-lg bg-[var(--content)] accent-[var(--primary)]"
+                    className="mt-1.5 sm:mt-2 h-1.5 sm:h-2 xl:h-2.5 w-full cursor-pointer appearance-none rounded-lg bg-[var(--content)] accent-[var(--primary)]"
                   />
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between text-[11px] sm:text-xs text-[var(--foreground)]">
+                  <div className="flex items-center justify-between text-[11px] sm:text-xs xl:text-sm text-[var(--foreground)]">
                     <label htmlFor="lateral-slider" className="font-medium">
                       {t('lateralLabel')}（{getRowSeatCount(seatPoint.zone, seatSelection.row)}→1）
                     </label>
@@ -1351,14 +1351,14 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                             });
                           }
                         }}
-                        className="mt-1.5 sm:mt-2 h-1.5 sm:h-2 w-full cursor-pointer appearance-none rounded-lg bg-[var(--content)] accent-[var(--primary)]"
+                        className="mt-1.5 sm:mt-2 h-1.5 sm:h-2 xl:h-2.5 w-full cursor-pointer appearance-none rounded-lg bg-[var(--content)] accent-[var(--primary)]"
                       />
                     );
                   })()}
                 </div>
               </div>
 
-              <div className="mt-2 grid grid-cols-3 gap-1.5 rounded-lg sm:rounded-xl bg-[var(--content)] p-1 text-[11px] sm:text-xs font-medium">
+              <div className="mt-2 xl:mt-3 grid grid-cols-3 gap-1.5 xl:gap-2 rounded-lg sm:rounded-xl bg-[var(--content)] p-1 xl:p-1.5 text-[11px] sm:text-xs xl:text-sm font-medium">
                 {[
                   { label: t('lateralLeft'), val: -0.75 },
                   { label: t('lateralCenter'), val: 0 },
@@ -1375,7 +1375,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                           seatRatio: opt.val,
                         })
                       }
-                      className={`rounded-md sm:rounded-lg py-1 sm:py-1.5 ui-transition cursor-pointer ${
+                      className={`rounded-md sm:rounded-lg py-1 sm:py-1.5 xl:py-2.5 ui-transition cursor-pointer ${
                         isCurrent
                           ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
                           : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
