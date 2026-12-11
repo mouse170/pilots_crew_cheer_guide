@@ -126,29 +126,26 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
     [evaluations]
   );
 
-  // Top closest / best-angle members for immediate display
-  const topFocusMembers = useMemo(() => evaluations.slice(0, 4), [evaluations]);
+  // Top focus members: prioritize favorite oshi (by distance) first, then closest/best-angle others
+  const topFocusMembers = useMemo(() => {
+    const favSet = new Set(favoriteIds);
+    const favEvals = evaluations
+      .filter((ev) => favSet.has(ev.memberId))
+      .sort((a, b) => a.distanceMeters - b.distanceMeters);
+    const otherEvals = evaluations.filter((ev) => !favSet.has(ev.memberId));
+    const targetCount = Math.max(4, favEvals.length + 2);
+    return [...favEvals, ...otherEvals].slice(0, targetCount);
+  }, [evaluations, favoriteIds]);
 
-  // Mobile single-row 5-member strip: top closest + prioritize favorites if on duty
+  // Mobile single-row 5-member strip: prioritize favorites first, then closest others
   const mobileFiveStrip = useMemo(() => {
-    const picked: MemberSightEvaluation[] = [];
-    for (const ev of evaluations) {
-      if (picked.length < 3) picked.push(ev);
-    }
-    for (const favId of favoriteIds) {
-      const ev = evalByMemberId.get(favId);
-      if (ev && !picked.some((p) => p.memberId === favId) && picked.length < 5) {
-        picked.push(ev);
-      }
-    }
-    for (const ev of evaluations) {
-      if (picked.length >= 5) break;
-      if (!picked.some((p) => p.memberId === ev.memberId)) {
-        picked.push(ev);
-      }
-    }
-    return picked;
-  }, [evaluations, favoriteIds, evalByMemberId]);
+    const favSet = new Set(favoriteIds);
+    const favEvals = evaluations
+      .filter((ev) => favSet.has(ev.memberId))
+      .sort((a, b) => a.distanceMeters - b.distanceMeters);
+    const otherEvals = evaluations.filter((ev) => !favSet.has(ev.memberId));
+    return [...favEvals, ...otherEvals].slice(0, 5);
+  }, [evaluations, favoriteIds]);
 
   // Favorite oshi tracking
   const oshiEvaluations = useMemo(() => {
@@ -201,63 +198,13 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
     return { arenaRotDeg: deg, arenaScale: scale };
   }, [audiencePerspective, seatPoint.zone.viewDir.x, seatPoint.zone.viewDir.y]);
 
-  // Compute 2D positions for the Audience-Facing-Court Schematic ("成員在我哪")
-  const schematicNodes = useMemo(() => {
-    const cx = 320;
-    const cy = 232;
-    const maxDisplayMeters = Math.max(activeGear.yellowMaxMeters * 1.15, 22);
-    const maxFrontRadius = 186;
-
-    const nodes = evaluations.map((ev) => {
-      const rad = (ev.bearingFromFanDeg * Math.PI) / 180;
-      const isBehind = Math.abs(ev.bearingFromFanDeg) > 105;
-      const rawR = Math.max(
-        34,
-        Math.min(maxFrontRadius, (ev.distanceMeters / maxDisplayMeters) * maxFrontRadius)
-      );
-      const r = isBehind ? Math.min(54, rawR * 0.36) : rawR;
-      return {
-        ev,
-        x: cx + Math.sin(rad) * r,
-        y: cy - Math.cos(rad) * r,
-      };
-    });
-
-    // Light collision separation so adjacent cheerleaders remain legible
-    for (let iter = 0; iter < 4; iter += 1) {
-      for (let i = 0; i < nodes.length; i += 1) {
-        for (let j = i + 1; j < nodes.length; j += 1) {
-          const dx = nodes[j].x - nodes[i].x;
-          const dy = nodes[j].y - nodes[i].y;
-          const dist = Math.hypot(dx, dy);
-          const minDist = 34;
-          if (dist < minDist) {
-            const nx = dist > 0.01 ? dx / dist : 1;
-            const ny = dist > 0.01 ? dy / dist : 0;
-            const push = (minDist - dist) * 0.5;
-            nodes[i].x = Math.max(36, Math.min(604, nodes[i].x - nx * push));
-            nodes[i].y = Math.max(38, Math.min(286, nodes[i].y - ny * push));
-            nodes[j].x = Math.max(36, Math.min(604, nodes[j].x + nx * push));
-            nodes[j].y = Math.max(38, Math.min(286, nodes[j].y + ny * push));
-          }
-        }
-      }
-    }
-
-    return {
-      cx,
-      cy,
-      greenArcR: Math.min(
-        maxFrontRadius,
-        (activeGear.greenMaxMeters / maxDisplayMeters) * maxFrontRadius
-      ),
-      yellowArcR: Math.min(
-        maxFrontRadius,
-        (activeGear.yellowMaxMeters / maxDisplayMeters) * maxFrontRadius
-      ),
-      nodes,
-    };
-  }, [evaluations, activeGear.greenMaxMeters, activeGear.yellowMaxMeters]);
+  // On-duty favorite oshi evaluations for in-radar distance badges & HUD
+  const onDutyOshiEvals = useMemo(() => {
+    const favSet = new Set(favoriteIds);
+    return evaluations
+      .filter((ev) => favSet.has(ev.memberId))
+      .sort((a, b) => a.distanceMeters - b.distanceMeters);
+  }, [evaluations, favoriteIds]);
 
   const handleSelectZone = (zoneId: AudienceZoneId) => {
     const targetZone = SELECTABLE_AUDIENCE_ZONES.find((z) => z.id === zoneId);
@@ -475,8 +422,8 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                   }`}
                 />
                 {lang === 'ko'
-                  ? '관객 시점(코트 정면) 회전 & 배치도'
-                  : '觀眾面向球場視角（含成員位置示意圖）'}
+                  ? '관객 시점(코트 정면) 회전'
+                  : '觀眾面向球場視角'}
               </button>
               <span className="text-[var(--primary)] font-semibold hidden sm:inline">
                 {lang === 'ko'
@@ -510,11 +457,6 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                 {evaluations.map((ev) => (
                   <clipPath key={`clip-${ev.memberId}`} id={`avatar-clip-${ev.memberId}`}>
                     <circle cx={ev.svgPos.x} cy={ev.svgPos.y} r="17" />
-                  </clipPath>
-                ))}
-                {schematicNodes.nodes.map(({ ev, x, y }) => (
-                  <clipPath key={`sch-clip-${ev.memberId}`} id={`schematic-avatar-${ev.memberId}`}>
-                    <circle cx={x} cy={y} r="13" />
                   </clipPath>
                 ))}
               </defs>
@@ -810,29 +752,76 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                     strokeWidth="2"
                   />
 
-                  {/* Sightline Beams to Top 3 Members + Favorite Oshi */}
+                  {/* Sightline Beams to Top 3 Members + All Favorite Oshi */}
                   {evaluations
                     .filter(
                       (ev, idx) =>
-                        idx < 3 ||
-                        (favoriteIds.includes(ev.memberId) &&
-                          ev.trafficLight !== 'red')
+                        idx < 3 || favoriteIds.includes(ev.memberId)
                     )
-                    .map((ev) => (
-                      <line
-                        key={`beam-${ev.memberId}`}
-                        x1={userSvg.x}
-                        y1={userSvg.y}
-                        x2={ev.svgPos.x}
-                        y2={ev.svgPos.y}
-                        stroke={TRAFFIC_SVG_STROKE[ev.trafficLight]}
-                        strokeOpacity={ev.trafficLight === 'green' ? 0.65 : 0.35}
-                        strokeWidth={favoriteIds.includes(ev.memberId) ? 2.2 : 1.4}
-                        strokeDasharray={
-                          ev.orientation === 'cross_court_back' ? '4 4' : undefined
-                        }
-                      />
-                    ))}
+                    .map((ev) => {
+                      const isFav = favoriteIds.includes(ev.memberId);
+                      const midX = (userSvg.x + ev.svgPos.x) / 2;
+                      const midY = (userSvg.y + ev.svgPos.y) / 2;
+                      return (
+                        <g key={`beam-${ev.memberId}`}>
+                          <line
+                            x1={userSvg.x}
+                            y1={userSvg.y}
+                            x2={ev.svgPos.x}
+                            y2={ev.svgPos.y}
+                            stroke={
+                              isFav ? '#ff8a3d' : TRAFFIC_SVG_STROKE[ev.trafficLight]
+                            }
+                            strokeOpacity={
+                              isFav
+                                ? 0.85
+                                : ev.trafficLight === 'green'
+                                  ? 0.65
+                                  : 0.35
+                            }
+                            strokeWidth={isFav ? 2.4 : 1.4}
+                            strokeDasharray={
+                              isFav
+                                ? '5 3'
+                                : ev.orientation === 'cross_court_back'
+                                  ? '4 4'
+                                  : undefined
+                            }
+                          />
+                          {isFav && (
+                            <g
+                              transform={
+                                arenaRotDeg !== 0
+                                  ? `rotate(${-arenaRotDeg}, ${midX}, ${midY})`
+                                  : undefined
+                              }
+                            >
+                              <rect
+                                x={midX - 24}
+                                y={midY - 9}
+                                width="48"
+                                height="18"
+                                rx="9"
+                                fill="#081126"
+                                fillOpacity="0.92"
+                                stroke={TRAFFIC_SVG_STROKE[ev.trafficLight]}
+                                strokeWidth="1.2"
+                              />
+                              <text
+                                x={midX}
+                                y={midY + 3.5}
+                                textAnchor="middle"
+                                fill="#ffffff"
+                                fontSize="9.5"
+                                fontWeight="700"
+                              >
+                                {`♥ ${ev.distanceMeters}m`}
+                              </text>
+                            </g>
+                          )}
+                        </g>
+                      );
+                    })}
                 </g>
 
                 {/* User Seat Marker */}
@@ -983,237 +972,69 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                     </text>
                   </g>
                 )}
+
+                {/* In-Radar Favorite Oshi Distance HUD */}
+                {onDutyOshiEvals.length > 0 && (
+                  <g pointerEvents="none">
+                    <rect
+                      x="788"
+                      y="14"
+                      width="198"
+                      height={26 + onDutyOshiEvals.length * 18}
+                      rx="8"
+                      fill="#081126"
+                      fillOpacity="0.88"
+                      stroke="rgba(243,111,33,0.6)"
+                      strokeWidth="1.1"
+                    />
+                    <text
+                      x="800"
+                      y="31"
+                      fill="#ff9e5e"
+                      fontSize="10.5"
+                      fontWeight="700"
+                    >
+                      {lang === 'ko' ? '♥ 내 최애 거리' : '♥ 我的主推距離'}
+                    </text>
+                    {onDutyOshiEvals.map((ev, idx) => {
+                      const member = MEMBER_MAP.get(ev.memberId);
+                      if (!member) return null;
+                      const rowY = 49 + idx * 18;
+                      return (
+                        <g key={`hud-oshi-${ev.memberId}`}>
+                          <circle
+                            cx="804"
+                            cy={rowY - 3.5}
+                            r="3.5"
+                            fill={TRAFFIC_SVG_STROKE[ev.trafficLight]}
+                          />
+                          <text
+                            x="814"
+                            y={rowY}
+                            fill="#f8fafc"
+                            fontSize="10.5"
+                            fontWeight="600"
+                          >
+                            {`${getMemberName(member)} (${ev.stationZone})`}
+                          </text>
+                          <text
+                            x="974"
+                            y={rowY}
+                            textAnchor="end"
+                            fill={TRAFFIC_SVG_STROKE[ev.trafficLight]}
+                            fontSize="11"
+                            fontWeight="700"
+                          >
+                            {`${ev.distanceMeters} m`}
+                          </text>
+                        </g>
+                      );
+                    })}
+                  </g>
+                )}
               </g>
             </svg>
           </div>
-
-          {/* Audience-Facing-Court Relative Position Schematic ("成員在我哪") */}
-          {audiencePerspective && (
-            <div className="mt-4 rounded-xl border border-[var(--border)] bg-[#0f1738] p-3.5 sm:p-4">
-              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h3 className="font-display text-sm font-bold text-white">
-                    {lang === 'ko'
-                      ? '코트 정면 기준 · 멤버 상대 위치 도식'
-                      : '觀眾面向球場 · 成員相對位置示意圖'}
-                  </h3>
-                  <p className="text-[11px] text-slate-300">
-                    {lang === 'ko'
-                      ? `내 자리(${seatPoint.zone.code} ${seatSelection.row}열 ${seatPoint.estimatedSeatNumber}번)가 하단 중앙에서 위쪽 코트를 바라볼 때의 좌/우·거리 배치`
-                      : `以我的座位（${seatPoint.zone.code} 區 ${seatSelection.row} 排 ${seatPoint.estimatedSeatNumber} 號）從下方朝上方球場望去的左右與距離分佈`}
-                  </p>
-                </div>
-                <span className="rounded-md bg-[#f36f21]/20 px-2 py-0.5 text-[11px] font-semibold text-[#ff9e5e]">
-                  {lang === 'ko' ? '클릭 시 멤버 상세' : '點擊頭像看成員'}
-                </span>
-              </div>
-
-              <svg
-                viewBox="0 0 640 310"
-                className="h-auto w-full select-none"
-                role="img"
-                aria-label="觀眾面向球場成員相對位置示意圖"
-              >
-                <defs>
-                  {schematicNodes.nodes.map(({ ev, x, y }) => (
-                    <clipPath
-                      key={`sch-def-${ev.memberId}`}
-                      id={`schematic-avatar-${ev.memberId}`}
-                    >
-                      <circle cx={x} cy={y} r="13" />
-                    </clipPath>
-                  ))}
-                </defs>
-
-                {/* Court Horizon Bar at Top */}
-                <path
-                  d="M 110 38 Q 320 14 530 38"
-                  fill="none"
-                  stroke="#ff8a3d"
-                  strokeOpacity="0.65"
-                  strokeWidth="2.5"
-                />
-                <text
-                  x="320"
-                  y="20"
-                  textAnchor="middle"
-                  fill="#ff9e5e"
-                  fontSize="11"
-                  fontWeight="700"
-                >
-                  {lang === 'ko'
-                    ? '↑ 코트 방향 (정면 시야)'
-                    : '↑ 球場方向（正前方）'}
-                </text>
-
-                {/* Sight Cone & Left / Right Sector Guides */}
-                <path
-                  d={`M ${schematicNodes.cx} ${schematicNodes.cy} L ${schematicNodes.cx - 210} 52 A 240 240 0 0 1 ${schematicNodes.cx + 210} 52 Z`}
-                  fill="#22c55e"
-                  fillOpacity="0.04"
-                />
-                {[-62, -18, 18, 62].map((deg) => {
-                  const rad = (deg * Math.PI) / 180;
-                  const ex = schematicNodes.cx + Math.sin(rad) * 195;
-                  const ey = schematicNodes.cy - Math.cos(rad) * 195;
-                  return (
-                    <line
-                      key={`sec-${deg}`}
-                      x1={schematicNodes.cx}
-                      y1={schematicNodes.cy}
-                      x2={ex}
-                      y2={ey}
-                      stroke="rgba(148,163,184,0.2)"
-                      strokeWidth="1"
-                      strokeDasharray="3 4"
-                    />
-                  );
-                })}
-
-                {/* Distance Arcs: Yellow & Green */}
-                <path
-                  d={`M ${schematicNodes.cx - schematicNodes.yellowArcR} ${schematicNodes.cy} A ${schematicNodes.yellowArcR} ${schematicNodes.yellowArcR} 0 0 1 ${schematicNodes.cx + schematicNodes.yellowArcR} ${schematicNodes.cy}`}
-                  fill="none"
-                  stroke="#f59e0b"
-                  strokeOpacity="0.45"
-                  strokeWidth="1.4"
-                  strokeDasharray="5 5"
-                />
-                <path
-                  d={`M ${schematicNodes.cx - schematicNodes.greenArcR} ${schematicNodes.cy} A ${schematicNodes.greenArcR} ${schematicNodes.greenArcR} 0 0 1 ${schematicNodes.cx + schematicNodes.greenArcR} ${schematicNodes.cy}`}
-                  fill="none"
-                  stroke="#22c55e"
-                  strokeOpacity="0.65"
-                  strokeWidth="1.8"
-                />
-
-                {/* Sector Labels */}
-                <text x="88" y="176" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
-                  {lang === 'ko' ? '좌측 사선' : '左側斜角'}
-                </text>
-                <text x="190" y="96" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
-                  {lang === 'ko' ? '좌측 전방' : '左前方'}
-                </text>
-                <text x="450" y="96" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
-                  {lang === 'ko' ? '우측 전방' : '右前方'}
-                </text>
-                <text x="552" y="176" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
-                  {lang === 'ko' ? '우측 사선' : '右側斜角'}
-                </text>
-                <text x="320" y="299" textAnchor="middle" fill="#64748b" fontSize="10">
-                  {lang === 'ko' ? '등 뒤 (돌아보기 영역)' : '身後區域（轉身視角）'}
-                </text>
-
-                {/* Member Pins in Audience-Facing Coordinates */}
-                {schematicNodes.nodes.map(({ ev, x, y }) => {
-                  const member = MEMBER_MAP.get(ev.memberId);
-                  if (!member) return null;
-                  const strokeCol = TRAFFIC_SVG_STROKE[ev.trafficLight];
-                  const isFav = favoriteIds.includes(member.id);
-                  return (
-                    <g
-                      key={`sch-node-${ev.memberId}`}
-                      onClick={() => onOpenMemberDetail(member)}
-                      className="cursor-pointer"
-                    >
-                      <title>
-                        {`${getMemberName(member)} (${ev.stationZone}) · ${ev.distanceMeters}m · ${
-                          lang === 'ko' ? ev.directionKo : ev.directionZh
-                        }`}
-                      </title>
-                      <line
-                        x1={schematicNodes.cx}
-                        y1={schematicNodes.cy}
-                        x2={x}
-                        y2={y}
-                        stroke={strokeCol}
-                        strokeOpacity={ev.trafficLight === 'green' ? 0.35 : 0.14}
-                        strokeWidth={ev.trafficLight === 'green' ? 1.4 : 0.9}
-                      />
-                      <circle
-                        cx={x}
-                        cy={y}
-                        r={isFav ? 15.5 : 14}
-                        fill="#081126"
-                        stroke={strokeCol}
-                        strokeWidth={isFav ? 2.8 : 2}
-                      />
-                      <image
-                        href={member.avatarUrl}
-                        x={x - 13}
-                        y={y - 13}
-                        width="26"
-                        height="26"
-                        clipPath={`url(#schematic-avatar-${ev.memberId})`}
-                        preserveAspectRatio="xMidYMid slice"
-                      />
-                      <rect
-                        x={x - 24}
-                        y={y + 12}
-                        width="48"
-                        height="13"
-                        rx="3.5"
-                        fill="#081126"
-                        fillOpacity="0.92"
-                        stroke={strokeCol}
-                        strokeOpacity="0.6"
-                        strokeWidth="0.8"
-                      />
-                      <text
-                        x={x}
-                        y={y + 21.5}
-                        textAnchor="middle"
-                        fill="#f8fafc"
-                        fontSize="8.5"
-                        fontWeight="600"
-                      >
-                        {`${member.nameZh} ${ev.distanceMeters}m`}
-                      </text>
-                    </g>
-                  );
-                })}
-
-                {/* User Seat Anchor at Bottom Center */}
-                <g pointerEvents="none">
-                  <circle
-                    cx={schematicNodes.cx}
-                    cy={schematicNodes.cy}
-                    r="11"
-                    fill="#f36f21"
-                    fillOpacity="0.3"
-                  />
-                  <circle
-                    cx={schematicNodes.cx}
-                    cy={schematicNodes.cy}
-                    r="5.5"
-                    fill="#ff8a3d"
-                    stroke="#ffffff"
-                    strokeWidth="2"
-                  />
-                  <rect
-                    x={schematicNodes.cx - 42}
-                    y={schematicNodes.cy + 12}
-                    width="84"
-                    height="17"
-                    rx="5"
-                    fill="#f36f21"
-                  />
-                  <text
-                    x={schematicNodes.cx}
-                    y={schematicNodes.cy + 23.5}
-                    textAnchor="middle"
-                    fill="#ffffff"
-                    fontSize="9.5"
-                    fontWeight="700"
-                  >
-                    {lang === 'ko'
-                      ? `내 자리 (${seatPoint.zone.code})`
-                      : `我的座位 (${seatPoint.zone.code} 區)`}
-                  </text>
-                </g>
-              </svg>
-            </div>
-          )}
         </div>
 
         {/* Right: Row/Seat Fine-Tuning + Direct Focus Members + Oshi Tracker */}
@@ -1221,64 +1042,44 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
           {/* Active Zone Fine-Tuner */}
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-[0_4px_20px_rgba(24,31,68,0.05)]">
             <div>
-              <label
-                htmlFor="seat-zone-select"
-                className="block text-xs font-medium text-[var(--muted-foreground)]"
-              >
-                {lang === 'ko' ? '내 좌석 구역 선택' : '選擇我的座位區域'}
-              </label>
-              <select
-                id="seat-zone-select"
-                value={seatPoint.zone.id}
-                onChange={(e) =>
-                  handleSelectZone(e.target.value as AudienceZoneId)
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-medium text-[var(--muted-foreground)]">
+                  {lang === 'ko' ? '내 좌석 구역 선택' : '選擇我的座位區域'}
+                </span>
+                <span className="font-semibold text-[var(--primary)]">
+                  {lang === 'ko'
+                    ? `${seatPoint.zone.code}구역`
+                    : `${seatPoint.zone.code} 區`}
+                </span>
+              </div>
+              <div
+                role="radiogroup"
+                aria-label={
+                  lang === 'ko' ? '내 좌석 구역 선택' : '選擇我的座位區域'
                 }
-                className="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--content)] px-3.5 py-2.5 text-sm font-semibold text-[var(--foreground)] focus:border-[var(--primary)] focus:outline-none ui-transition"
+                className="mt-2 flex flex-nowrap items-center gap-1 overflow-x-auto pb-1"
               >
-                <optgroup
-                  label={
-                    lang === 'ko'
-                      ? '북측 오렌지존 (R–L)'
-                      : '北側橙客席（R–L）'
-                  }
-                >
-                  {SELECTABLE_AUDIENCE_ZONES.filter(
-                    (z) => z.group === 'north_orange'
-                  ).map((z) => (
-                    <option key={z.id} value={z.id}>
-                      {lang === 'ko' ? z.labelKo : z.labelZh}
-                    </option>
-                  ))}
-                </optgroup>
-                <optgroup
-                  label={
-                    lang === 'ko' ? '동측 오렌지존 (K)' : '東側橙客席（K）'
-                  }
-                >
-                  {SELECTABLE_AUDIENCE_ZONES.filter((z) => z.id === 'K').map(
-                    (z) => (
-                      <option key={z.id} value={z.id}>
-                        {lang === 'ko' ? z.labelKo : z.labelZh}
-                      </option>
-                    )
-                  )}
-                </optgroup>
-                <optgroup
-                  label={
-                    lang === 'ko'
-                      ? '남측 1F 터미널석 (H–D)'
-                      : '南側航廈席 1F（H–D）'
-                  }
-                >
-                  {SELECTABLE_AUDIENCE_ZONES.filter(
-                    (z) => z.group === 'south_1f'
-                  ).map((z) => (
-                    <option key={z.id} value={z.id}>
-                      {lang === 'ko' ? z.labelKo : z.labelZh}
-                    </option>
-                  ))}
-                </optgroup>
-              </select>
+                {SELECTABLE_AUDIENCE_ZONES.map((z) => {
+                  const isActive = z.id === seatPoint.zone.id;
+                  return (
+                    <button
+                      key={z.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={isActive}
+                      onClick={() => handleSelectZone(z.id)}
+                      title={lang === 'ko' ? z.labelKo : z.labelZh}
+                      className={`shrink-0 min-w-[2rem] flex-1 rounded-lg border px-1.5 py-1.5 text-center font-display text-xs font-bold ui-transition cursor-pointer ${
+                        isActive
+                          ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs'
+                          : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)]'
+                      }`}
+                    >
+                      {z.code}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="mt-4 flex items-start justify-between gap-3 border-t border-[var(--border)] pt-3.5">
@@ -1387,47 +1188,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                 );
               })()}
 
-              <div className="mt-2 flex flex-wrap items-center gap-1 rounded-xl bg-[var(--content)] p-2">
-                {getOrderedSeatNumbers(seatPoint.zone, seatSelection.row).map(
-                  (num) => {
-                    const isCurrent = num === seatPoint.estimatedSeatNumber;
-                    return (
-                      <React.Fragment key={num}>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onSeatSelectionChange({
-                              ...seatSelection,
-                              seatRatio: seatNumberToRatio(
-                                seatPoint.zone,
-                                num,
-                                seatSelection.row
-                              ),
-                            })
-                          }
-                          className={`min-w-[1.75rem] flex-1 rounded-md px-1.5 py-1 text-xs font-medium tabular-nums ui-transition cursor-pointer ${
-                            isCurrent
-                              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-bold'
-                              : 'bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--primary)]/15 hover:text-[var(--primary)]'
-                          }`}
-                        >
-                          {num}
-                        </button>
-                        {seatPoint.zone.aisleAfterSeat === num && (
-                          <span
-                            title={lang === 'ko' ? '통로' : '走道'}
-                            className="px-1 text-[10px] font-medium text-[var(--muted-foreground)] select-none"
-                          >
-                            |
-                          </span>
-                        )}
-                      </React.Fragment>
-                    );
-                  }
-                )}
-              </div>
-
-              <div className="mt-2 grid grid-cols-3 gap-1.5 rounded-xl bg-[var(--content)] p-1 text-xs font-medium">
+              <div className="mt-2.5 grid grid-cols-3 gap-1.5 rounded-xl bg-[var(--content)] p-1 text-xs font-medium">
                 {[
                   { label: t('lateralLeft'), val: -0.75 },
                   { label: t('lateralCenter'), val: 0 },
@@ -1494,7 +1255,9 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                             #{member.number}
                           </span>
                           {isFav && (
-                            <span className="text-xs text-[var(--primary)]">♥</span>
+                            <span className="inline-flex items-center gap-0.5 rounded bg-[var(--primary)]/15 px-1.5 py-0.5 text-[10px] font-bold text-[var(--primary)]">
+                              ♥ {lang === 'ko' ? '최애' : '主推'}
+                            </span>
                           )}
                         </div>
                         <div className="mt-0.5 text-xs text-[var(--muted-foreground)]">
