@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useState } from 'react';
+﻿import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AUDIENCE_ZONES,
   CAMERA_GEARS,
@@ -24,6 +24,12 @@ import {
   type FirstHalfStationMatch,
 } from '../data/schedule';
 import { useLanguage } from '../i18n/LanguageContext';
+import {
+  KEYBOARD_TOY_PIANO_HZ,
+  ZONE_TOY_PIANO_HZ,
+  playNextRickNote,
+  playPianoNote,
+} from '../utils/pianoAudio';
 import { MemberPortrait } from './MemberPortrait';
 
 interface SeatRadarSectionProps {
@@ -83,6 +89,36 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
   const { lang, t, getMemberName } = useLanguage();
   const [showFullTable, setShowFullTable] = useState(false);
   const [audiencePerspective, setAudiencePerspective] = useState(true);
+  const [showRickMv, setShowRickMv] = useState(false);
+  const zoneSliderLastIdxRef = useRef<number | null>(null);
+  const zoneSliderLastDirRef = useRef<'left' | 'right' | null>(null);
+  const zoneSliderReversalCountRef = useRef(0);
+  const zoneSliderLastTimeRef = useRef(0);
+
+  // Physical keyboard toy-piano Easter egg (does not alter current UI)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      const active = document.activeElement as HTMLElement | null;
+      if (active) {
+        const tag = active.tagName;
+        if (
+          tag === 'TEXTAREA' ||
+          tag === 'SELECT' ||
+          active.isContentEditable ||
+          (tag === 'INPUT' && (active as HTMLInputElement).type !== 'range')
+        ) {
+          return;
+        }
+      }
+      const freq = KEYBOARD_TOY_PIANO_HZ[e.key.toLowerCase()];
+      if (freq) {
+        playPianoNote(freq, 'toy_piano');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const activeMatch: FirstHalfStationMatch = useMemo(() => {
     return (
@@ -1076,7 +1112,44 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                     )
                   )}
                   onChange={(e) => {
-                    const target = SELECTABLE_AUDIENCE_ZONES[Number(e.target.value)];
+                    const nextIdx = Number(e.target.value);
+                    const prevIdx =
+                      zoneSliderLastIdxRef.current ??
+                      Math.max(
+                        0,
+                        SELECTABLE_AUDIENCE_ZONES.findIndex(
+                          (z) => z.id === seatPoint.zone.id
+                        )
+                      );
+                    const now = Date.now();
+                    if (now - zoneSliderLastTimeRef.current > 5000) {
+                      zoneSliderReversalCountRef.current = 0;
+                      zoneSliderLastDirRef.current = null;
+                    }
+                    zoneSliderLastTimeRef.current = now;
+
+                    if (nextIdx > prevIdx) {
+                      // Only play Never Gonna Give You Up piano notes when dragging right
+                      playNextRickNote();
+                      if (zoneSliderLastDirRef.current === 'left') {
+                        zoneSliderReversalCountRef.current += 1;
+                      }
+                      zoneSliderLastDirRef.current = 'right';
+                    } else if (nextIdx < prevIdx) {
+                      if (zoneSliderLastDirRef.current === 'right') {
+                        zoneSliderReversalCountRef.current += 1;
+                      }
+                      zoneSliderLastDirRef.current = 'left';
+                    }
+                    zoneSliderLastIdxRef.current = nextIdx;
+
+                    if (zoneSliderReversalCountRef.current >= 6) {
+                      zoneSliderReversalCountRef.current = 0;
+                      zoneSliderLastDirRef.current = null;
+                      setShowRickMv(true);
+                    }
+
+                    const target = SELECTABLE_AUDIENCE_ZONES[nextIdx];
                     if (target) handleSelectZone(target.id);
                   }}
                   className="mt-1.5 sm:mt-2 h-1.5 sm:h-2 w-full cursor-pointer appearance-none rounded-lg bg-[var(--content)] accent-[var(--primary)]"
@@ -1099,7 +1172,11 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                           type="button"
                           role="radio"
                           aria-checked={isActive}
-                          onClick={() => handleSelectZone(z.id)}
+                          onClick={() => {
+                            const freq = ZONE_TOY_PIANO_HZ[z.id];
+                            if (freq) playPianoNote(freq, 'toy_piano');
+                            handleSelectZone(z.id);
+                          }}
                           title={lang === 'ko' ? z.labelKo : z.labelZh}
                           className={`rounded-md sm:rounded-lg border py-1 sm:py-1.5 text-center font-display text-[11px] sm:text-xs font-bold ui-transition cursor-pointer ${
                             isActive
@@ -1122,7 +1199,11 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                           type="button"
                           role="radio"
                           aria-checked={isActive}
-                          onClick={() => handleSelectZone(z.id)}
+                          onClick={() => {
+                            const freq = ZONE_TOY_PIANO_HZ[z.id];
+                            if (freq) playPianoNote(freq, 'toy_piano');
+                            handleSelectZone(z.id);
+                          }}
                           title={lang === 'ko' ? z.labelKo : z.labelZh}
                           className={`rounded-md sm:rounded-lg border py-1 sm:py-1.5 text-center font-display text-[11px] sm:text-xs font-bold ui-transition cursor-pointer ${
                             isActive
@@ -1617,6 +1698,54 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
           </div>
         )}
       </div>
+
+      {/* Easter Egg MV Modal (triggered by dragging zone slider back & forth 6 times) */}
+      {showRickMv && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Never Gonna Give You Up MV"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#081126]/75 p-4 backdrop-blur-sm"
+          onClick={() => setShowRickMv(false)}
+        >
+          <div
+            className="w-full max-w-xl rounded-2xl border border-[var(--border)] bg-[#0b1330] p-4 text-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <span className="font-display text-sm font-bold text-[#ff9e5e]">
+                Never Gonna Give You Up
+              </span>
+              <div className="flex items-center gap-3 text-xs">
+                <a
+                  href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-300 underline hover:text-white"
+                >
+                  YouTube ↗
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowRickMv(false)}
+                  className="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-semibold text-white hover:bg-white/20 cursor-pointer"
+                >
+                  {lang === 'ko' ? '닫기' : '關閉'}
+                </button>
+              </div>
+            </div>
+            <div className="aspect-video w-full overflow-hidden rounded-xl bg-black">
+              <iframe
+                src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0"
+                title="Never Gonna Give You Up"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="h-full w-full border-0"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
