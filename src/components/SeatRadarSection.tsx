@@ -8,6 +8,7 @@ import {
   evaluateMemberSight,
   getCameraGearProfile,
   getOrderedSeatNumbers,
+  getRowSeatCount,
   seatNumberToRatio,
   type AudienceZoneId,
   type CameraGearId,
@@ -863,8 +864,8 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                 <optgroup
                   label={
                     lang === 'ko'
-                      ? '남측 1F 곡면 스탠드 (H–D)'
-                      : '南側 1F 弧形看台（H–D）'
+                      ? '남측 1F 터미널석 (H–D)'
+                      : '南側航廈席 1F（H–D）'
                   }
                 >
                   {SELECTABLE_AUDIENCE_ZONES.filter(
@@ -934,47 +935,52 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
               <div className="flex items-center justify-between text-xs text-[#c4d1e8]">
                 <span className="font-medium">
                   {t('lateralLabel')}（
-                  {seatPoint.zone.group === 'north_orange' ||
-                  seatPoint.zone.id === 'MACH_A' ||
-                  seatPoint.zone.id === 'MACH_B'
-                    ? lang === 'ko'
-                      ? '좌 홀수 · 우 짝수'
-                      : '奇數在左 · 偶數在右'
-                    : seatPoint.zone.side === 'south'
-                      ? lang === 'ko'
-                        ? '우측부터 1번'
-                        : '小號在右'
-                      : `1–${seatPoint.zone.seatCountPerRow} ${t('seatUnit')}`}
-                  ）
+                  {getRowSeatCount(seatPoint.zone, seatSelection.row)}→1{' '}
+                  {t('seatUnit')}）
                 </span>
                 <span className="tabular-nums font-semibold text-[#f4f7fc]">
                   {seatPoint.estimatedSeatNumber} {t('seatUnit')}
                 </span>
               </div>
 
-              <div className="mt-2 flex flex-wrap gap-1 rounded-xl bg-[#081126] p-2">
-                {getOrderedSeatNumbers(seatPoint.zone).map((num) => {
-                  const isCurrent = num === seatPoint.estimatedSeatNumber;
-                  return (
-                    <button
-                      key={num}
-                      type="button"
-                      onClick={() =>
-                        onSeatSelectionChange({
-                          ...seatSelection,
-                          seatRatio: seatNumberToRatio(seatPoint.zone, num),
-                        })
-                      }
-                      className={`min-w-[1.75rem] flex-1 rounded-md px-1.5 py-1 text-xs font-medium tabular-nums ui-transition cursor-pointer ${
-                        isCurrent
-                          ? 'bg-[#f36f21] text-white font-bold'
-                          : 'bg-[#0f1c38] text-[#c4d1e8] hover:bg-[#16284d] hover:text-white'
-                      }`}
-                    >
-                      {num}
-                    </button>
-                  );
-                })}
+              <div className="mt-2 flex flex-wrap items-center gap-1 rounded-xl bg-[#081126] p-2">
+                {getOrderedSeatNumbers(seatPoint.zone, seatSelection.row).map(
+                  (num) => {
+                    const isCurrent = num === seatPoint.estimatedSeatNumber;
+                    return (
+                      <React.Fragment key={num}>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onSeatSelectionChange({
+                              ...seatSelection,
+                              seatRatio: seatNumberToRatio(
+                                seatPoint.zone,
+                                num,
+                                seatSelection.row
+                              ),
+                            })
+                          }
+                          className={`min-w-[1.75rem] flex-1 rounded-md px-1.5 py-1 text-xs font-medium tabular-nums ui-transition cursor-pointer ${
+                            isCurrent
+                              ? 'bg-[#f36f21] text-white font-bold'
+                              : 'bg-[#0f1c38] text-[#c4d1e8] hover:bg-[#16284d] hover:text-white'
+                          }`}
+                        >
+                          {num}
+                        </button>
+                        {seatPoint.zone.aisleAfterSeat === num && (
+                          <span
+                            title={lang === 'ko' ? '통로' : '走道'}
+                            className="px-1 text-[10px] font-medium text-[#7388ad] select-none"
+                          >
+                            |
+                          </span>
+                        )}
+                      </React.Fragment>
+                    );
+                  }
+                )}
               </div>
 
               <div className="mt-2 grid grid-cols-3 gap-1.5 rounded-xl bg-[#081126] p-1 text-xs font-medium">

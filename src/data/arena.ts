@@ -166,6 +166,14 @@ export interface AudienceZoneSpec {
   subtitleKo: string;
   rowCount: number;
   seatCountPerRow: number;
+  /** Per-row seat count from row 1 (closest to court) to last row */
+  rowsSeats?: number[];
+  /** Seat numbering order from left to right ('desc': N->1, 'asc': 1->N) */
+  direction?: 'desc' | 'asc';
+  /** Visual aisle divider placed after this seat number (e.g. 5 -> 8..5 | 4..1) */
+  aisleAfterSeat?: number;
+  /** Official ibon ticket price (NTD) */
+  priceNtd?: number;
   /** Seat coordinate at front row center (meters; court center is 0,0) */
   frontCenter: Point2D;
   /** Unit vector pointing deeper into the stand (increasing row number) */
@@ -209,10 +217,14 @@ export const AUDIENCE_ZONES: AudienceZoneSpec[] = [
     code: 'R',
     labelZh: '橙客席 R 區',
     labelKo: '오렌지존 R구역',
-    subtitleZh: '北側手動看台最左側 · 8 排 · 凱莉正前方',
-    subtitleKo: '북측 스탠드 최좌측 · 8열',
+    subtitleZh: '北側橙客席 · 8 排 · 每排 8→1（走道 5|4）· NT$ 1,500',
+    subtitleKo: '북측 오렌지존 · 8열 · 8→1 · NT$ 1,500',
     rowCount: 8,
     seatCountPerRow: 8,
+    rowsSeats: [8, 8, 8, 8, 8, 8, 8, 8],
+    direction: 'desc',
+    aisleAfterSeat: 5,
+    priceNtd: 1500,
     frontCenter: { x: -13.2, y: -13.4 },
     depthDir: { x: 0, y: -1 },
     rowDepthMeters: 0.85,
@@ -232,10 +244,14 @@ export const AUDIENCE_ZONES: AudienceZoneSpec[] = [
     code: 'Q',
     labelZh: '橙客席 Q 區',
     labelKo: '오렌지존 Q구역',
-    subtitleZh: '北側手動看台 · 8 排 · 客隊後方偏左',
-    subtitleKo: '북측 스탠드 · 8열',
+    subtitleZh: '北側橙客席 · 8 排 · 每排 8→1（走道 5|4）· NT$ 1,700',
+    subtitleKo: '북측 오렌지존 · 8열 · 8→1 · NT$ 1,700',
     rowCount: 8,
     seatCountPerRow: 8,
+    rowsSeats: [8, 8, 8, 8, 8, 8, 8, 8],
+    direction: 'desc',
+    aisleAfterSeat: 5,
+    priceNtd: 1700,
     frontCenter: { x: -8.8, y: -13.4 },
     depthDir: { x: 0, y: -1 },
     rowDepthMeters: 0.85,
@@ -255,10 +271,14 @@ export const AUDIENCE_ZONES: AudienceZoneSpec[] = [
     code: 'P',
     labelZh: '橙客席 P 區',
     labelKo: '오렌지존 P구역',
-    subtitleZh: '北側手動看台 · 8 排 · 雙成員應援熱區',
-    subtitleKo: '북측 스탠드 · 8열 · 2인 응원 구역',
+    subtitleZh: '北側橙客席 · 8 排 · 每排 8→1（走道 5|4）· NT$ 1,800',
+    subtitleKo: '북측 오렌지존 · 8열 · 8→1 · NT$ 1,800',
     rowCount: 8,
-    seatCountPerRow: 7,
+    seatCountPerRow: 8,
+    rowsSeats: [8, 8, 8, 8, 8, 8, 8, 8],
+    direction: 'desc',
+    aisleAfterSeat: 5,
+    priceNtd: 1800,
     frontCenter: { x: -4.4, y: -13.4 },
     depthDir: { x: 0, y: -1 },
     rowDepthMeters: 0.85,
@@ -278,10 +298,14 @@ export const AUDIENCE_ZONES: AudienceZoneSpec[] = [
     code: 'O',
     labelZh: '橙客席 O 區',
     labelKo: '오렌지존 O구역',
-    subtitleZh: '北側正中央看台 · 8 排 · 雙成員 C 位核心區',
-    subtitleKo: '북측 정중앙 스탠드 · 8열 · 중앙 2인 구역',
+    subtitleZh: '北側正中央橙客席 · 8 排 · 每排 8→1（走道 5|4）· NT$ 1,800',
+    subtitleKo: '북측 중앙 오렌지존 · 8열 · 8→1 · NT$ 1,800',
     rowCount: 8,
     seatCountPerRow: 8,
+    rowsSeats: [8, 8, 8, 8, 8, 8, 8, 8],
+    direction: 'desc',
+    aisleAfterSeat: 5,
+    priceNtd: 1800,
     frontCenter: { x: 0, y: -13.4 },
     depthDir: { x: 0, y: -1 },
     rowDepthMeters: 0.85,
@@ -301,10 +325,14 @@ export const AUDIENCE_ZONES: AudienceZoneSpec[] = [
     code: 'N',
     labelZh: '橙客席 N 區',
     labelKo: '오렌지존 N구역',
-    subtitleZh: '北側手動看台 · 8 排 · 主隊後方雙成員區',
-    subtitleKo: '북측 스탠드 · 8열 · 2인 응원 구역',
+    subtitleZh: '北側橙客席 · 8 排 · 每排 8→1（走道 5|4）· NT$ 1,800',
+    subtitleKo: '북측 오렌지존 · 8열 · 8→1 · NT$ 1,800',
     rowCount: 8,
-    seatCountPerRow: 7,
+    seatCountPerRow: 8,
+    rowsSeats: [8, 8, 8, 8, 8, 8, 8, 8],
+    direction: 'desc',
+    aisleAfterSeat: 5,
+    priceNtd: 1800,
     frontCenter: { x: 4.4, y: -13.4 },
     depthDir: { x: 0, y: -1 },
     rowDepthMeters: 0.85,
@@ -324,10 +352,14 @@ export const AUDIENCE_ZONES: AudienceZoneSpec[] = [
     code: 'M',
     labelZh: '橙客席 M 區',
     labelKo: '오렌지존 M구역',
-    subtitleZh: '北側手動看台 · 8 排 · 主隊板凳區後方',
-    subtitleKo: '북측 스탠드 · 8열',
+    subtitleZh: '北側橙客席 · 8 排 · 每排 8→1（走道 5|4）· NT$ 1,700',
+    subtitleKo: '북측 오렌지존 · 8열 · 8→1 · NT$ 1,700',
     rowCount: 8,
     seatCountPerRow: 8,
+    rowsSeats: [8, 8, 8, 8, 8, 8, 8, 8],
+    direction: 'desc',
+    aisleAfterSeat: 5,
+    priceNtd: 1700,
     frontCenter: { x: 8.8, y: -13.4 },
     depthDir: { x: 0, y: -1 },
     rowDepthMeters: 0.85,
@@ -347,10 +379,14 @@ export const AUDIENCE_ZONES: AudienceZoneSpec[] = [
     code: 'L',
     labelZh: '橙客席 L 區',
     labelKo: '오렌지존 L구역',
-    subtitleZh: '北側手動看台最右側 · 8 排 · 鄰近 K 區',
-    subtitleKo: '북측 스탠드 최우측 · 8열',
+    subtitleZh: '北側橙客席 · 8 排 · 每排 8→1（走道 5|4）· NT$ 1,500',
+    subtitleKo: '북측 오렌지존 · 8열 · 8→1 · NT$ 1,500',
     rowCount: 8,
     seatCountPerRow: 8,
+    rowsSeats: [8, 8, 8, 8, 8, 8, 8, 8],
+    direction: 'desc',
+    aisleAfterSeat: 5,
+    priceNtd: 1500,
     frontCenter: { x: 13.2, y: -13.4 },
     depthDir: { x: 0, y: -1 },
     rowDepthMeters: 0.85,
@@ -394,10 +430,14 @@ export const AUDIENCE_ZONES: AudienceZoneSpec[] = [
     code: 'K',
     labelZh: '橙客席 K 區',
     labelKo: '오렌지존 K구역',
-    subtitleZh: '東側籃架旁專屬雙成員應援區 · 近距互動佳',
-    subtitleKo: '동측 골대 옆 2인 응원 구역',
-    rowCount: 6,
-    seatCountPerRow: 10,
+    subtitleZh: '東側橙客席 · 8 排 · 每排 8→1（走道 5|4）· NT$ 1,400',
+    subtitleKo: '동측 오렌지존 · 8열 · 8→1 · NT$ 1,400',
+    rowCount: 8,
+    seatCountPerRow: 8,
+    rowsSeats: [8, 8, 8, 8, 8, 8, 8, 8],
+    direction: 'desc',
+    aisleAfterSeat: 5,
+    priceNtd: 1400,
     frontCenter: { x: 19.2, y: -3.2 },
     depthDir: { x: 1, y: 0 },
     rowDepthMeters: 0.85,
@@ -606,12 +646,16 @@ export const AUDIENCE_ZONES: AudienceZoneSpec[] = [
     id: '1F_H',
     group: 'south_1f',
     code: 'H',
-    labelZh: '1F H 區（弧形斜角看台）',
-    labelKo: '1F H구역 (곡면 사선 스탠드)',
-    subtitleZh: '南側電動看台左翼 · 約 44° 斜向球場 · 14 排',
-    subtitleKo: '남측 전동 스탠드 좌익 · 약 44° 사선 · 14열',
-    rowCount: 14,
-    seatCountPerRow: 20,
+    labelZh: '航廈席 1F H 區',
+    labelKo: '1F H구역 (터미널석)',
+    subtitleZh: '南側航廈席左翼（約 44°）· 13 排 · 走道 11|10 · NT$ 500',
+    subtitleKo: '남측 터미널석 좌익 (약 44°) · 13열 · NT$ 500',
+    rowCount: 13,
+    seatCountPerRow: 25,
+    rowsSeats: [22, 22, 22, 22, 22, 23, 23, 23, 24, 24, 24, 25, 25],
+    direction: 'desc',
+    aisleAfterSeat: 11,
+    priceNtd: 500,
     frontCenter: { x: -15.4, y: 11.4 },
     depthDir: { x: -0.695, y: 0.719 },
     rowDepthMeters: 0.82,
@@ -629,12 +673,15 @@ export const AUDIENCE_ZONES: AudienceZoneSpec[] = [
     id: '1F_G',
     group: 'south_1f',
     code: 'G',
-    labelZh: '1F G 區（弧形斜角看台）',
-    labelKo: '1F G구역 (곡면 사선 스탠드)',
-    subtitleZh: '南側電動看台 · 約 23° 斜向球場 · 14 排',
-    subtitleKo: '남측 전동 스탠드 · 약 23° 사선 · 14열',
-    rowCount: 14,
-    seatCountPerRow: 22,
+    labelZh: '航廈席 1F G 區',
+    labelKo: '1F G구역 (터미널석)',
+    subtitleZh: '南側航廈席（約 23°）· 13 排 · 20→26 席 · NT$ 600',
+    subtitleKo: '남측 터미널석 (약 23°) · 13열 · NT$ 600',
+    rowCount: 13,
+    seatCountPerRow: 26,
+    rowsSeats: [20, 20, 20, 22, 22, 22, 24, 24, 24, 26, 26, 26, 26],
+    direction: 'desc',
+    priceNtd: 600,
     frontCenter: { x: -8.1, y: 15.1 },
     depthDir: { x: -0.391, y: 0.921 },
     rowDepthMeters: 0.82,
@@ -652,12 +699,15 @@ export const AUDIENCE_ZONES: AudienceZoneSpec[] = [
     id: '1F_F',
     group: 'south_1f',
     code: 'F',
-    labelZh: '1F F 區（弧形中央看台）',
-    labelKo: '1F F구역 (곡면 중앙)',
-    subtitleZh: '南側正中央電動看台 · 正向球場 · 14 排',
-    subtitleKo: '남측 정중앙 전동 스탠드 · 정면 · 14열',
-    rowCount: 14,
-    seatCountPerRow: 24,
+    labelZh: '航廈席 1F F 區',
+    labelKo: '1F F구역 (터미널석 중앙)',
+    subtitleZh: '南側正中央航廈席 · 13 排 · 20→26 席 · NT$ 700',
+    subtitleKo: '남측 정중앙 터미널석 · 13열 · NT$ 700',
+    rowCount: 13,
+    seatCountPerRow: 26,
+    rowsSeats: [20, 20, 20, 22, 22, 22, 24, 24, 24, 26, 26, 26, 26],
+    direction: 'desc',
+    priceNtd: 700,
     frontCenter: { x: 0, y: 16.4 },
     depthDir: { x: 0, y: 1 },
     rowDepthMeters: 0.82,
@@ -675,12 +725,15 @@ export const AUDIENCE_ZONES: AudienceZoneSpec[] = [
     id: '1F_E',
     group: 'south_1f',
     code: 'E',
-    labelZh: '1F E 區（弧形斜角看台）',
-    labelKo: '1F E구역 (곡면 사선 스탠드)',
-    subtitleZh: '南側電動看台 · 約 23° 斜向球場 · 14 排',
-    subtitleKo: '남측 전동 스탠드 · 약 23° 사선 · 14열',
-    rowCount: 14,
-    seatCountPerRow: 22,
+    labelZh: '航廈席 1F E 區',
+    labelKo: '1F E구역 (터미널석)',
+    subtitleZh: '南側航廈席（約 23°）· 13 排 · 20→26 席 · NT$ 600',
+    subtitleKo: '남측 터미널석 (약 23°) · 13열 · NT$ 600',
+    rowCount: 13,
+    seatCountPerRow: 26,
+    rowsSeats: [20, 20, 20, 22, 22, 22, 24, 24, 24, 26, 26, 26, 26],
+    direction: 'desc',
+    priceNtd: 600,
     frontCenter: { x: 8.1, y: 15.1 },
     depthDir: { x: 0.391, y: 0.921 },
     rowDepthMeters: 0.82,
@@ -698,12 +751,15 @@ export const AUDIENCE_ZONES: AudienceZoneSpec[] = [
     id: '1F_D',
     group: 'south_1f',
     code: 'D',
-    labelZh: '1F D 區（弧形斜角看台）',
-    labelKo: '1F D구역 (곡면 사선 스탠드)',
-    subtitleZh: '南側電動看台右翼 · 約 44° 斜向球場 · 鄰近 K 區 · 14 排',
-    subtitleKo: '남측 전동 스탠드 우익 · 약 44° 사선 · K구역 인접 · 14열',
-    rowCount: 14,
-    seatCountPerRow: 20,
+    labelZh: '航廈席 1F D 區',
+    labelKo: '1F D구역 (터미널석)',
+    subtitleZh: '南側航廈席右翼（約 44°）· 13 排 · 22→25 席 · NT$ 500',
+    subtitleKo: '남측 터미널석 우익 (약 44°) · 13열 · NT$ 500',
+    rowCount: 13,
+    seatCountPerRow: 25,
+    rowsSeats: [22, 22, 22, 22, 22, 23, 23, 23, 24, 24, 24, 25, 25],
+    direction: 'desc',
+    priceNtd: 500,
     frontCenter: { x: 15.4, y: 11.4 },
     depthDir: { x: 0.695, y: 0.719 },
     rowDepthMeters: 0.82,
@@ -996,31 +1052,29 @@ export interface ComputedSeatPoint {
   estimatedSeatNumber: number;
 }
 
-export function getOrderedSeatNumbers(zone: AudienceZoneSpec): number[] {
-  const n = Math.max(1, zone.seatCountPerRow);
-  if (zone.group === 'north_orange' || zone.id === 'MACH_A' || zone.id === 'MACH_B') {
-    // 北側看台：奇數在左（由外往內 ... 7,5,3,1），偶數在右（由內往外 2,4,6,8 ...）
-    const odds: number[] = [];
-    const evens: number[] = [];
-    for (let i = 1; i <= n; i++) {
-      if (i % 2 === 1) odds.push(i);
-      else evens.push(i);
-    }
-    odds.reverse();
-    return [...odds, ...evens];
+export function getRowSeatCount(zone: AudienceZoneSpec, row: number): number {
+  const idx = Math.max(0, Math.min(zone.rowCount - 1, row - 1));
+  return zone.rowsSeats?.[idx] ?? zone.seatCountPerRow;
+}
+
+export function getOrderedSeatNumbers(
+  zone: AudienceZoneSpec,
+  row: number = 1
+): number[] {
+  const n = Math.max(1, getRowSeatCount(zone, row));
+  if (zone.direction === 'asc') {
+    return Array.from({ length: n }, (_, i) => i + 1);
   }
-  if (zone.side === 'south') {
-    // 南側看台：小號在右邊（由左至右為大號遞減至 1 號）
-    return Array.from({ length: n }, (_, i) => n - i);
-  }
-  return Array.from({ length: n }, (_, i) => i + 1);
+  // ibon 桃園巨蛋可選位區域（橙客席 K–R、航廈席 H–D）皆為連續編號且由左至右遞減至 1
+  return Array.from({ length: n }, (_, i) => n - i);
 }
 
 export function ratioToSeatNumber(
   zone: AudienceZoneSpec,
-  seatRatio: number
+  seatRatio: number,
+  row: number = 1
 ): number {
-  const ordered = getOrderedSeatNumbers(zone);
+  const ordered = getOrderedSeatNumbers(zone, row);
   const clamped = Math.max(-1, Math.min(1, seatRatio));
   const idx = Math.max(
     0,
@@ -1034,9 +1088,10 @@ export function ratioToSeatNumber(
 
 export function seatNumberToRatio(
   zone: AudienceZoneSpec,
-  seatNumber: number
+  seatNumber: number,
+  row: number = 1
 ): number {
-  const ordered = getOrderedSeatNumbers(zone);
+  const ordered = getOrderedSeatNumbers(zone, row);
   if (ordered.length <= 1) return 0;
   const idx = ordered.indexOf(seatNumber);
   if (idx === -1) return 0;
@@ -1066,7 +1121,7 @@ export function computeUserSeatPoint(sel: UserSeatSelection): ComputedSeatPoint 
   const elevation =
     zone.baseElevation + (clampedRow - 1) * zone.rowElevationStep;
 
-  const estimatedSeatNumber = ratioToSeatNumber(zone, clampedRatio);
+  const estimatedSeatNumber = ratioToSeatNumber(zone, clampedRatio, clampedRow);
 
   return { x, y, elevation, zone, estimatedSeatNumber };
 }
