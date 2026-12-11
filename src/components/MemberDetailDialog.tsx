@@ -3,6 +3,7 @@ import type { CheerStationZoneId } from '../data/arena';
 import type { PilotsCrewMember } from '../data/members';
 import { useLanguage } from '../i18n/LanguageContext';
 import { MemberPortrait } from './MemberPortrait';
+import { MEMBER_EXTRAS } from '../data/memberExtras';
 
 interface MemberDetailDialogProps {
   member: PilotsCrewMember | null;
@@ -101,6 +102,26 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
               <p className="mt-4 text-sm leading-relaxed text-[#d7e2f4]">
                 {lang === 'ko' ? member.bioKo : member.bioZh}
               </p>
+
+              {MEMBER_EXTRAS[member.id] && (
+                <div className="mt-4">
+                  <h4 className="text-xs font-semibold text-[#93a7cb]">
+                    {lang === 'ko' ? '경력 및 하이라이트' : '經歷與亮點'}
+                  </h4>
+                  <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-[#d7e2f4] marker:text-[#f36f21]">
+                    {(lang === 'ko'
+                      ? MEMBER_EXTRAS[member.id].ko
+                      : MEMBER_EXTRAS[member.id].zh
+                    ).map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-2 text-xs text-[#7388ad]">
+                    {lang === 'ko' ? '출처' : '資料來源'}：
+                    {MEMBER_EXTRAS[member.id].sources.join('、')}
+                  </p>
+                </div>
+              )}
 
               <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-white/10 pt-4 text-sm">
                 <div>
