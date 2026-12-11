@@ -259,7 +259,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     nameZh: '金世星',
     nameEn: 'Kim Sae-byeol',
     nameKo: '김새별',
-    number: '19',
+    number: '11',
     category: 'kr_member',
     joinSeason: '2025-26',
     birthday: '1 月 11 日',
