@@ -1712,15 +1712,15 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
         )}
       </div>
 
-      {/* Ad-Free Built-in Synth MV Modal (triggered by 4 back-and-forth zone slider swings) */}
+      {/* Built-in Synth MV Modal (triggered by 4 back-and-forth zone slider swings) */}
       {showRickMv && (() => {
-        const lyrics = [
-          'Never gonna give you up',
-          'Never gonna let you down',
-          'Never gonna run around and desert you',
-          'Never gonna make you cry',
-        ];
-        const activeLyric = lyrics[Math.floor(rickBeatStep / 8) % lyrics.length];
+        const modStep = rickBeatStep % 64;
+        const activeLyric =
+          modStep < 16
+            ? 'Never gonna give you up'
+            : modStep < 32
+              ? 'Never gonna let you down'
+              : 'Never gonna run around and desert you';
         const isAccent = rickBeatStep % 4 === 0;
         return (
           <div
@@ -1735,14 +1735,9 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mb-3 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="font-display text-sm font-bold text-[#ff9e5e]">
-                    Never Gonna Give You Up
-                  </span>
-                  <span className="rounded bg-[#22c55e]/20 px-2 py-0.5 text-[10px] font-semibold text-[#4ade80]">
-                    {lang === 'ko' ? '광고 없음 · 내장 신스' : '無廣告 · 內建合成器 MV'}
-                  </span>
-                </div>
+                <span className="font-display text-sm font-bold text-[#ff9e5e]">
+                  Never Gonna Give You Up
+                </span>
                 <div className="flex items-center gap-3 text-xs">
                   <a
                     href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"

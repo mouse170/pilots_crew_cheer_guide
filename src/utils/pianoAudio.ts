@@ -158,34 +158,52 @@ export const KEYBOARD_TOY_PIANO_HZ: Record<string, number> = {
 };
 
 /**
- * Ad-free Web Audio 80s synth arrangement of "Never Gonna Give You Up"
+ * Web Audio 80s synth arrangement of "Never Gonna Give You Up" full chorus hook
+ * ("Never gonna give you up" -> "Never gonna let you down" -> "Never gonna run around and desert you")
  * Returns a cleanup function to stop playback immediately.
  */
 export function startRickrollSong(onStep?: (step: number) => void): () => void {
   const ctx = getAudioContext();
   if (!ctx) return () => {};
 
-  // 113 BPM -> 16th note ~ 132ms
+  // 113 BPM -> 16th note ~ 135ms
   const stepMs = 135;
   let step = 0;
   let stopped = false;
 
-  // 32-step (2-bar) chorus hook in C major: [melodyHz | null, bassHz | null]
   const F2 = 87.31;
   const G2 = 98.0;
   const A2 = 110.0;
   const E2 = 82.41;
 
+  // 64-step (4-bar) full chorus:
+  // Steps 0-15:  Never gonna give you up
+  // Steps 16-31: Never gonna let you down
+  // Steps 32-63: Never gonna run around and desert you
   const pattern: Array<[number | null, number | null, boolean]> = [
+    // Bar 1: Never gonna give you up
     [C4, F2, true],   [D4, null, false], [F4, F2, false],  [D4, null, false],
     [A4, G2, true],   [null, null, false],[A4, G2, false], [null, null, false],
-    [G4, A2, true],   [null, null, false],[null, A2, false],[C4, null, false],
-    [D4, E2, true],   [F4, null, false], [D4, E2, false],  [null, null, false],
+    [G4, A2, true],   [null, null, false],[null, A2, false],[null, null, false],
+    [null, E2, true], [null, null, false],[null, E2, false],[null, null, false],
 
-    [G4, F2, true],   [null, null, false],[G4, F2, false],  [null, null, false],
-    [F4, G2, true],   [E4, null, false], [D4, G2, false],  [null, null, false],
-    [C4, A2, true],   [D4, null, false], [F4, A2, false],  [D4, null, false],
-    [F4, G2, true],   [null, null, false],[G4, G2, false],  [E4, null, false],
+    // Bar 2: Never gonna let you down
+    [C4, F2, true],   [D4, null, false], [F4, F2, false],  [D4, null, false],
+    [G4, G2, true],   [null, null, false],[G4, G2, false], [null, null, false],
+    [F4, A2, true],   [null, null, false],[E4, A2, false], [D4, null, false],
+    [null, E2, true], [null, null, false],[null, E2, false],[null, null, false],
+
+    // Bar 3: Never gonna run around
+    [C4, F2, true],   [D4, null, false], [F4, F2, false],  [D4, null, false],
+    [F4, G2, true],   [null, null, false],[G4, G2, false], [null, null, false],
+    [E4, A2, true],   [null, null, false],[D4, A2, false], [C4, null, false],
+    [null, E2, true], [null, null, false],[C4, E2, false], [null, null, false],
+
+    // Bar 4: and desert you (resolving on G4 -> F4)
+    [G4, F2, true],   [null, null, false],[null, F2, false],[null, null, false],
+    [F4, G2, true],   [null, null, false],[null, G2, false],[null, null, false],
+    [null, A2, true], [null, null, false],[null, A2, false],[null, null, false],
+    [null, G2, true], [null, null, false],[null, G2, false],[null, null, false],
   ];
 
   const playDrum = (isKick: boolean, isSnare: boolean) => {
