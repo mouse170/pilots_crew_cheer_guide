@@ -5,6 +5,8 @@ import {
   computeUserSeatPoint,
   evaluateMemberSight,
   getCameraGearProfile,
+  getOrderedSeatNumbers,
+  seatNumberToRatio,
   type AudienceZoneId,
   type CameraGearId,
   type CheerStationZoneId,
@@ -941,35 +943,55 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
               />
             </div>
 
-            {/* Lateral Position & Exact Seat Number Control */}
+            {/* Lateral Position & Physical Seat Number Picker */}
             <div className="mt-4">
               <div className="flex items-center justify-between text-xs text-[#c4d1e8]">
-                <label htmlFor="seat-num-slider" className="font-medium">
-                  {t('lateralLabel')}（1–{seatPoint.zone.seatCountPerRow}{' '}
-                  {t('seatUnit')}）
-                </label>
+                <span className="font-medium">
+                  {t('lateralLabel')}（
+                  {seatPoint.zone.group === 'north_orange' ||
+                  seatPoint.zone.id === 'MACH_A' ||
+                  seatPoint.zone.id === 'MACH_B'
+                    ? lang === 'ko'
+                      ? '좌 홀수 · 우 짝수'
+                      : '奇數在左 · 偶數在右'
+                    : seatPoint.zone.side === 'south'
+                      ? lang === 'ko'
+                        ? '우측부터 1번'
+                        : '小號在右'
+                      : `1–${seatPoint.zone.seatCountPerRow} ${t('seatUnit')}`}
+                  ）
+                </span>
                 <span className="tabular-nums font-semibold text-[#f4f7fc]">
                   {seatPoint.estimatedSeatNumber} {t('seatUnit')}
                 </span>
               </div>
-              <input
-                id="seat-num-slider"
-                type="range"
-                min={1}
-                max={seatPoint.zone.seatCountPerRow}
-                value={seatPoint.estimatedSeatNumber}
-                onChange={(e) => {
-                  const num = Number(e.target.value);
-                  const max = Math.max(2, seatPoint.zone.seatCountPerRow);
-                  const ratio = ((num - 1) / (max - 1)) * 2 - 1;
-                  onSeatSelectionChange({
-                    ...seatSelection,
-                    seatRatio: ratio,
-                  });
-                }}
-                className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#1c2e57] accent-[#f36f21]"
-              />
-              <div className="mt-2.5 grid grid-cols-3 gap-1.5 rounded-xl bg-[#081126] p-1 text-xs font-medium">
+
+              <div className="mt-2 flex flex-wrap gap-1 rounded-xl bg-[#081126] p-2">
+                {getOrderedSeatNumbers(seatPoint.zone).map((num) => {
+                  const isCurrent = num === seatPoint.estimatedSeatNumber;
+                  return (
+                    <button
+                      key={num}
+                      type="button"
+                      onClick={() =>
+                        onSeatSelectionChange({
+                          ...seatSelection,
+                          seatRatio: seatNumberToRatio(seatPoint.zone, num),
+                        })
+                      }
+                      className={`min-w-[1.75rem] flex-1 rounded-md px-1.5 py-1 text-xs font-medium tabular-nums ui-transition cursor-pointer ${
+                        isCurrent
+                          ? 'bg-[#f36f21] text-white font-bold'
+                          : 'bg-[#0f1c38] text-[#c4d1e8] hover:bg-[#16284d] hover:text-white'
+                      }`}
+                    >
+                      {num}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-2 grid grid-cols-3 gap-1.5 rounded-xl bg-[#081126] p-1 text-xs font-medium">
                 {[
                   { label: t('lateralLeft'), val: -0.75 },
                   { label: t('lateralCenter'), val: 0 },

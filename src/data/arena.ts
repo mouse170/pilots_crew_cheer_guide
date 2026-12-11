@@ -976,6 +976,53 @@ export interface ComputedSeatPoint {
   estimatedSeatNumber: number;
 }
 
+export function getOrderedSeatNumbers(zone: AudienceZoneSpec): number[] {
+  const n = Math.max(1, zone.seatCountPerRow);
+  if (zone.group === 'north_orange' || zone.id === 'MACH_A' || zone.id === 'MACH_B') {
+    // 北側看台：奇數在左（由外往內 ... 7,5,3,1），偶數在右（由內往外 2,4,6,8 ...）
+    const odds: number[] = [];
+    const evens: number[] = [];
+    for (let i = 1; i <= n; i++) {
+      if (i % 2 === 1) odds.push(i);
+      else evens.push(i);
+    }
+    odds.reverse();
+    return [...odds, ...evens];
+  }
+  if (zone.side === 'south') {
+    // 南側看台：小號在右邊（由左至右為大號遞減至 1 號）
+    return Array.from({ length: n }, (_, i) => n - i);
+  }
+  return Array.from({ length: n }, (_, i) => i + 1);
+}
+
+export function ratioToSeatNumber(
+  zone: AudienceZoneSpec,
+  seatRatio: number
+): number {
+  const ordered = getOrderedSeatNumbers(zone);
+  const clamped = Math.max(-1, Math.min(1, seatRatio));
+  const idx = Math.max(
+    0,
+    Math.min(
+      ordered.length - 1,
+      Math.round(((clamped + 1) / 2) * (ordered.length - 1))
+    )
+  );
+  return ordered[idx];
+}
+
+export function seatNumberToRatio(
+  zone: AudienceZoneSpec,
+  seatNumber: number
+): number {
+  const ordered = getOrderedSeatNumbers(zone);
+  if (ordered.length <= 1) return 0;
+  const idx = ordered.indexOf(seatNumber);
+  if (idx === -1) return 0;
+  return (idx / (ordered.length - 1)) * 2 - 1;
+}
+
 export function computeUserSeatPoint(sel: UserSeatSelection): ComputedSeatPoint {
   const zone = AUDIENCE_ZONE_MAP.get(sel.zoneId) ?? AUDIENCE_ZONES[3]; // default O
   const clampedRow = Math.max(1, Math.min(zone.rowCount, sel.row));
@@ -995,13 +1042,7 @@ export function computeUserSeatPoint(sel: UserSeatSelection): ComputedSeatPoint 
   const elevation =
     zone.baseElevation + (clampedRow - 1) * zone.rowElevationStep;
 
-  const estimatedSeatNumber = Math.max(
-    1,
-    Math.min(
-      zone.seatCountPerRow,
-      Math.round(((clampedRatio + 1) / 2) * (zone.seatCountPerRow - 1)) + 1
-    )
-  );
+  const estimatedSeatNumber = ratioToSeatNumber(zone, clampedRatio);
 
   return { x, y, elevation, zone, estimatedSeatNumber };
 }
