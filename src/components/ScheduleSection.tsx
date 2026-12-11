@@ -37,7 +37,7 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({
   return (
     <section
       id="schedule-section"
-      className="mx-auto max-w-7xl border-t border-[var(--border)] px-4 py-14 sm:px-6 lg:px-8"
+      className="mx-auto max-w-7xl xl:max-w-[1400px] border-t border-[var(--border)] px-4 py-14 sm:px-6 lg:px-8"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>

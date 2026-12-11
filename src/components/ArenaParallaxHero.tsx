@@ -190,17 +190,24 @@ export const ArenaParallaxHero: React.FC<ArenaParallaxHeroProps> = ({
 
         {/* Plane 2: z-mid (Monumental centered title & single primary CTA) */}
         <div
-          className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-5 text-center sm:px-8"
+          className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-5 text-center sm:px-8"
           style={{ transform: titleTransform }}
         >
           <h1
-            className="font-display font-extrabold tracking-[-0.03em] text-[var(--accent-navy)] leading-[1.06]"
-            style={{ fontSize: 'clamp(2.35rem, 6.2vw, 4.85rem)' }}
+            className="font-display font-extrabold tracking-[-0.02em] text-[var(--accent-navy)] leading-[1.12] [text-wrap:balance]"
+            style={{ fontSize: 'clamp(2.05rem, 4.5vw, 4.15rem)' }}
           >
-            {t('heroTitle')}
+            {lang === 'ko' ? (
+              t('heroTitle')
+            ) : (
+              <>
+                <span className="inline-block">Pilots Crew</span>{' '}
+                <span className="inline-block">桃園巨蛋應援指南</span>
+              </>
+            )}
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base font-medium leading-relaxed text-[#2c365e] sm:text-lg">
+          <p className="mt-5 max-w-3xl [text-wrap:balance] text-base font-medium leading-relaxed text-[#2c365e] sm:text-lg">
             {t('heroSubtitle')}
           </p>
 
