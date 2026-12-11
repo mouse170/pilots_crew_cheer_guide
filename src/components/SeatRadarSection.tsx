@@ -82,6 +82,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
 }) => {
   const { lang, t, getMemberName } = useLanguage();
   const [showFullTable, setShowFullTable] = useState(false);
+  const [audiencePerspective, setAudiencePerspective] = useState(true);
 
   const activeMatch: FirstHalfStationMatch = useMemo(() => {
     return (
@@ -187,6 +188,76 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
   );
   const greenRadiusPx = activeGear.greenMaxMeters * 13.4;
   const yellowRadiusPx = activeGear.yellowMaxMeters * 13.4;
+
+  // Rotate full-arena SVG so the selected stand's viewDir points UP (audience facing court)
+  const { arenaRotDeg, arenaScale } = useMemo(() => {
+    if (!audiencePerspective) return { arenaRotDeg: 0, arenaScale: 1 };
+    const vx = seatPoint.zone.viewDir.x;
+    const vy = seatPoint.zone.viewDir.y;
+    const deg = -90 - (Math.atan2(vy, vx) * 180) / Math.PI;
+    const rad = (deg * Math.PI) / 180;
+    const scale =
+      (1 / (Math.abs(Math.cos(rad)) + Math.abs(Math.sin(rad)) * 1.44)) * 0.94;
+    return { arenaRotDeg: deg, arenaScale: scale };
+  }, [audiencePerspective, seatPoint.zone.viewDir.x, seatPoint.zone.viewDir.y]);
+
+  // Compute 2D positions for the Audience-Facing-Court Schematic ("成員在我哪")
+  const schematicNodes = useMemo(() => {
+    const cx = 320;
+    const cy = 232;
+    const maxDisplayMeters = Math.max(activeGear.yellowMaxMeters * 1.15, 22);
+    const maxFrontRadius = 186;
+
+    const nodes = evaluations.map((ev) => {
+      const rad = (ev.bearingFromFanDeg * Math.PI) / 180;
+      const isBehind = Math.abs(ev.bearingFromFanDeg) > 105;
+      const rawR = Math.max(
+        34,
+        Math.min(maxFrontRadius, (ev.distanceMeters / maxDisplayMeters) * maxFrontRadius)
+      );
+      const r = isBehind ? Math.min(54, rawR * 0.36) : rawR;
+      return {
+        ev,
+        x: cx + Math.sin(rad) * r,
+        y: cy - Math.cos(rad) * r,
+      };
+    });
+
+    // Light collision separation so adjacent cheerleaders remain legible
+    for (let iter = 0; iter < 4; iter += 1) {
+      for (let i = 0; i < nodes.length; i += 1) {
+        for (let j = i + 1; j < nodes.length; j += 1) {
+          const dx = nodes[j].x - nodes[i].x;
+          const dy = nodes[j].y - nodes[i].y;
+          const dist = Math.hypot(dx, dy);
+          const minDist = 34;
+          if (dist < minDist) {
+            const nx = dist > 0.01 ? dx / dist : 1;
+            const ny = dist > 0.01 ? dy / dist : 0;
+            const push = (minDist - dist) * 0.5;
+            nodes[i].x = Math.max(36, Math.min(604, nodes[i].x - nx * push));
+            nodes[i].y = Math.max(38, Math.min(286, nodes[i].y - ny * push));
+            nodes[j].x = Math.max(36, Math.min(604, nodes[j].x + nx * push));
+            nodes[j].y = Math.max(38, Math.min(286, nodes[j].y + ny * push));
+          }
+        }
+      }
+    }
+
+    return {
+      cx,
+      cy,
+      greenArcR: Math.min(
+        maxFrontRadius,
+        (activeGear.greenMaxMeters / maxDisplayMeters) * maxFrontRadius
+      ),
+      yellowArcR: Math.min(
+        maxFrontRadius,
+        (activeGear.yellowMaxMeters / maxDisplayMeters) * maxFrontRadius
+      ),
+      nodes,
+    };
+  }, [evaluations, activeGear.greenMaxMeters, activeGear.yellowMaxMeters]);
 
   const handleSelectZone = (zoneId: AudienceZoneId) => {
     const targetZone = SELECTABLE_AUDIENCE_ZONES.find((z) => z.id === zoneId);
@@ -384,11 +455,35 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                 {t('legendRed')} ({trafficCounts.red})
               </span>
             </div>
-            <span className="text-[var(--primary)] font-semibold">
-              {lang === 'ko'
-                ? '지도 구역을 클릭해 좌석 선택'
-                : '點擊圖面分區即可切換座位'}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={audiencePerspective}
+                onClick={() => setAudiencePerspective((v) => !v)}
+                className={`inline-flex items-center gap-2 rounded-lg border px-2.5 py-1 text-xs font-semibold ui-transition cursor-pointer ${
+                  audiencePerspective
+                    ? 'border-[var(--primary)] bg-[var(--primary)]/12 text-[var(--primary)]'
+                    : 'border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+                }`}
+              >
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    audiencePerspective
+                      ? 'bg-[var(--primary)]'
+                      : 'bg-[var(--muted-foreground)]/50'
+                  }`}
+                />
+                {lang === 'ko'
+                  ? '관객 시점(코트 정면) 회전 & 배치도'
+                  : '觀眾面向球場視角（含成員位置示意圖）'}
+              </button>
+              <span className="text-[var(--primary)] font-semibold hidden sm:inline">
+                {lang === 'ko'
+                  ? '지도 구역을 클릭해 좌석 선택'
+                  : '點擊圖面分區即可切換座位'}
+              </span>
+            </div>
           </div>
 
           <div className="relative overflow-hidden rounded-xl border border-[var(--border)] bg-[#141a3d]">
@@ -417,9 +512,17 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                     <circle cx={ev.svgPos.x} cy={ev.svgPos.y} r="17" />
                   </clipPath>
                 ))}
+                {schematicNodes.nodes.map(({ ev, x, y }) => (
+                  <clipPath key={`sch-clip-${ev.memberId}`} id={`schematic-avatar-${ev.memberId}`}>
+                    <circle cx={x} cy={y} r="13" />
+                  </clipPath>
+                ))}
               </defs>
 
               <g clipPath="url(#arena-clip)">
+                <g
+                  transform={`translate(500, 330) rotate(${arenaRotDeg}) scale(${arenaScale}) translate(-500, -295)`}
+                >
                 {/* Outer Dome Outline */}
                 <ellipse
                   cx="500"
@@ -471,6 +574,11 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                     fontSize="20"
                     fontWeight="700"
                     fontFamily="Space Grotesk, sans-serif"
+                    transform={
+                      arenaRotDeg !== 0
+                        ? `rotate(${-arenaRotDeg}, 500, 258)`
+                        : undefined
+                    }
                   >
                     P
                   </text>
@@ -519,6 +627,11 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                     textAnchor="middle"
                     fill="#93a7cb"
                     fontSize="11"
+                    transform={
+                      arenaRotDeg !== 0
+                        ? `rotate(${-arenaRotDeg}, 386, 166)`
+                        : undefined
+                    }
                   >
                     {lang === 'ko' ? '원정 벤치' : '客隊'}
                   </text>
@@ -529,6 +642,11 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                     fill="#ff8a3d"
                     fontSize="11"
                     fontWeight="600"
+                    transform={
+                      arenaRotDeg !== 0
+                        ? `rotate(${-arenaRotDeg}, 614, 166)`
+                        : undefined
+                    }
                   >
                     {lang === 'ko' ? '홈팀 (파일럿츠)' : '主隊（領航猿）'}
                   </text>
@@ -548,6 +666,11 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                     textAnchor="middle"
                     fill="#93a7cb"
                     fontSize="9"
+                    transform={
+                      arenaRotDeg !== 0
+                        ? `rotate(${-arenaRotDeg}, 500, 365)`
+                        : undefined
+                    }
                   >
                     {lang === 'ko' ? '중계' : '主播'}
                   </text>
@@ -593,6 +716,11 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                       dominantBaseline="middle"
                       fill="#64748b"
                       fontSize="10"
+                      transform={
+                        arenaRotDeg !== 0
+                          ? `rotate(${-arenaRotDeg}, ${zone.svgLabelPos.x}, ${zone.svgLabelPos.y})`
+                          : undefined
+                      }
                     >
                       {zone.code}
                     </text>
@@ -646,6 +774,11 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                         fontWeight={isSelected ? '700' : '600'}
                         fontFamily="Space Grotesk, Noto Sans TC, sans-serif"
                         pointerEvents="none"
+                        transform={
+                          arenaRotDeg !== 0
+                            ? `rotate(${-arenaRotDeg}, ${zone.svgLabelPos.x}, ${zone.svgLabelPos.y})`
+                            : undefined
+                        }
                       >
                         {zone.code}
                       </text>
@@ -703,7 +836,14 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                 </g>
 
                 {/* User Seat Marker */}
-                <g pointerEvents="none">
+                <g
+                  pointerEvents="none"
+                  transform={
+                    arenaRotDeg !== 0
+                      ? `rotate(${-arenaRotDeg}, ${userSvg.x}, ${userSvg.y})`
+                      : undefined
+                  }
+                >
                   <circle
                     cx={userSvg.x}
                     cy={userSvg.y}
@@ -750,6 +890,11 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                       key={`pin-${ev.memberId}`}
                       onClick={() => onOpenMemberDetail(member)}
                       className="cursor-pointer"
+                      transform={
+                        arenaRotDeg !== 0
+                          ? `rotate(${-arenaRotDeg}, ${ev.svgPos.x}, ${ev.svgPos.y})`
+                          : undefined
+                      }
                     >
                       <title>
                         {`${getMemberName(member)} (${ev.stationZone}) · ${ev.distanceMeters}m · ${
@@ -809,9 +954,266 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                     </g>
                   );
                 })}
+                </g>
+
+                {audiencePerspective && (
+                  <g pointerEvents="none">
+                    <rect
+                      x="14"
+                      y="14"
+                      width="174"
+                      height="26"
+                      rx="7"
+                      fill="#081126"
+                      fillOpacity="0.86"
+                      stroke="rgba(243,111,33,0.55)"
+                      strokeWidth="1"
+                    />
+                    <text
+                      x="101"
+                      y="31"
+                      textAnchor="middle"
+                      fill="#ff9e5e"
+                      fontSize="11"
+                      fontWeight="700"
+                    >
+                      {lang === 'ko'
+                        ? '↑ 관객 시점: 위쪽이 코트 정면'
+                        : '↑ 觀眾面向球場方向（上方為球場）'}
+                    </text>
+                  </g>
+                )}
               </g>
             </svg>
           </div>
+
+          {/* Audience-Facing-Court Relative Position Schematic ("成員在我哪") */}
+          {audiencePerspective && (
+            <div className="mt-4 rounded-xl border border-[var(--border)] bg-[#0f1738] p-3.5 sm:p-4">
+              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="font-display text-sm font-bold text-white">
+                    {lang === 'ko'
+                      ? '코트 정면 기준 · 멤버 상대 위치 도식'
+                      : '觀眾面向球場 · 成員相對位置示意圖'}
+                  </h3>
+                  <p className="text-[11px] text-slate-300">
+                    {lang === 'ko'
+                      ? `내 자리(${seatPoint.zone.code} ${seatSelection.row}열 ${seatPoint.estimatedSeatNumber}번)가 하단 중앙에서 위쪽 코트를 바라볼 때의 좌/우·거리 배치`
+                      : `以我的座位（${seatPoint.zone.code} 區 ${seatSelection.row} 排 ${seatPoint.estimatedSeatNumber} 號）從下方朝上方球場望去的左右與距離分佈`}
+                  </p>
+                </div>
+                <span className="rounded-md bg-[#f36f21]/20 px-2 py-0.5 text-[11px] font-semibold text-[#ff9e5e]">
+                  {lang === 'ko' ? '클릭 시 멤버 상세' : '點擊頭像看成員'}
+                </span>
+              </div>
+
+              <svg
+                viewBox="0 0 640 310"
+                className="h-auto w-full select-none"
+                role="img"
+                aria-label="觀眾面向球場成員相對位置示意圖"
+              >
+                <defs>
+                  {schematicNodes.nodes.map(({ ev, x, y }) => (
+                    <clipPath
+                      key={`sch-def-${ev.memberId}`}
+                      id={`schematic-avatar-${ev.memberId}`}
+                    >
+                      <circle cx={x} cy={y} r="13" />
+                    </clipPath>
+                  ))}
+                </defs>
+
+                {/* Court Horizon Bar at Top */}
+                <path
+                  d="M 110 38 Q 320 14 530 38"
+                  fill="none"
+                  stroke="#ff8a3d"
+                  strokeOpacity="0.65"
+                  strokeWidth="2.5"
+                />
+                <text
+                  x="320"
+                  y="20"
+                  textAnchor="middle"
+                  fill="#ff9e5e"
+                  fontSize="11"
+                  fontWeight="700"
+                >
+                  {lang === 'ko'
+                    ? '↑ 코트 방향 (정면 시야)'
+                    : '↑ 球場方向（正前方）'}
+                </text>
+
+                {/* Sight Cone & Left / Right Sector Guides */}
+                <path
+                  d={`M ${schematicNodes.cx} ${schematicNodes.cy} L ${schematicNodes.cx - 210} 52 A 240 240 0 0 1 ${schematicNodes.cx + 210} 52 Z`}
+                  fill="#22c55e"
+                  fillOpacity="0.04"
+                />
+                {[-62, -18, 18, 62].map((deg) => {
+                  const rad = (deg * Math.PI) / 180;
+                  const ex = schematicNodes.cx + Math.sin(rad) * 195;
+                  const ey = schematicNodes.cy - Math.cos(rad) * 195;
+                  return (
+                    <line
+                      key={`sec-${deg}`}
+                      x1={schematicNodes.cx}
+                      y1={schematicNodes.cy}
+                      x2={ex}
+                      y2={ey}
+                      stroke="rgba(148,163,184,0.2)"
+                      strokeWidth="1"
+                      strokeDasharray="3 4"
+                    />
+                  );
+                })}
+
+                {/* Distance Arcs: Yellow & Green */}
+                <path
+                  d={`M ${schematicNodes.cx - schematicNodes.yellowArcR} ${schematicNodes.cy} A ${schematicNodes.yellowArcR} ${schematicNodes.yellowArcR} 0 0 1 ${schematicNodes.cx + schematicNodes.yellowArcR} ${schematicNodes.cy}`}
+                  fill="none"
+                  stroke="#f59e0b"
+                  strokeOpacity="0.45"
+                  strokeWidth="1.4"
+                  strokeDasharray="5 5"
+                />
+                <path
+                  d={`M ${schematicNodes.cx - schematicNodes.greenArcR} ${schematicNodes.cy} A ${schematicNodes.greenArcR} ${schematicNodes.greenArcR} 0 0 1 ${schematicNodes.cx + schematicNodes.greenArcR} ${schematicNodes.cy}`}
+                  fill="none"
+                  stroke="#22c55e"
+                  strokeOpacity="0.65"
+                  strokeWidth="1.8"
+                />
+
+                {/* Sector Labels */}
+                <text x="88" y="176" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
+                  {lang === 'ko' ? '좌측 사선' : '左側斜角'}
+                </text>
+                <text x="190" y="96" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
+                  {lang === 'ko' ? '좌측 전방' : '左前方'}
+                </text>
+                <text x="450" y="96" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
+                  {lang === 'ko' ? '우측 전방' : '右前方'}
+                </text>
+                <text x="552" y="176" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
+                  {lang === 'ko' ? '우측 사선' : '右側斜角'}
+                </text>
+                <text x="320" y="299" textAnchor="middle" fill="#64748b" fontSize="10">
+                  {lang === 'ko' ? '등 뒤 (돌아보기 영역)' : '身後區域（轉身視角）'}
+                </text>
+
+                {/* Member Pins in Audience-Facing Coordinates */}
+                {schematicNodes.nodes.map(({ ev, x, y }) => {
+                  const member = MEMBER_MAP.get(ev.memberId);
+                  if (!member) return null;
+                  const strokeCol = TRAFFIC_SVG_STROKE[ev.trafficLight];
+                  const isFav = favoriteIds.includes(member.id);
+                  return (
+                    <g
+                      key={`sch-node-${ev.memberId}`}
+                      onClick={() => onOpenMemberDetail(member)}
+                      className="cursor-pointer"
+                    >
+                      <title>
+                        {`${getMemberName(member)} (${ev.stationZone}) · ${ev.distanceMeters}m · ${
+                          lang === 'ko' ? ev.directionKo : ev.directionZh
+                        }`}
+                      </title>
+                      <line
+                        x1={schematicNodes.cx}
+                        y1={schematicNodes.cy}
+                        x2={x}
+                        y2={y}
+                        stroke={strokeCol}
+                        strokeOpacity={ev.trafficLight === 'green' ? 0.35 : 0.14}
+                        strokeWidth={ev.trafficLight === 'green' ? 1.4 : 0.9}
+                      />
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r={isFav ? 15.5 : 14}
+                        fill="#081126"
+                        stroke={strokeCol}
+                        strokeWidth={isFav ? 2.8 : 2}
+                      />
+                      <image
+                        href={member.avatarUrl}
+                        x={x - 13}
+                        y={y - 13}
+                        width="26"
+                        height="26"
+                        clipPath={`url(#schematic-avatar-${ev.memberId})`}
+                        preserveAspectRatio="xMidYMid slice"
+                      />
+                      <rect
+                        x={x - 24}
+                        y={y + 12}
+                        width="48"
+                        height="13"
+                        rx="3.5"
+                        fill="#081126"
+                        fillOpacity="0.92"
+                        stroke={strokeCol}
+                        strokeOpacity="0.6"
+                        strokeWidth="0.8"
+                      />
+                      <text
+                        x={x}
+                        y={y + 21.5}
+                        textAnchor="middle"
+                        fill="#f8fafc"
+                        fontSize="8.5"
+                        fontWeight="600"
+                      >
+                        {`${member.nameZh} ${ev.distanceMeters}m`}
+                      </text>
+                    </g>
+                  );
+                })}
+
+                {/* User Seat Anchor at Bottom Center */}
+                <g pointerEvents="none">
+                  <circle
+                    cx={schematicNodes.cx}
+                    cy={schematicNodes.cy}
+                    r="11"
+                    fill="#f36f21"
+                    fillOpacity="0.3"
+                  />
+                  <circle
+                    cx={schematicNodes.cx}
+                    cy={schematicNodes.cy}
+                    r="5.5"
+                    fill="#ff8a3d"
+                    stroke="#ffffff"
+                    strokeWidth="2"
+                  />
+                  <rect
+                    x={schematicNodes.cx - 42}
+                    y={schematicNodes.cy + 12}
+                    width="84"
+                    height="17"
+                    rx="5"
+                    fill="#f36f21"
+                  />
+                  <text
+                    x={schematicNodes.cx}
+                    y={schematicNodes.cy + 23.5}
+                    textAnchor="middle"
+                    fill="#ffffff"
+                    fontSize="9.5"
+                    fontWeight="700"
+                  >
+                    {lang === 'ko'
+                      ? `내 자리 (${seatPoint.zone.code})`
+                      : `我的座位 (${seatPoint.zone.code} 區)`}
+                  </text>
+                </g>
+              </svg>
+            </div>
+          )}
         </div>
 
         {/* Right: Row/Seat Fine-Tuning + Direct Focus Members + Oshi Tracker */}
@@ -937,18 +1339,53 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
               />
             </div>
 
-            {/* Lateral Position & Physical Seat Number Picker */}
+            {/* Lateral Position Slider & Physical Seat Number Picker */}
             <div className="mt-4">
               <div className="flex items-center justify-between text-xs text-[var(--foreground)]">
-                <span className="font-medium">
+                <label htmlFor="lateral-slider" className="font-medium">
                   {t('lateralLabel')}（
                   {getRowSeatCount(seatPoint.zone, seatSelection.row)}→1{' '}
                   {t('seatUnit')}）
-                </span>
+                </label>
                 <span className="tabular-nums font-semibold text-[var(--foreground)]">
                   {seatPoint.estimatedSeatNumber} {t('seatUnit')}
                 </span>
               </div>
+
+              {(() => {
+                const ordered = getOrderedSeatNumbers(
+                  seatPoint.zone,
+                  seatSelection.row
+                );
+                const curIdx = Math.max(
+                  0,
+                  ordered.indexOf(seatPoint.estimatedSeatNumber)
+                );
+                return (
+                  <input
+                    id="lateral-slider"
+                    type="range"
+                    min={0}
+                    max={Math.max(0, ordered.length - 1)}
+                    step={1}
+                    value={curIdx}
+                    onChange={(e) => {
+                      const nextSeat = ordered[Number(e.target.value)];
+                      if (nextSeat !== undefined) {
+                        onSeatSelectionChange({
+                          ...seatSelection,
+                          seatRatio: seatNumberToRatio(
+                            seatPoint.zone,
+                            nextSeat,
+                            seatSelection.row
+                          ),
+                        });
+                      }
+                    }}
+                    className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[var(--content)] accent-[var(--primary)]"
+                  />
+                );
+              })()}
 
               <div className="mt-2 flex flex-wrap items-center gap-1 rounded-xl bg-[var(--content)] p-2">
                 {getOrderedSeatNumbers(seatPoint.zone, seatSelection.row).map(
