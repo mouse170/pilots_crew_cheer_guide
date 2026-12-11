@@ -566,7 +566,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                   strokeWidth="1.2"
                 />
                 <path
-                  d="M 225 385 Q 500 470 775 385 L 784 410 Q 500 498 216 410 Z"
+                  d="M 244 334 Q 500 500 756 334 L 774 358 Q 500 528 226 358 Z"
                   fill="#f36f21"
                   fillOpacity="0.14"
                   stroke="#f36f21"
