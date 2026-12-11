@@ -35,6 +35,8 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
 
   if (!member) return null;
 
+  const isBirthdayMonth = member.birthMonth === new Date().getMonth() + 1;
+
   return (
     <div
       role="dialog"
@@ -134,6 +136,11 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
                   <dt className="text-xs text-[#93a7cb]">{t('modalBirthday')}</dt>
                   <dd className="mt-0.5 font-medium text-[#f4f7fc] tabular-nums">
                     {member.birthday}
+                    {isBirthdayMonth && (
+                      <span className="ml-1.5 text-xs font-semibold text-[#ff8a3d]">
+                        · {t('birthdayBadge')}
+                      </span>
+                    )}
                   </dd>
                 </div>
                 {(member.crossLeagueZh || member.crossLeagueKo) && (
