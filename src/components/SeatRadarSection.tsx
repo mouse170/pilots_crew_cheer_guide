@@ -1041,304 +1041,304 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
               </div>
             )}
 
-            {(() => {
-              const shootable = evaluations.filter(
-                (ev) => ev.trafficLight === 'green' || ev.trafficLight === 'yellow'
-              );
-              return (
-                <div className="rounded-xl border border-[var(--border)] bg-[var(--content)]/65 px-4 py-3.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-[var(--foreground)]">
-                      {lang === 'ko'
-                        ? `현재 렌즈 촬영 가능 멤버 (${shootable.length}명)`
-                        : `鏡頭可拍到成員清單（${shootable.length} 位）`}
-                    </span>
-                    <span className="text-[11px] text-[var(--muted-foreground)]">
-                      {lang === 'ko' ? '초록 · 노랑 구간' : '綠燈 · 黃燈範圍'}
-                    </span>
+            {/* Active Zone Fine-Tuner (placed directly below Oshi Distance) */}
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-[0_4px_20px_rgba(24,31,68,0.05)]">
+              <div>
+                <div className="flex items-center justify-between text-xs">
+                  <label
+                    htmlFor="zone-slider"
+                    className="font-medium text-[var(--muted-foreground)]"
+                  >
+                    {lang === 'ko'
+                      ? '내 좌석 구역 선택 (R–L / K / H–D)'
+                      : '選擇我的座位區域（L–R / K / D–H）'}
+                  </label>
+                  <span className="font-semibold text-[var(--primary)]">
+                    {lang === 'ko'
+                      ? `${seatPoint.zone.code}구역`
+                      : `${seatPoint.zone.code} 區`}
+                  </span>
+                </div>
+
+                <input
+                  id="zone-slider"
+                  type="range"
+                  min={0}
+                  max={Math.max(0, SELECTABLE_AUDIENCE_ZONES.length - 1)}
+                  step={1}
+                  value={Math.max(
+                    0,
+                    SELECTABLE_AUDIENCE_ZONES.findIndex(
+                      (z) => z.id === seatPoint.zone.id
+                    )
+                  )}
+                  onChange={(e) => {
+                    const target = SELECTABLE_AUDIENCE_ZONES[Number(e.target.value)];
+                    if (target) handleSelectZone(target.id);
+                  }}
+                  className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[var(--content)] accent-[var(--primary)]"
+                />
+
+                <div
+                  role="radiogroup"
+                  aria-label={
+                    lang === 'ko' ? '내 좌석 구역 선택' : '選擇我的座位區域'
+                  }
+                  className="mt-2.5 flex flex-col gap-1.5"
+                >
+                  {/* Row 1: North Orange Stand (R–L) */}
+                  <div className="grid grid-cols-7 gap-1.5">
+                    {SELECTABLE_AUDIENCE_ZONES.slice(0, 7).map((z) => {
+                      const isActive = z.id === seatPoint.zone.id;
+                      return (
+                        <button
+                          key={z.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={isActive}
+                          onClick={() => handleSelectZone(z.id)}
+                          title={lang === 'ko' ? z.labelKo : z.labelZh}
+                          className={`rounded-lg border py-1.5 text-center font-display text-xs font-bold ui-transition cursor-pointer ${
+                            isActive
+                              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs'
+                              : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)]'
+                          }`}
+                        >
+                          {z.code}
+                        </button>
+                      );
+                    })}
                   </div>
-                  {shootable.length === 0 ? (
-                    <p className="mt-2 text-xs text-[var(--muted-foreground)]">
+                  {/* Row 2: East K + South 1F Terminal Stand (H–D) */}
+                  <div className="grid grid-cols-6 gap-1.5">
+                    {SELECTABLE_AUDIENCE_ZONES.slice(7).map((z) => {
+                      const isActive = z.id === seatPoint.zone.id;
+                      return (
+                        <button
+                          key={z.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={isActive}
+                          onClick={() => handleSelectZone(z.id)}
+                          title={lang === 'ko' ? z.labelKo : z.labelZh}
+                          className={`rounded-lg border py-1.5 text-center font-display text-xs font-bold ui-transition cursor-pointer ${
+                            isActive
+                              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs'
+                              : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)]'
+                          }`}
+                        >
+                          {z.code}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-start justify-between gap-3 border-t border-[var(--border)] pt-3.5">
+                <div>
+                  <h3 className="font-display text-base font-bold text-[var(--foreground)]">
+                    {lang === 'ko'
+                      ? seatPoint.zone.labelKo
+                      : seatPoint.zone.labelZh}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-[var(--muted-foreground)]">
+                    {lang === 'ko'
+                      ? seatPoint.zone.subtitleKo
+                      : seatPoint.zone.subtitleZh}
+                  </p>
+                  {(seatPoint.zone.sideDescZh || seatPoint.zone.sideDescKo) && (
+                    <p className="mt-1 text-[11px] font-medium text-[var(--primary)]">
                       {lang === 'ko'
-                        ? '현재 선택한 장비의 촬영 가능 거리 내 멤버가 없습니다.'
-                        : '目前器材可拍攝範圍內無成員。'}
+                        ? `${seatPoint.zone.sideDescKo} (코트 기준 좌→우 내림차순)`
+                        : `${seatPoint.zone.sideDescZh}（面對球場由左至右遞減）`}
                     </p>
-                  ) : (
-                    <div className="mt-3 grid grid-cols-5 gap-2.5 sm:grid-cols-7">
-                      {shootable.map((ev) => {
-                        const member = MEMBER_MAP.get(ev.memberId);
-                        if (!member) return null;
-                        const isFav = favoriteIds.includes(member.id);
-                        return (
-                          <button
-                            key={`shootable-${ev.memberId}`}
-                            type="button"
-                            onClick={() => onOpenMemberDetail(member)}
-                            className="flex flex-col items-center text-center group cursor-pointer"
-                          >
-                            <div
-                              className={`relative h-11 w-11 overflow-hidden rounded-full ring-2 ${TRAFFIC_RING[ev.trafficLight]} group-hover:scale-105 ui-transition`}
-                            >
-                              <MemberPortrait
-                                member={member}
-                                variant="avatar"
-                                className="h-full w-full"
-                              />
-                              {isFav && (
-                                <span
-                                  aria-hidden="true"
-                                  className="absolute right-0 bottom-0 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--primary)] text-[9px] text-white"
-                                >
-                                  ♥
-                                </span>
-                              )}
-                            </div>
-                            <span className="mt-1 w-full truncate text-xs font-semibold text-[var(--foreground)]">
-                              {getMemberName(member)}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
                   )}
                 </div>
-              );
-            })()}
+                <span className="shrink-0 font-display text-sm font-bold text-[var(--primary)] tabular-nums">
+                  {seatSelection.row} {t('rowUnit')} · {seatPoint.estimatedSeatNumber}{' '}
+                  {t('seatUnit')}
+                </span>
+              </div>
+
+              {seatPoint.zone.isCourtsideFrontOfCheer && (
+                <p className="mt-3 rounded-lg border border-amber-500/35 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
+                  {t('courtsideTurnTip')}
+                </p>
+              )}
+
+              {/* Row Slider */}
+              <div className="mt-4">
+                <div className="flex items-center justify-between text-xs text-[var(--foreground)]">
+                  <label htmlFor="row-slider" className="font-medium">
+                    {t('rowLabel')}（1–{seatPoint.zone.rowCount} {t('rowUnit')}）
+                  </label>
+                  <span className="tabular-nums font-semibold text-[var(--foreground)]">
+                    {seatSelection.row} {t('rowUnit')}
+                  </span>
+                </div>
+                <input
+                  id="row-slider"
+                  type="range"
+                  min={1}
+                  max={seatPoint.zone.rowCount}
+                  value={seatSelection.row}
+                  onChange={(e) =>
+                    onSeatSelectionChange({
+                      ...seatSelection,
+                      row: Number(e.target.value),
+                    })
+                  }
+                  className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[var(--content)] accent-[var(--primary)]"
+                />
+              </div>
+
+              {/* Lateral Position Slider & Quick Presets */}
+              <div className="mt-4">
+                <div className="flex items-center justify-between text-xs text-[var(--foreground)]">
+                  <label htmlFor="lateral-slider" className="font-medium">
+                    {t('lateralLabel')}（
+                    {getRowSeatCount(seatPoint.zone, seatSelection.row)}→1{' '}
+                    {t('seatUnit')}）
+                  </label>
+                  <span className="tabular-nums font-semibold text-[var(--foreground)]">
+                    {seatPoint.estimatedSeatNumber} {t('seatUnit')}
+                  </span>
+                </div>
+
+                {(() => {
+                  const ordered = getOrderedSeatNumbers(
+                    seatPoint.zone,
+                    seatSelection.row
+                  );
+                  const curIdx = Math.max(
+                    0,
+                    ordered.indexOf(seatPoint.estimatedSeatNumber)
+                  );
+                  return (
+                    <input
+                      id="lateral-slider"
+                      type="range"
+                      min={0}
+                      max={Math.max(0, ordered.length - 1)}
+                      step={1}
+                      value={curIdx}
+                      onChange={(e) => {
+                        const nextSeat = ordered[Number(e.target.value)];
+                        if (nextSeat !== undefined) {
+                          onSeatSelectionChange({
+                            ...seatSelection,
+                            seatRatio: seatNumberToRatio(
+                              seatPoint.zone,
+                              nextSeat,
+                              seatSelection.row
+                            ),
+                          });
+                        }
+                      }}
+                      className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[var(--content)] accent-[var(--primary)]"
+                    />
+                  );
+                })()}
+
+                <div className="mt-2.5 grid grid-cols-3 gap-1.5 rounded-xl bg-[var(--content)] p-1 text-xs font-medium">
+                  {[
+                    { label: t('lateralLeft'), val: -0.75 },
+                    { label: t('lateralCenter'), val: 0 },
+                    { label: t('lateralRight'), val: 0.75 },
+                  ].map((opt) => {
+                    const isCurrent = Math.abs(seatSelection.seatRatio - opt.val) < 0.35;
+                    return (
+                      <button
+                        key={opt.label}
+                        type="button"
+                        onClick={() =>
+                          onSeatSelectionChange({
+                            ...seatSelection,
+                            seatRatio: opt.val,
+                          })
+                        }
+                        className={`rounded-lg py-1.5 ui-transition cursor-pointer ${
+                          isCurrent
+                            ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                            : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Right: Row/Seat Fine-Tuning + Direct Focus Members + Oshi Tracker */}
+        {/* Right: Shootable Members List + Direct Focus Members + Oshi Tracker */}
         <div className="flex flex-col gap-5 lg:col-span-5">
-          {/* Active Zone Fine-Tuner */}
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-[0_4px_20px_rgba(24,31,68,0.05)]">
-            <div>
-              <div className="flex items-center justify-between text-xs">
-                <label
-                  htmlFor="zone-slider"
-                  className="font-medium text-[var(--muted-foreground)]"
-                >
-                  {lang === 'ko'
-                    ? '내 좌석 구역 선택 (R–L / K / H–D)'
-                    : '選擇我的座位區域（L–R / K / D–H）'}
-                </label>
-                <span className="font-semibold text-[var(--primary)]">
-                  {lang === 'ko'
-                    ? `${seatPoint.zone.code}구역`
-                    : `${seatPoint.zone.code} 區`}
-                </span>
-              </div>
-
-              <input
-                id="zone-slider"
-                type="range"
-                min={0}
-                max={Math.max(0, SELECTABLE_AUDIENCE_ZONES.length - 1)}
-                step={1}
-                value={Math.max(
-                  0,
-                  SELECTABLE_AUDIENCE_ZONES.findIndex(
-                    (z) => z.id === seatPoint.zone.id
-                  )
-                )}
-                onChange={(e) => {
-                  const target = SELECTABLE_AUDIENCE_ZONES[Number(e.target.value)];
-                  if (target) handleSelectZone(target.id);
-                }}
-                className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[var(--content)] accent-[var(--primary)]"
-              />
-
-              <div
-                role="radiogroup"
-                aria-label={
-                  lang === 'ko' ? '내 좌석 구역 선택' : '選擇我的座位區域'
-                }
-                className="mt-2.5 flex flex-col gap-1.5"
-              >
-                {/* Row 1: North Orange Stand (R–L) */}
-                <div className="grid grid-cols-7 gap-1.5">
-                  {SELECTABLE_AUDIENCE_ZONES.slice(0, 7).map((z) => {
-                    const isActive = z.id === seatPoint.zone.id;
-                    return (
-                      <button
-                        key={z.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={isActive}
-                        onClick={() => handleSelectZone(z.id)}
-                        title={lang === 'ko' ? z.labelKo : z.labelZh}
-                        className={`rounded-lg border py-1.5 text-center font-display text-xs font-bold ui-transition cursor-pointer ${
-                          isActive
-                            ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs'
-                            : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)]'
-                        }`}
-                      >
-                        {z.code}
-                      </button>
-                    );
-                  })}
-                </div>
-                {/* Row 2: East K + South 1F Terminal Stand (H–D) */}
-                <div className="grid grid-cols-6 gap-1.5">
-                  {SELECTABLE_AUDIENCE_ZONES.slice(7).map((z) => {
-                    const isActive = z.id === seatPoint.zone.id;
-                    return (
-                      <button
-                        key={z.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={isActive}
-                        onClick={() => handleSelectZone(z.id)}
-                        title={lang === 'ko' ? z.labelKo : z.labelZh}
-                        className={`rounded-lg border py-1.5 text-center font-display text-xs font-bold ui-transition cursor-pointer ${
-                          isActive
-                            ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs'
-                            : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)]'
-                        }`}
-                      >
-                        {z.code}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-4 flex items-start justify-between gap-3 border-t border-[var(--border)] pt-3.5">
-              <div>
-                <h3 className="font-display text-base font-bold text-[var(--foreground)]">
-                  {lang === 'ko'
-                    ? seatPoint.zone.labelKo
-                    : seatPoint.zone.labelZh}
-                </h3>
-                <p className="mt-0.5 text-xs text-[var(--muted-foreground)]">
-                  {lang === 'ko'
-                    ? seatPoint.zone.subtitleKo
-                    : seatPoint.zone.subtitleZh}
-                </p>
-                {(seatPoint.zone.sideDescZh || seatPoint.zone.sideDescKo) && (
-                  <p className="mt-1 text-[11px] font-medium text-[var(--primary)]">
+          {(() => {
+            const shootable = evaluations.filter(
+              (ev) => ev.trafficLight === 'green' || ev.trafficLight === 'yellow'
+            );
+            return (
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-[0_4px_20px_rgba(24,31,68,0.05)]">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-display text-base font-bold text-[var(--foreground)]">
                     {lang === 'ko'
-                      ? `${seatPoint.zone.sideDescKo} (코트 기준 좌→우 내림차순)`
-                      : `${seatPoint.zone.sideDescZh}（面對球場由左至右遞減）`}
+                      ? `현재 렌즈 촬영 가능 멤버 (${shootable.length}명)`
+                      : `鏡頭可拍到成員清單（${shootable.length} 位）`}
+                  </span>
+                  <span className="text-[11px] text-[var(--muted-foreground)]">
+                    {lang === 'ko' ? '초록 · 노랑 구간' : '綠燈 · 黃燈範圍'}
+                  </span>
+                </div>
+                {shootable.length === 0 ? (
+                  <p className="mt-2.5 text-xs text-[var(--muted-foreground)]">
+                    {lang === 'ko'
+                      ? '현재 선택한 장비의 촬영 가능 거리 내 멤버가 없습니다.'
+                      : '目前器材可拍攝範圍內無成員。'}
                   </p>
+                ) : (
+                  <div className="mt-3.5 grid grid-cols-5 gap-2.5">
+                    {shootable.map((ev) => {
+                      const member = MEMBER_MAP.get(ev.memberId);
+                      if (!member) return null;
+                      const isFav = favoriteIds.includes(member.id);
+                      return (
+                        <button
+                          key={`shootable-${ev.memberId}`}
+                          type="button"
+                          onClick={() => onOpenMemberDetail(member)}
+                          className="flex flex-col items-center text-center group cursor-pointer"
+                        >
+                          <div
+                            className={`relative h-11 w-11 overflow-hidden rounded-full ring-2 ${TRAFFIC_RING[ev.trafficLight]} group-hover:scale-105 ui-transition`}
+                          >
+                            <MemberPortrait
+                              member={member}
+                              variant="avatar"
+                              className="h-full w-full"
+                            />
+                            {isFav && (
+                              <span
+                                aria-hidden="true"
+                                className="absolute right-0 bottom-0 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--primary)] text-[9px] text-white"
+                              >
+                                ♥
+                              </span>
+                            )}
+                          </div>
+                          <span className="mt-1 w-full truncate text-xs font-semibold text-[var(--foreground)]">
+                            {getMemberName(member)}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 )}
               </div>
-              <span className="shrink-0 font-display text-sm font-bold text-[var(--primary)] tabular-nums">
-                {seatSelection.row} {t('rowUnit')} · {seatPoint.estimatedSeatNumber}{' '}
-                {t('seatUnit')}
-              </span>
-            </div>
-
-            {seatPoint.zone.isCourtsideFrontOfCheer && (
-              <p className="mt-3 rounded-lg border border-amber-500/35 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
-                {t('courtsideTurnTip')}
-              </p>
-            )}
-
-            {/* Row Slider */}
-            <div className="mt-4">
-              <div className="flex items-center justify-between text-xs text-[var(--foreground)]">
-                <label htmlFor="row-slider" className="font-medium">
-                  {t('rowLabel')}（1–{seatPoint.zone.rowCount} {t('rowUnit')}）
-                </label>
-                <span className="tabular-nums font-semibold text-[var(--foreground)]">
-                  {seatSelection.row} {t('rowUnit')}
-                </span>
-              </div>
-              <input
-                id="row-slider"
-                type="range"
-                min={1}
-                max={seatPoint.zone.rowCount}
-                value={seatSelection.row}
-                onChange={(e) =>
-                  onSeatSelectionChange({
-                    ...seatSelection,
-                    row: Number(e.target.value),
-                  })
-                }
-                className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[var(--content)] accent-[var(--primary)]"
-              />
-            </div>
-
-            {/* Lateral Position Slider & Physical Seat Number Picker */}
-            <div className="mt-4">
-              <div className="flex items-center justify-between text-xs text-[var(--foreground)]">
-                <label htmlFor="lateral-slider" className="font-medium">
-                  {t('lateralLabel')}（
-                  {getRowSeatCount(seatPoint.zone, seatSelection.row)}→1{' '}
-                  {t('seatUnit')}）
-                </label>
-                <span className="tabular-nums font-semibold text-[var(--foreground)]">
-                  {seatPoint.estimatedSeatNumber} {t('seatUnit')}
-                </span>
-              </div>
-
-              {(() => {
-                const ordered = getOrderedSeatNumbers(
-                  seatPoint.zone,
-                  seatSelection.row
-                );
-                const curIdx = Math.max(
-                  0,
-                  ordered.indexOf(seatPoint.estimatedSeatNumber)
-                );
-                return (
-                  <input
-                    id="lateral-slider"
-                    type="range"
-                    min={0}
-                    max={Math.max(0, ordered.length - 1)}
-                    step={1}
-                    value={curIdx}
-                    onChange={(e) => {
-                      const nextSeat = ordered[Number(e.target.value)];
-                      if (nextSeat !== undefined) {
-                        onSeatSelectionChange({
-                          ...seatSelection,
-                          seatRatio: seatNumberToRatio(
-                            seatPoint.zone,
-                            nextSeat,
-                            seatSelection.row
-                          ),
-                        });
-                      }
-                    }}
-                    className="mt-2 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[var(--content)] accent-[var(--primary)]"
-                  />
-                );
-              })()}
-
-              <div className="mt-2.5 grid grid-cols-3 gap-1.5 rounded-xl bg-[var(--content)] p-1 text-xs font-medium">
-                {[
-                  { label: t('lateralLeft'), val: -0.75 },
-                  { label: t('lateralCenter'), val: 0 },
-                  { label: t('lateralRight'), val: 0.75 },
-                ].map((opt) => {
-                  const isCurrent = Math.abs(seatSelection.seatRatio - opt.val) < 0.35;
-                  return (
-                    <button
-                      key={opt.label}
-                      type="button"
-                      onClick={() =>
-                        onSeatSelectionChange({
-                          ...seatSelection,
-                          seatRatio: opt.val,
-                        })
-                      }
-                      className={`rounded-lg py-1.5 ui-transition cursor-pointer ${
-                        isCurrent
-                          ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
-                          : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
+            );
+          })()}
 
           {/* Closest / Direct Front Focus Members */}
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-[0_4px_20px_rgba(24,31,68,0.05)]">
