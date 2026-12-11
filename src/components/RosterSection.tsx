@@ -10,6 +10,10 @@ import {
   getMemberTraits,
   getTraitById,
 } from '../data/memberTraits';
+import {
+  getMemberStationZone,
+  type FirstHalfStationMatch,
+} from '../data/schedule';
 import { useLanguage } from '../i18n/LanguageContext';
 import { MemberPortrait } from './MemberPortrait';
 
@@ -18,12 +22,14 @@ type SortOption = 'default' | 'number_asc' | 'birthday_asc';
 
 interface RosterSectionProps {
   favoriteIds: string[];
+  activeMatch?: FirstHalfStationMatch;
   onToggleFavorite: (id: string) => void;
   onOpenMemberDetail: (member: PilotsCrewMember) => void;
 }
 
 export const RosterSection: React.FC<RosterSectionProps> = ({
   favoriteIds,
+  activeMatch,
   onToggleFavorite,
   onOpenMemberDetail,
 }) => {
@@ -262,6 +268,9 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
             const isBday = member.birthMonth === currentMonth;
             const zodiac = getZodiacSign(member.birthMonth, member.birthDay);
             const traits = getMemberTraits(member.id);
+            const stationZone = activeMatch
+              ? getMemberStationZone(activeMatch, member.id)
+              : null;
             const igId = member.igHandle.replace(/^@/, '');
             const zhKey = `${member.id}-zh`;
             const koKey = `${member.id}-ko`;
@@ -305,20 +314,40 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                   </button>
                 </div>
 
-                {/* Center: Avatar + Names + Zodiac */}
+                {/* Center: Crisp Avatar + On-Duty Zone Badge + Names + Zodiac */}
                 <div className="mt-1.5 flex flex-col items-center text-center">
-                  <div className="h-14 w-14 sm:h-16 sm:w-16 overflow-hidden rounded-full bg-[var(--content)] ring-2 ring-[var(--primary)]/55 group-hover:scale-105 ui-transition">
-                    <MemberPortrait
-                      member={member}
-                      variant="avatar"
-                      className="h-full w-full"
-                    />
+                  <div className="relative">
+                    <div className="h-14 w-14 sm:h-16 sm:w-16 xl:h-[72px] xl:w-[72px] overflow-hidden rounded-full bg-[var(--content)] ring-2 ring-[var(--primary)]/55 group-hover:scale-105 ui-transition">
+                      <MemberPortrait
+                        member={member}
+                        variant="avatar"
+                        className="h-full w-full"
+                      />
+                    </div>
+                    {stationZone && (
+                      <img
+                        src={`./images/zones/${stationZone.toLowerCase()}.png`}
+                        alt={
+                          lang === 'ko'
+                            ? `${stationZone}구역 응원`
+                            : `${stationZone} 區應援`
+                        }
+                        title={
+                          lang === 'ko'
+                            ? `오늘 출근 · ${stationZone}구역`
+                            : `當日有班 · ${stationZone} 區應援`
+                        }
+                        className="absolute -right-1.5 -bottom-1 h-6 w-6 sm:h-7 sm:w-7 xl:h-8 xl:w-8 object-contain drop-shadow-[0_2px_4px_rgba(8,17,38,0.45)]"
+                        width={32}
+                        height={32}
+                      />
+                    )}
                   </div>
 
-                  <h3 className="mt-1.5 w-full truncate font-display text-xs sm:text-base font-bold text-[var(--foreground)]">
+                  <h3 className="mt-1.5 w-full truncate font-display text-xs sm:text-base xl:text-lg font-bold text-[var(--foreground)]">
                     {member.nameZh}
                   </h3>
-                  <p className="w-full truncate text-[10px] sm:text-xs text-[var(--muted-foreground)]">
+                  <p className="w-full truncate text-[10px] sm:text-xs xl:text-sm text-[var(--muted-foreground)]">
                     {member.nameKo}
                   </p>
 

@@ -1126,10 +1126,19 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                       ? '내 좌석 구역 (R–L / K / H–D)'
                       : '選擇座位區域（L–R / K / D–H）'}
                   </label>
-                  <span className="font-semibold text-[var(--primary)]">
-                    {lang === 'ko'
-                      ? `${seatPoint.zone.code}구역 · ${seatSelection.row}열 ${seatPoint.estimatedSeatNumber}번`
-                      : `${seatPoint.zone.code} 區 · ${seatSelection.row} 排 ${seatPoint.estimatedSeatNumber} 號`}
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--primary)]">
+                    <img
+                      src={`./images/zones/${seatPoint.zone.code.toLowerCase()}.png`}
+                      alt=""
+                      className="h-5 w-5 xl:h-6 xl:w-6 object-contain"
+                      width={24}
+                      height={24}
+                    />
+                    <span>
+                      {lang === 'ko'
+                        ? `${seatPoint.zone.code}구역 · ${seatSelection.row}열 ${seatPoint.estimatedSeatNumber}번`
+                        : `${seatPoint.zone.code} 區 · ${seatSelection.row} 排 ${seatPoint.estimatedSeatNumber} 號`}
+                    </span>
                   </span>
                 </div>
 
@@ -1232,13 +1241,19 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                             handleSelectZone(z.id);
                           }}
                           title={lang === 'ko' ? z.labelKo : z.labelZh}
-                          className={`rounded-md sm:rounded-lg border py-1 sm:py-1.5 xl:py-2.5 text-center font-display text-[11px] sm:text-xs xl:text-sm font-bold ui-transition cursor-pointer ${
+                          className={`flex items-center justify-center rounded-md sm:rounded-lg border py-1 sm:py-1.5 xl:py-2 ui-transition cursor-pointer ${
                             isActive
-                              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs'
-                              : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)]'
+                              ? 'border-[var(--primary)] bg-[var(--primary)]/15 ring-2 ring-[var(--primary)] shadow-xs'
+                              : 'border-[var(--border)] bg-[var(--content)]/65 hover:border-[var(--primary)]/50 hover:bg-[var(--card)]'
                           }`}
                         >
-                          {z.code}
+                          <img
+                            src={`./images/zones/${z.code.toLowerCase()}.png`}
+                            alt={z.code}
+                            className="h-6 w-6 sm:h-7 sm:w-7 xl:h-8 xl:w-8 object-contain"
+                            width={32}
+                            height={32}
+                          />
                         </button>
                       );
                     })}
@@ -1259,13 +1274,19 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                             handleSelectZone(z.id);
                           }}
                           title={lang === 'ko' ? z.labelKo : z.labelZh}
-                          className={`rounded-md sm:rounded-lg border py-1 sm:py-1.5 xl:py-2.5 text-center font-display text-[11px] sm:text-xs xl:text-sm font-bold ui-transition cursor-pointer ${
+                          className={`flex items-center justify-center rounded-md sm:rounded-lg border py-1 sm:py-1.5 xl:py-2 ui-transition cursor-pointer ${
                             isActive
-                              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs'
-                              : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)]'
+                              ? 'border-[var(--primary)] bg-[var(--primary)]/15 ring-2 ring-[var(--primary)] shadow-xs'
+                              : 'border-[var(--border)] bg-[var(--content)]/65 hover:border-[var(--primary)]/50 hover:bg-[var(--card)]'
                           }`}
                         >
-                          {z.code}
+                          <img
+                            src={`./images/zones/${z.code.toLowerCase()}.png`}
+                            alt={z.code}
+                            className="h-6 w-6 sm:h-7 sm:w-7 xl:h-8 xl:w-8 object-contain"
+                            width={32}
+                            height={32}
+                          />
                         </button>
                       );
                     })}

@@ -136,6 +136,7 @@ export const App: React.FC = () => {
 
         <RosterSection
           favoriteIds={favoriteIds}
+          activeMatch={activeMatch}
           onToggleFavorite={toggleFavorite}
           onOpenMemberDetail={setSelectedMember}
         />
