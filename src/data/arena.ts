@@ -961,7 +961,7 @@ export const CHEER_STATION_ANCHORS: Record<CheerStationZoneId, CheerStationAncho
     facing: { x: 0, y: -1 },
     slotAxis: { x: 1, y: 0 },
     svgAnchor: { x: 431, y: 112 },
-    svgSlotOffset: { x: 16, y: 0 },
+    svgSlotOffset: { x: 13, y: 0 },
   },
   O: {
     zone: 'O',

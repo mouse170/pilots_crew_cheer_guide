@@ -53,7 +53,7 @@ export const FIRST_HALF_STATION_MATCHES: FirstHalfStationMatch[] = [
     stations: {
       R: ['kelly'],
       Q: ['dabin'],
-      P: ['minseo', 'baixuan'],
+      P: ['minseo', 'baixuan', 'tanya'],
       O: ['seoyoon', 'anqi'],
       N: ['umia', 'hyohee'],
       M: ['saebyeol'],
@@ -65,9 +65,9 @@ export const FIRST_HALF_STATION_MATCHES: FirstHalfStationMatch[] = [
       E: ['minsol'],
       D: ['eva'],
     },
-    mcIds: [],
-    noteZh: '本場上半場共安排 17 位成員分駐北側橙客席 R–L、東側 K 區與南側 1F H–D 區；下半場站位不予呈現。',
-    noteKo: '전반전 총 17명의 멤버가 북측 R–L, 동측 K, 남측 1F H–D 구역에 배치되며 후반전은 표시하지 않습니다.',
+    mcIds: ['tanya'],
+    noteZh: '本場上半場共安排 17 位啦啦隊成員與 MC 若潼（固定駐點 P 區前）分駐北側橙客席 R–L、東側 K 區與南側 1F H–D 區；下半場站位不予呈現。',
+    noteKo: '전반전 총 17명의 멤버와 MC 타냐(P구역 앞 고정)가 북측 R–L, 동측 K, 남측 1F H–D 구역에 배치되며 후반전은 표시하지 않습니다.',
   },
 ];
 
@@ -88,6 +88,7 @@ export const HOME_GAME_SCHEDULES: HomeGameScheduleItem[] = [
       'dabin',
       'minseo',
       'baixuan',
+      'tanya',
       'seoyoon',
       'anqi',
       'umia',
