@@ -200,6 +200,7 @@ export const App: React.FC = () => {
         member={selectedMember}
         isFavorite={selectedMember ? favoriteIds.includes(selectedMember.id) : false}
         onToggleFavorite={toggleFavorite}
+        onSelectMember={setSelectedMember}
         onClose={() => setSelectedMember(null)}
         currentStationZone={
           selectedMember

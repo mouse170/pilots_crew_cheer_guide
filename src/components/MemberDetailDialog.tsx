@@ -1,14 +1,16 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import type { CheerStationZoneId } from '../data/arena';
-import { getZodiacSign, type PilotsCrewMember } from '../data/members';
+import { MEMBERS, getZodiacSign, type PilotsCrewMember } from '../data/members';
 import { useLanguage } from '../i18n/LanguageContext';
 import { MemberPortrait } from './MemberPortrait';
 import { MEMBER_EXTRAS } from '../data/memberExtras';
 
 interface MemberDetailDialogProps {
   member: PilotsCrewMember | null;
+  members?: PilotsCrewMember[];
   isFavorite: boolean;
   onToggleFavorite: (id: string) => void;
+  onSelectMember?: (member: PilotsCrewMember) => void;
   onClose: () => void;
   currentStationZone?: CheerStationZoneId | null;
   currentMatchLabel?: string;
@@ -16,22 +18,57 @@ interface MemberDetailDialogProps {
 
 export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
   member,
+  members = MEMBERS,
   isFavorite,
   onToggleFavorite,
+  onSelectMember,
   onClose,
   currentStationZone,
   currentMatchLabel,
 }) => {
   const { lang, t, getMemberName, getCategoryLabel } = useLanguage();
+  const [dragOffsetX, setDragOffsetX] = useState(0);
+  const touchStartRef = useRef<{ x: number; y: number; lockedAxis: 'x' | 'y' | null } | null>(
+    null
+  );
+
+  const currentIdx = member ? members.findIndex((m) => m.id === member.id) : -1;
+  const hasMultiple = members.length > 1 && currentIdx >= 0 && Boolean(onSelectMember);
+  const prevMember = hasMultiple
+    ? members[(currentIdx - 1 + members.length) % members.length]
+    : null;
+  const nextMember = hasMultiple
+    ? members[(currentIdx + 1) % members.length]
+    : null;
+
+  const goPrev = useCallback(() => {
+    if (prevMember && onSelectMember) {
+      setDragOffsetX(0);
+      onSelectMember(prevMember);
+    }
+  }, [prevMember, onSelectMember]);
+
+  const goNext = useCallback(() => {
+    if (nextMember && onSelectMember) {
+      setDragOffsetX(0);
+      onSelectMember(nextMember);
+    }
+  }, [nextMember, onSelectMember]);
+
+  useEffect(() => {
+    setDragOffsetX(0);
+  }, [member?.id]);
 
   useEffect(() => {
     if (!member) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      else if (e.key === 'ArrowLeft') goPrev();
+      else if (e.key === 'ArrowRight') goNext();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [member, onClose]);
+  }, [member, onClose, goPrev, goNext]);
 
   if (!member) return null;
 
@@ -48,7 +85,49 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
     >
       <div
         className="relative max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 text-[var(--foreground)] shadow-[0_24px_64px_rgba(24,31,68,0.28)] sm:p-6"
+        style={{
+          touchAction: 'pan-y',
+          transform: dragOffsetX !== 0 ? `translateX(${dragOffsetX * 0.45}px)` : undefined,
+          transition: dragOffsetX === 0 ? 'transform 180ms ease-out' : 'none',
+        }}
         onClick={(e) => e.stopPropagation()}
+        onTouchStart={(e) => {
+          if (!hasMultiple || e.touches.length !== 1) return;
+          touchStartRef.current = {
+            x: e.touches[0].clientX,
+            y: e.touches[0].clientY,
+            lockedAxis: null,
+          };
+        }}
+        onTouchMove={(e) => {
+          const st = touchStartRef.current;
+          if (!st || !hasMultiple || e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - st.x;
+          const dy = e.touches[0].clientY - st.y;
+          if (!st.lockedAxis) {
+            if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
+              st.lockedAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+            }
+          }
+          if (st.lockedAxis === 'x') {
+            setDragOffsetX(Math.max(-140, Math.min(140, dx)));
+          }
+        }}
+        onTouchEnd={(e) => {
+          const st = touchStartRef.current;
+          touchStartRef.current = null;
+          if (!st || !hasMultiple || st.lockedAxis !== 'x') {
+            setDragOffsetX(0);
+            return;
+          }
+          const dx = e.changedTouches[0].clientX - st.x;
+          setDragOffsetX(0);
+          if (dx <= -52) {
+            goNext();
+          } else if (dx >= 52) {
+            goPrev();
+          }
+        }}
       >
         <button
           type="button"
@@ -216,6 +295,36 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
               <span>{isFavorite ? t('favoriteRemove') : t('favoriteAdd')}</span>
             </button>
           </div>
+
+          {hasMultiple && prevMember && nextMember && (
+            <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-3 text-xs">
+              <button
+                type="button"
+                onClick={goPrev}
+                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--content)]/60 px-2.5 py-1.5 font-medium text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] ui-transition cursor-pointer"
+              >
+                <span aria-hidden="true">‹</span>
+                <span className="truncate max-w-[5.5rem]">
+                  {getMemberName(prevMember)}
+                </span>
+              </button>
+              <span className="text-[11px] text-[var(--muted-foreground)] tabular-nums">
+                {lang === 'ko'
+                  ? `좌우 스와이프 · ${currentIdx + 1} / ${members.length}`
+                  : `左右滑動切換 · ${currentIdx + 1} / ${members.length}`}
+              </span>
+              <button
+                type="button"
+                onClick={goNext}
+                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--content)]/60 px-2.5 py-1.5 font-medium text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] ui-transition cursor-pointer"
+              >
+                <span className="truncate max-w-[5.5rem]">
+                  {getMemberName(nextMember)}
+                </span>
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>
