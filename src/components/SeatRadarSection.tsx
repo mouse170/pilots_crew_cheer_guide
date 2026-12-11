@@ -1128,9 +1128,11 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                     }
                     zoneSliderLastTimeRef.current = now;
 
-                    if (nextIdx > prevIdx) {
-                      // Only play Never Gonna Give You Up piano notes when dragging right
+                    if (nextIdx !== prevIdx) {
                       playNextRickNote();
+                    }
+
+                    if (nextIdx > prevIdx) {
                       if (zoneSliderLastDirRef.current === 'left') {
                         zoneSliderReversalCountRef.current += 1;
                       }
@@ -1143,7 +1145,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                     }
                     zoneSliderLastIdxRef.current = nextIdx;
 
-                    if (zoneSliderReversalCountRef.current >= 6) {
+                    if (zoneSliderReversalCountRef.current >= 4) {
                       zoneSliderReversalCountRef.current = 0;
                       zoneSliderLastDirRef.current = null;
                       setShowRickMv(true);
