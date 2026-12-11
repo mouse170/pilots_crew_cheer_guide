@@ -156,3 +156,98 @@ export const KEYBOARD_TOY_PIANO_HZ: Record<string, number> = {
   m: 880.0,
   e: 659.25,
 };
+
+/**
+ * Ad-free Web Audio 80s synth arrangement of "Never Gonna Give You Up"
+ * Returns a cleanup function to stop playback immediately.
+ */
+export function startRickrollSong(onStep?: (step: number) => void): () => void {
+  const ctx = getAudioContext();
+  if (!ctx) return () => {};
+
+  // 113 BPM -> 16th note ~ 132ms
+  const stepMs = 135;
+  let step = 0;
+  let stopped = false;
+
+  // 32-step (2-bar) chorus hook in C major: [melodyHz | null, bassHz | null]
+  const F2 = 87.31;
+  const G2 = 98.0;
+  const A2 = 110.0;
+  const E2 = 82.41;
+
+  const pattern: Array<[number | null, number | null, boolean]> = [
+    [C4, F2, true],   [D4, null, false], [F4, F2, false],  [D4, null, false],
+    [A4, G2, true],   [null, null, false],[A4, G2, false], [null, null, false],
+    [G4, A2, true],   [null, null, false],[null, A2, false],[C4, null, false],
+    [D4, E2, true],   [F4, null, false], [D4, E2, false],  [null, null, false],
+
+    [G4, F2, true],   [null, null, false],[G4, F2, false],  [null, null, false],
+    [F4, G2, true],   [E4, null, false], [D4, G2, false],  [null, null, false],
+    [C4, A2, true],   [D4, null, false], [F4, A2, false],  [D4, null, false],
+    [F4, G2, true],   [null, null, false],[G4, G2, false],  [E4, null, false],
+  ];
+
+  const playDrum = (isKick: boolean, isSnare: boolean) => {
+    const now = ctx.currentTime;
+    if (isKick) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(135, now);
+      osc.frequency.exponentialRampToValueAtTime(42, now + 0.11);
+      g.gain.setValueAtTime(0.22, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.13);
+    }
+    if (isSnare) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(210, now);
+      osc.frequency.exponentialRampToValueAtTime(90, now + 0.07);
+      g.gain.setValueAtTime(0.11, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.09);
+    }
+  };
+
+  const playBass = (freq: number) => {
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(0.07, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.24);
+  };
+
+  const tick = () => {
+    if (stopped) return;
+    const idx = step % pattern.length;
+    const [melody, bass, accent] = pattern[idx];
+    if (melody) playPianoNote(melody, 'rick_piano');
+    if (bass) playBass(bass);
+    playDrum(accent, idx % 8 === 4);
+    if (onStep) onStep(step);
+    step += 1;
+  };
+
+  tick();
+  const timerId = window.setInterval(tick, stepMs);
+
+  return () => {
+    stopped = true;
+    window.clearInterval(timerId);
+  };
+}

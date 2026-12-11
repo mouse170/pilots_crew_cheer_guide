@@ -280,7 +280,7 @@ export const ArenaParallaxHero: React.FC<ArenaParallaxHeroProps> = ({
               </div>
               <div className="aspect-video w-full overflow-hidden rounded-xl bg-black">
                 <iframe
-                  src="https://www.youtube.com/embed/cSoyh7lPSCQ?autoplay=1&rel=0"
+                  src="https://www.youtube-nocookie.com/embed/cSoyh7lPSCQ?autoplay=1&rel=0"
                   title="Pilots Crew 年度主題曲"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
