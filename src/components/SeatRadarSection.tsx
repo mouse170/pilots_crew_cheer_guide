@@ -434,6 +434,45 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
           </div>
 
           <div className="relative overflow-hidden rounded-xl border border-[var(--border)] bg-[#141a3d]">
+            {onDutyOshiEvals.length > 0 && (
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#081126]/95 px-3.5 py-2.5">
+                <span className="text-xs font-bold tracking-wide text-[#ff9e5e]">
+                  {lang === 'ko' ? '♥ 내 최애 거리' : '♥ 我的主推距離'}
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {onDutyOshiEvals.map((ev) => {
+                    const member = MEMBER_MAP.get(ev.memberId);
+                    if (!member) return null;
+                    const distColor =
+                      ev.trafficLight === 'green'
+                        ? 'text-[#4ade80]'
+                        : ev.trafficLight === 'yellow'
+                          ? 'text-[#fbbf24]'
+                          : 'text-[#f87171]';
+                    return (
+                      <button
+                        key={`radar-hud-${ev.memberId}`}
+                        type="button"
+                        onClick={() => onOpenMemberDetail(member)}
+                        className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#121e45] px-2.5 py-1 text-left hover:border-[#ff8a3d] ui-transition cursor-pointer"
+                      >
+                        <span
+                          className={`h-2.5 w-2.5 shrink-0 rounded-full ${TRAFFIC_DOT[ev.trafficLight]}`}
+                        />
+                        <span className="text-sm sm:text-base font-bold text-white">
+                          {getMemberName(member)}
+                        </span>
+                        <span
+                          className={`text-sm sm:text-base font-extrabold tabular-nums ${distColor}`}
+                        >
+                          {ev.distanceMeters} m
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
             <svg
               viewBox="0 0 1000 660"
               className="h-auto w-full select-none"
@@ -788,37 +827,43 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                                   : undefined
                             }
                           />
-                          {isFav && (
-                            <g
-                              transform={
-                                arenaRotDeg !== 0
-                                  ? `rotate(${-arenaRotDeg}, ${midX}, ${midY})`
-                                  : undefined
-                              }
-                            >
-                              <rect
-                                x={midX - 24}
-                                y={midY - 9}
-                                width="48"
-                                height="18"
-                                rx="9"
-                                fill="#081126"
-                                fillOpacity="0.92"
-                                stroke={TRAFFIC_SVG_STROKE[ev.trafficLight]}
-                                strokeWidth="1.2"
-                              />
-                              <text
-                                x={midX}
-                                y={midY + 3.5}
-                                textAnchor="middle"
-                                fill="#ffffff"
-                                fontSize="9.5"
-                                fontWeight="700"
+                          {isFav && (() => {
+                            const member = MEMBER_MAP.get(ev.memberId);
+                            const label = member
+                              ? `${getMemberName(member)} ${ev.distanceMeters}m`
+                              : `${ev.distanceMeters}m`;
+                            return (
+                              <g
+                                transform={
+                                  arenaRotDeg !== 0
+                                    ? `rotate(${-arenaRotDeg}, ${midX}, ${midY})`
+                                    : undefined
+                                }
                               >
-                                {`♥ ${ev.distanceMeters}m`}
-                              </text>
-                            </g>
-                          )}
+                                <rect
+                                  x={midX - 44}
+                                  y={midY - 11}
+                                  width="88"
+                                  height="22"
+                                  rx="11"
+                                  fill="#081126"
+                                  fillOpacity="0.94"
+                                  stroke={TRAFFIC_SVG_STROKE[ev.trafficLight]}
+                                  strokeWidth="1.4"
+                                />
+                                <text
+                                  x={midX}
+                                  y={midY + 4}
+                                  textAnchor="middle"
+                                  fill="#ffffff"
+                                  fontSize="12"
+                                  fontWeight="700"
+                                >
+                                  {label}
+                                </text>
+                              </g>
+                            );
+                          })()}
                         </g>
                       );
                     })}
@@ -970,66 +1015,6 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                         ? '↑ 관객 시점: 위쪽이 코트 정면'
                         : '↑ 觀眾面向球場方向（上方為球場）'}
                     </text>
-                  </g>
-                )}
-
-                {/* In-Radar Favorite Oshi Distance HUD */}
-                {onDutyOshiEvals.length > 0 && (
-                  <g pointerEvents="none">
-                    <rect
-                      x="788"
-                      y="14"
-                      width="198"
-                      height={26 + onDutyOshiEvals.length * 18}
-                      rx="8"
-                      fill="#081126"
-                      fillOpacity="0.88"
-                      stroke="rgba(243,111,33,0.6)"
-                      strokeWidth="1.1"
-                    />
-                    <text
-                      x="800"
-                      y="31"
-                      fill="#ff9e5e"
-                      fontSize="10.5"
-                      fontWeight="700"
-                    >
-                      {lang === 'ko' ? '♥ 내 최애 거리' : '♥ 我的主推距離'}
-                    </text>
-                    {onDutyOshiEvals.map((ev, idx) => {
-                      const member = MEMBER_MAP.get(ev.memberId);
-                      if (!member) return null;
-                      const rowY = 49 + idx * 18;
-                      return (
-                        <g key={`hud-oshi-${ev.memberId}`}>
-                          <circle
-                            cx="804"
-                            cy={rowY - 3.5}
-                            r="3.5"
-                            fill={TRAFFIC_SVG_STROKE[ev.trafficLight]}
-                          />
-                          <text
-                            x="814"
-                            y={rowY}
-                            fill="#f8fafc"
-                            fontSize="10.5"
-                            fontWeight="600"
-                          >
-                            {`${getMemberName(member)} (${ev.stationZone})`}
-                          </text>
-                          <text
-                            x="974"
-                            y={rowY}
-                            textAnchor="end"
-                            fill={TRAFFIC_SVG_STROKE[ev.trafficLight]}
-                            fontSize="11"
-                            fontWeight="700"
-                          >
-                            {`${ev.distanceMeters} m`}
-                          </text>
-                        </g>
-                      );
-                    })}
                   </g>
                 )}
               </g>
