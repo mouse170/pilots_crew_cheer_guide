@@ -37,14 +37,14 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({
   return (
     <section
       id="schedule-section"
-      className="mx-auto max-w-7xl border-t border-white/10 px-4 py-14 sm:px-6 lg:px-8"
+      className="mx-auto max-w-7xl border-t border-[var(--border)] px-4 py-14 sm:px-6 lg:px-8"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="font-display text-2xl font-bold tracking-tight text-[#f4f7fc] sm:text-3xl">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl">
             {t('scheduleHeading')}
           </h2>
-          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#c4d1e8] sm:text-base">
+          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
             {t('scheduleLead')}
           </p>
         </div>
@@ -52,15 +52,15 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({
         <div
           role="group"
           aria-label="班表篩選"
-          className="inline-flex self-start rounded-xl border border-white/12 bg-[#0f1c38] p-1 text-sm font-medium"
+          className="inline-flex self-start rounded-xl border border-[var(--border)] bg-[var(--card)] p-1 text-sm font-medium shadow-xs"
         >
           <button
             type="button"
             onClick={() => setOnlyFavorites(false)}
             className={`rounded-lg px-3.5 py-1.5 ui-transition cursor-pointer ${
               !onlyFavorites
-                ? 'bg-[#f36f21] text-white'
-                : 'text-[#c4d1e8] hover:text-white'
+                ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
             }`}
           >
             {t('scheduleFilterAll')}
@@ -70,8 +70,8 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({
             onClick={() => setOnlyFavorites(true)}
             className={`rounded-lg px-3.5 py-1.5 ui-transition cursor-pointer ${
               onlyFavorites
-                ? 'bg-[#f36f21] text-white'
-                : 'text-[#c4d1e8] hover:text-white'
+                ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
             }`}
           >
             {t('scheduleFilterFav')}
@@ -80,7 +80,7 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({
       </div>
 
       {groupedByMonth.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-white/10 bg-[#0f1c38]/60 p-8 text-center text-sm text-[#93a7cb]">
+        <div className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-8 text-center text-sm text-[var(--muted-foreground)]">
           {lang === 'ko'
             ? '선택한 최애가 출근하는 경기가 아직 등록되지 않았습니다.'
             : '目前沒有包含您收藏主推的已公布主場班表場次。'}
@@ -89,7 +89,7 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({
         <div className="mt-8 space-y-10">
           {groupedByMonth.map(([monthLabel, games]) => (
             <div key={monthLabel}>
-              <h3 className="font-display text-lg font-bold text-[#ff8a3d]">
+              <h3 className="font-display text-lg font-bold text-[var(--primary)]">
                 {monthLabel}
               </h3>
 
@@ -102,32 +102,32 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({
                   return (
                     <article
                       key={game.id}
-                      className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0f1c38] p-5"
+                      className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-[0_2px_12px_rgba(24,31,68,0.04)]"
                     >
                       <div>
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <div className="font-display text-lg font-bold text-[#f4f7fc] tabular-nums">
+                          <div className="font-display text-lg font-bold text-[var(--foreground)] tabular-nums">
                             {game.date}{' '}
                             {game.dayOfWeekZh && (
-                              <span className="text-sm font-medium text-[#c4d1e8]">
+                              <span className="text-sm font-medium text-[var(--muted-foreground)]">
                                 ({lang === 'ko' ? game.dayOfWeekKo : game.dayOfWeekZh})
                               </span>
                             )}{' '}
                             {game.time && (
-                              <span className="text-sm font-medium text-[#ff8a3d]">
+                              <span className="text-sm font-medium text-[var(--primary)]">
                                 {game.time}
                               </span>
                             )}
                           </div>
-                          <span className="text-xs font-medium text-[#93a7cb] tabular-nums">
+                          <span className="text-xs font-medium text-[var(--muted-foreground)] tabular-nums">
                             {attending.length} {t('attendingCountSuffix')}
                           </span>
                         </div>
 
-                        <p className="mt-1 text-sm font-medium text-[#d7e2f4]">
+                        <p className="mt-1 text-sm font-medium text-[var(--foreground)]">
                           {lang === 'ko' ? game.opponentKo : game.opponentZh}
                           {game.themeZh && (
-                            <span className="text-[#93a7cb]">
+                            <span className="text-[var(--muted-foreground)]">
                               {' '}
                               · {lang === 'ko' ? game.themeKo : game.themeZh}
                             </span>
@@ -145,8 +145,8 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({
                                 onClick={() => onOpenMemberDetail(member)}
                                 className={`flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-1 text-xs ui-transition cursor-pointer ${
                                   isFav
-                                    ? 'bg-[#f36f21]/20 text-[#ffd6ba] ring-1 ring-[#f36f21]/60'
-                                    : 'bg-[#081126] text-[#c4d1e8] hover:text-white'
+                                    ? 'bg-[var(--primary)]/12 text-[var(--primary)] ring-1 ring-[var(--primary)]/50'
+                                    : 'bg-[var(--content)] text-[var(--foreground)] hover:bg-[var(--primary)]/10'
                                 }`}
                               >
                                 <div className="h-6 w-6 overflow-hidden rounded-full">
@@ -165,12 +165,12 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({
                         </div>
                       </div>
 
-                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/8 pt-3.5 text-xs">
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-3.5 text-xs">
                         <a
                           href={game.postUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#93a7cb] hover:text-[#f4f7fc] ui-transition"
+                          className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] ui-transition"
                         >
                           {t('scheduleSourcePost')} ↗
                         </a>
@@ -178,7 +178,7 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({
                           <button
                             type="button"
                             onClick={() => onJumpToMatchRadar(game.id)}
-                            className="rounded-lg bg-[#f36f21] px-3 py-1.5 font-semibold text-white hover:bg-[#ff8538] ui-transition cursor-pointer"
+                            className="rounded-lg bg-[var(--primary)] px-3 py-1.5 font-semibold text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)] ui-transition cursor-pointer"
                           >
                             {t('scheduleJumpRadar')}
                           </button>

@@ -71,14 +71,14 @@ export const ArenaParallaxHero: React.FC<ArenaParallaxHeroProps> = ({
       <header
         className={`fixed inset-x-0 top-0 z-40 ui-transition ${
           isScrolled
-            ? 'bg-[#081126]/92 backdrop-blur-md border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.35)]'
+            ? 'bg-[var(--card)]/92 backdrop-blur-md border-b border-[var(--border)] shadow-[0_8px_28px_rgba(24,31,68,0.08)]'
             : 'bg-transparent border-b border-transparent'
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a
             href="#top"
-            className="flex shrink-0 items-center gap-2 text-[#f4f7fc] hover:text-[#ff8a3d] ui-transition whitespace-nowrap"
+            className="flex shrink-0 items-center gap-2 text-[var(--foreground)] hover:text-[var(--primary)] ui-transition whitespace-nowrap"
           >
             <img
               src="./images/icons/radar-emblem.png"
@@ -98,21 +98,21 @@ export const ArenaParallaxHero: React.FC<ArenaParallaxHeroProps> = ({
           >
             <a
               href="#radar-section"
-              className="text-[#c4d1e8] hover:text-[#ff8a3d] ui-transition whitespace-nowrap"
+              className="text-[var(--foreground)] hover:text-[var(--primary)] ui-transition whitespace-nowrap"
             >
               <span className="sm:hidden">{lang === 'ko' ? '레이더' : '雷達'}</span>
               <span className="hidden sm:inline">{t('navRadar')}</span>
             </a>
             <a
               href="#roster-section"
-              className="text-[#c4d1e8] hover:text-[#ff8a3d] ui-transition whitespace-nowrap"
+              className="text-[var(--foreground)] hover:text-[var(--primary)] ui-transition whitespace-nowrap"
             >
               <span className="sm:hidden">{lang === 'ko' ? '도감' : '圖鑑'}</span>
               <span className="hidden sm:inline">{t('navRoster')}</span>
             </a>
             <a
               href="#schedule-section"
-              className="hidden sm:inline text-[#c4d1e8] hover:text-[#ff8a3d] ui-transition whitespace-nowrap"
+              className="hidden sm:inline text-[var(--foreground)] hover:text-[var(--primary)] ui-transition whitespace-nowrap"
             >
               {t('navSchedule')}
             </a>
@@ -121,15 +121,15 @@ export const ArenaParallaxHero: React.FC<ArenaParallaxHeroProps> = ({
             <div
               role="group"
               aria-label="語言切換"
-              className="inline-flex shrink-0 rounded-lg border border-white/15 bg-[#0f1c38]/80 p-0.5 text-xs font-medium whitespace-nowrap"
+              className="inline-flex shrink-0 rounded-lg border border-[var(--border)] bg-[var(--card)]/90 p-0.5 text-xs font-medium whitespace-nowrap shadow-sm"
             >
               <button
                 type="button"
                 onClick={() => lang !== 'zh-TW' && toggleLang()}
                 className={`rounded-md px-2 py-1 sm:px-2.5 ui-transition cursor-pointer whitespace-nowrap ${
                   lang === 'zh-TW'
-                    ? 'bg-[#f36f21] text-white'
-                    : 'text-[#c4d1e8] hover:text-white'
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                    : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
                 }`}
               >
                 繁中
@@ -139,8 +139,8 @@ export const ArenaParallaxHero: React.FC<ArenaParallaxHeroProps> = ({
                 onClick={() => lang !== 'ko' && toggleLang()}
                 className={`rounded-md px-2 py-1 sm:px-2.5 ui-transition cursor-pointer whitespace-nowrap ${
                   lang === 'ko'
-                    ? 'bg-[#f36f21] text-white'
-                    : 'text-[#c4d1e8] hover:text-white'
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                    : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
                 }`}
               >
                 한국어
@@ -150,12 +150,22 @@ export const ArenaParallaxHero: React.FC<ArenaParallaxHeroProps> = ({
         </div>
       </header>
 
-      {/* Full-bleed 2.5D multi-plane parallax opening hero */}
+      {/* Full-bleed 2.5D multi-plane parallax opening hero (Daylit Aviation Terminal) */}
       <section
         id="top"
-        className="relative isolate flex min-h-[82dvh] sm:min-h-[86dvh] w-full items-center overflow-hidden bg-[#081126] pt-20 pb-14"
+        className="relative isolate flex min-h-[78dvh] sm:min-h-[82dvh] w-full items-center overflow-hidden bg-[var(--sky-tint)] pt-20 pb-14"
       >
-        {/* Plane 1: z-scene (Taoyuan Arena nocturnal wide plate) */}
+        {/* Top-to-bottom Aviation Runway Accent Strip */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-1.5"
+          style={{
+            background:
+              'linear-gradient(90deg, #1d224e 0%, #f36f21 48%, #ec6fa3 100%)',
+          }}
+        />
+
+        {/* Plane 1: z-scene (Sunlit Airport Terminal Plate) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-30 overflow-hidden"
@@ -163,15 +173,16 @@ export const ArenaParallaxHero: React.FC<ArenaParallaxHeroProps> = ({
           <img
             src="./images/parallax/arena-scene.webp"
             alt=""
+            fetchPriority="high"
             className="h-full w-full object-cover object-center will-change-transform"
             style={{ transform: sceneTransform }}
           />
-          {/* Focused top/bottom gradient clearing for WCAG AA contrast without muddy scrim */}
+          {/* Airy daylight wash keeping Aviation Navy typography ultra-crisp */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(8,17,38,0.72) 0%, rgba(8,17,38,0.44) 44%, rgba(8,17,38,0.82) 84%, #081126 100%)',
+                'linear-gradient(180deg, rgba(235,245,255,0.72) 0%, rgba(255,248,240,0.52) 48%, rgba(246,248,252,0.88) 88%, #f6f8fc 100%)',
             }}
           />
         </div>
@@ -182,13 +193,13 @@ export const ArenaParallaxHero: React.FC<ArenaParallaxHeroProps> = ({
           style={{ transform: titleTransform }}
         >
           <h1
-            className="font-display font-bold tracking-[-0.03em] text-[#f4f7fc] leading-[1.06]"
-            style={{ fontSize: 'clamp(2.4rem, 6.2vw, 4.9rem)' }}
+            className="font-display font-extrabold tracking-[-0.03em] text-[var(--accent-navy)] leading-[1.06]"
+            style={{ fontSize: 'clamp(2.35rem, 6.2vw, 4.85rem)' }}
           >
             {t('heroTitle')}
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#d7e2f4] sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base font-medium leading-relaxed text-[#2c365e] sm:text-lg">
             {t('heroSubtitle')}
           </p>
 
@@ -196,7 +207,7 @@ export const ArenaParallaxHero: React.FC<ArenaParallaxHeroProps> = ({
             <button
               type="button"
               onClick={onJumpToRadar}
-              className="inline-flex items-center gap-2.5 rounded-xl bg-[#f36f21] px-7 py-3.5 text-base font-semibold text-white shadow-[0_10px_32px_rgba(243,111,33,0.38)] hover:bg-[#ff8538] active:scale-[0.98] ui-transition cursor-pointer"
+              className="inline-flex items-center gap-2.5 rounded-xl bg-[var(--primary)] px-7 py-3.5 text-base font-semibold text-[var(--primary-foreground)] shadow-[0_12px_28px_rgba(243,111,33,0.34)] hover:bg-[var(--primary-hover)] active:scale-[0.98] ui-transition cursor-pointer"
             >
               <span>{t('heroCta')}</span>
               <svg
@@ -216,17 +227,17 @@ export const ArenaParallaxHero: React.FC<ArenaParallaxHeroProps> = ({
             </button>
           </div>
 
-          <p className="mt-6 text-sm text-[#93a7cb]">
+          <p className="mt-6 text-sm font-medium text-[var(--muted-foreground)]">
             {lang === 'ko'
               ? `${TEAM_INFO.teamNameKo} · ${TEAM_INFO.venueKo} · ${TEAM_INFO.season}`
               : `${TEAM_INFO.teamNameZh} · ${TEAM_INFO.venueZh} · ${TEAM_INFO.season}`}
           </p>
         </div>
 
-        {/* Plane 3: z-near (Foreground luminous orange flight ribbons, opposing parallax) */}
+        {/* Plane 3: z-near (Foreground stylized aviation stripes & clouds, opposing parallax) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 overflow-hidden opacity-80"
+          className="pointer-events-none absolute inset-0 z-20 overflow-hidden opacity-90"
         >
           <img
             src="./images/parallax/arena-ribbons.webp"

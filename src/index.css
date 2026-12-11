@@ -1,36 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #081126;
-  --bg-surface: #0f1c38;
-  --bg-elevated: #16284d;
-  --border-subtle: rgba(148, 163, 184, 0.16);
-  --border-strong: rgba(243, 111, 33, 0.42);
-  --text-primary: #f4f7fc;
-  --text-secondary: #c4d1e8;
-  --text-muted: #93a7cb;
-  --accent-orange: #f36f21;
-  --accent-orange-bright: #ff8a3d;
-  --status-green: #22c55e;
-  --status-yellow: #f59e0b;
-  --status-red: #ef4444;
-  --font-display: "Space Grotesk", "Noto Sans TC", "Noto Sans KR", system-ui, sans-serif;
+  /* Semantic Design Tokens (Stitch Design / Pilots Crew Daylit Aviation Terminal) */
+  --background: #f6f8fc;
+  --card: #ffffff;
+  --content: #ebf1fa;
+  --foreground: #181f44;
+  --muted-foreground: #4e5a7e;
+  --border: rgba(24, 31, 68, 0.12);
+  --border-strong: rgba(243, 111, 33, 0.5);
+
+  --primary: #f36f21;
+  --primary-hover: #df5d12;
+  --primary-foreground: #ffffff;
+
+  --accent-navy: #1d224e;
+  --accent-pink: #ec6fa3;
+  --sky-tint: #d8ecfc;
+
+  /* Traffic-light radar tokens (high contrast on light & dark court) */
+  --status-green: #16a34a;
+  --status-yellow: #d97706;
+  --status-red: #dc2626;
+
+  --font-display: "Outfit", "Space Grotesk", "Noto Sans TC", "Noto Sans KR", system-ui, sans-serif;
   --font-body: "Noto Sans TC", "Noto Sans KR", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-body);
   }
 
   body {
     margin: 0;
-    min-height: 100dvh;
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
+    background-color: var(--background);
+    color: var(--foreground);
     overflow-x: clip;
   }
 
@@ -43,14 +51,12 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Explicit smooth transitions (no transition: all) */
 .ui-transition {
   transition-property: color, background-color, border-color, opacity, transform, box-shadow;
   transition-duration: 180ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Custom scrollbar for horizontal mobile strips */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

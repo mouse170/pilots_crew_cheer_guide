@@ -112,13 +112,13 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
   return (
     <section
       id="roster-section"
-      className="mx-auto max-w-7xl border-t border-white/10 px-4 py-14 sm:px-6 lg:px-8"
+      className="mx-auto max-w-7xl border-t border-[var(--border)] px-4 py-14 sm:px-6 lg:px-8"
     >
       <div>
-        <h2 className="font-display text-2xl font-bold tracking-tight text-[#f4f7fc] sm:text-3xl">
+        <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl">
           {t('rosterHeading')}
         </h2>
-        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#c4d1e8] sm:text-base">
+        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
           {t('rosterLead')}
         </p>
       </div>
@@ -128,7 +128,7 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
         <div
           role="tablist"
           aria-label="成員分類篩選"
-          className="no-scrollbar flex overflow-x-auto rounded-xl border border-white/10 bg-[#0f1c38] p-1"
+          className="no-scrollbar flex overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--card)] p-1 shadow-xs"
         >
           {tabs.map((tab) => {
             const active = filter === tab.id;
@@ -141,8 +141,8 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                 onClick={() => setFilter(tab.id)}
                 className={`shrink-0 rounded-lg px-3.5 py-2 text-sm font-medium ui-transition cursor-pointer ${
                   active
-                    ? 'bg-[#f36f21] text-white'
-                    : 'text-[#c4d1e8] hover:text-white'
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                    : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
                 }`}
               >
                 {tab.label}
@@ -160,13 +160,13 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t('searchPlaceholder')}
-            className="w-full rounded-xl border border-white/12 bg-[#0f1c38] px-3.5 py-2 text-sm text-[#f4f7fc] placeholder-[#7f93b8] focus:border-[#f36f21] focus:outline-none sm:w-56 ui-transition"
+            className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-sm text-[var(--foreground)] placeholder-[var(--muted-foreground)]/70 focus:border-[var(--primary)] focus:outline-none sm:w-56 ui-transition"
           />
           <select
             aria-label="排序方式"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortOption)}
-            className="rounded-xl border border-white/12 bg-[#0f1c38] px-3.5 py-2 text-sm text-[#f4f7fc] focus:border-[#f36f21] focus:outline-none ui-transition"
+            className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-sm text-[var(--foreground)] focus:border-[var(--primary)] focus:outline-none ui-transition"
           >
             <option value="default">{t('sortDefault')}</option>
             <option value="number_asc">{t('sortNumber')}</option>
@@ -177,7 +177,7 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
 
       {/* Member Grid */}
       {filteredMembers.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-white/10 bg-[#0f1c38]/60 p-10 text-center text-sm text-[#93a7cb]">
+        <div className="mt-10 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-10 text-center text-sm text-[var(--muted-foreground)]">
           {lang === 'ko'
             ? '조건에 맞는 멤버가 없습니다.'
             : '目前沒有符合條件的成員。'}
@@ -197,9 +197,9 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
               <article
                 key={member.id}
                 onClick={() => onOpenMemberDetail(member)}
-                className="group flex cursor-pointer items-center gap-3 rounded-xl border border-white/10 bg-[#0f1c38] p-3 hover:border-[#f36f21]/60 ui-transition"
+                className="group flex cursor-pointer items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 shadow-[0_2px_10px_rgba(24,31,68,0.04)] hover:border-[var(--primary)]/60 hover:shadow-[0_6px_20px_rgba(243,111,33,0.1)] ui-transition"
               >
-                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-[#081126] ring-2 ring-[#f36f21]/50">
+                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-[var(--content)] ring-2 ring-[var(--primary)]/55">
                   <MemberPortrait
                     member={member}
                     variant="avatar"
@@ -209,27 +209,27 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                    <h3 className="font-display text-base font-bold text-[#f4f7fc] whitespace-nowrap">
+                    <h3 className="font-display text-base font-bold text-[var(--foreground)] whitespace-nowrap">
                       {member.nameZh}
                     </h3>
-                    <span className="shrink-0 font-display text-sm font-bold text-[#ff8a3d] tabular-nums">
+                    <span className="shrink-0 font-display text-sm font-bold text-[var(--primary)] tabular-nums">
                       #{member.number}
                     </span>
                     {isBday && (
                       <span
                         title={t('birthdayBadge')}
-                        className="shrink-0 text-xs font-semibold text-[#ff8a3d] whitespace-nowrap"
+                        className="shrink-0 text-xs font-semibold text-[var(--primary)] whitespace-nowrap"
                       >
                         🎂 {lang === 'ko' ? '생일' : '壽星'}
                       </span>
                     )}
                   </div>
 
-                  <p className="mt-0.5 truncate text-xs text-[#93a7cb]">
+                  <p className="mt-0.5 truncate text-xs text-[var(--muted-foreground)]">
                     {member.nameKo}
                   </p>
 
-                  <div className="mt-1 flex items-center gap-1.5 text-xs text-[#c4d1e8]">
+                  <div className="mt-1 flex items-center gap-1.5 text-xs text-[var(--foreground)]/85">
                     <img
                       src={zodiac.iconPath}
                       alt={lang === 'ko' ? zodiac.ko : zodiac.zh}
@@ -247,7 +247,7 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="mt-0.5 block truncate text-xs font-medium text-[#ff8a3d] hover:text-white ui-transition"
+                    className="mt-0.5 block truncate text-xs font-medium text-[var(--primary)] hover:text-[var(--foreground)] ui-transition"
                   >
                     {member.igHandle}
                   </a>
@@ -263,8 +263,8 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                     }}
                     className={`flex h-7 w-7 items-center justify-center rounded-full text-xs ui-transition cursor-pointer ${
                       isFav
-                        ? 'bg-[#f36f21] text-white'
-                        : 'bg-[#081126]/80 text-[#c4d1e8] hover:bg-[#081126] hover:text-white'
+                        ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                        : 'bg-[var(--content)] text-[var(--muted-foreground)] hover:bg-[var(--primary)]/15 hover:text-[var(--primary)]'
                     }`}
                   >
                     {isFav ? '♥' : '♡'}
@@ -280,8 +280,8 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                       onClick={(e) => copyText(member.nameZh, zhKey, e)}
                       className={`rounded-md border px-2 py-0.5 text-xs ui-transition cursor-pointer ${
                         copiedKey === zhKey
-                          ? 'border-[#22c55e] bg-[#22c55e]/15 text-[#4ade80]'
-                          : 'border-white/12 text-[#c4d1e8] hover:border-[#f36f21] hover:text-white'
+                          ? 'border-[var(--status-green)] bg-[#dcfce7] text-[#15803d]'
+                          : 'border-[var(--border)] bg-[var(--content)]/60 text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)]'
                       }`}
                     >
                       {copiedKey === zhKey ? '✓' : '中'}
@@ -295,8 +295,8 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                       onClick={(e) => copyText(member.nameKo, koKey, e)}
                       className={`rounded-md border px-2 py-0.5 text-xs ui-transition cursor-pointer ${
                         copiedKey === koKey
-                          ? 'border-[#22c55e] bg-[#22c55e]/15 text-[#4ade80]'
-                          : 'border-white/12 text-[#c4d1e8] hover:border-[#f36f21] hover:text-white'
+                          ? 'border-[var(--status-green)] bg-[#dcfce7] text-[#15803d]'
+                          : 'border-[var(--border)] bg-[var(--content)]/60 text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)]'
                       }`}
                     >
                       {copiedKey === koKey ? '✓' : '韓'}
@@ -308,8 +308,8 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                       onClick={(e) => copyText(igId, igKey, e)}
                       className={`rounded-md border px-2 py-0.5 text-xs ui-transition cursor-pointer ${
                         copiedKey === igKey
-                          ? 'border-[#22c55e] bg-[#22c55e]/15 text-[#4ade80]'
-                          : 'border-white/12 text-[#c4d1e8] hover:border-[#f36f21] hover:text-white'
+                          ? 'border-[var(--status-green)] bg-[#dcfce7] text-[#15803d]'
+                          : 'border-[var(--border)] bg-[var(--content)]/60 text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)]'
                       }`}
                     >
                       {copiedKey === igKey ? '✓' : 'IG'}

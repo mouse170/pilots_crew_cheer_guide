@@ -43,18 +43,18 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="member-dialog-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#040914]/82 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--accent-navy)]/55 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-2xl border border-white/12 bg-[#0f1c38] p-5 shadow-[0_24px_64px_rgba(0,0,0,0.6)] sm:p-6"
+        className="relative max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 text-[var(--foreground)] shadow-[0_24px_64px_rgba(24,31,68,0.28)] sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label={t('modalClose')}
-          className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[#081126]/80 text-[#c4d1e8] hover:bg-[#f36f21] hover:text-white ui-transition cursor-pointer"
+          className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--content)] text-[var(--foreground)] hover:bg-[var(--primary)] hover:text-white ui-transition cursor-pointer"
         >
           <svg
             className="h-5 w-5"
@@ -72,9 +72,9 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
         </button>
 
         <div>
-          {/* Compact crisp avatar header (prevents upscaling artifacts) */}
+          {/* Compact crisp avatar header */}
           <div className="flex items-center gap-4 pr-10">
-            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-[#081126] ring-2 ring-[#f36f21]/70 sm:h-24 sm:w-24">
+            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-[var(--content)] ring-2 ring-[var(--primary)]/70 sm:h-24 sm:w-24">
               <MemberPortrait
                 member={member}
                 variant="avatar"
@@ -84,24 +84,24 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
             </div>
             <div className="min-w-0">
               <div className="flex items-baseline gap-2">
-                <span className="font-display text-xl font-bold text-[#ff8a3d] tabular-nums sm:text-2xl">
+                <span className="font-display text-xl font-bold text-[var(--primary)] tabular-nums sm:text-2xl">
                   #{member.number}
                 </span>
                 <h3
                   id="member-dialog-title"
-                  className="truncate font-display text-xl font-bold text-[#f4f7fc] sm:text-2xl"
+                  className="truncate font-display text-xl font-bold text-[var(--foreground)] sm:text-2xl"
                 >
                   {getMemberName(member)}
                 </h3>
               </div>
 
-              <p className="mt-1 text-sm text-[#93a7cb]">
+              <p className="mt-1 text-sm text-[var(--muted-foreground)]">
                 {lang === 'ko'
                   ? `${member.nameZh}${member.nameEn ? ` · ${member.nameEn}` : ''} · ${getCategoryLabel(member.category)}`
                   : `${member.nameEn ? `${member.nameEn} · ` : ''}${member.nameKo} · ${getCategoryLabel(member.category)}`}
               </p>
 
-              <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#c4d1e8] tabular-nums">
+              <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-medium text-[var(--foreground)] tabular-nums">
                 <img
                   src={zodiac.iconPath}
                   alt={lang === 'ko' ? zodiac.ko : zodiac.zh}
@@ -112,7 +112,7 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
                 <span>{lang === 'ko' ? zodiac.ko : zodiac.zh}</span>
                 <span>· {member.birthday}</span>
                 {isBirthdayMonth && (
-                  <span className="font-semibold text-[#ff8a3d]">
+                  <span className="font-semibold text-[var(--primary)]">
                     · {t('birthdayBadge')}
                   </span>
                 )}
@@ -120,16 +120,16 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
             </div>
           </div>
 
-          <p className="mt-4 text-sm leading-relaxed text-[#d7e2f4]">
+          <p className="mt-4 text-sm leading-relaxed text-[var(--foreground)]/90">
             {lang === 'ko' ? member.bioKo : member.bioZh}
           </p>
 
           {MEMBER_EXTRAS[member.id] && (
-            <div className="mt-4 border-t border-white/10 pt-4">
-              <h4 className="text-xs font-semibold text-[#93a7cb]">
+            <div className="mt-4 border-t border-[var(--border)] pt-4">
+              <h4 className="text-xs font-semibold text-[var(--muted-foreground)]">
                 {lang === 'ko' ? '경력 및 하이라이트' : '經歷與亮點'}
               </h4>
-              <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-[#d7e2f4] marker:text-[#f36f21]">
+              <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-[var(--foreground)]/90 marker:text-[var(--primary)]">
                 {(lang === 'ko'
                   ? MEMBER_EXTRAS[member.id].ko
                   : MEMBER_EXTRAS[member.id].zh
@@ -137,25 +137,27 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
                   <li key={line}>{line}</li>
                 ))}
               </ul>
-              <p className="mt-2 text-xs text-[#7388ad]">
+              <p className="mt-2 text-xs text-[var(--muted-foreground)]">
                 {lang === 'ko' ? '출처' : '資料來源'}：
                 {MEMBER_EXTRAS[member.id].sources.join('、')}
               </p>
             </div>
           )}
 
-          <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-white/10 pt-4 text-sm">
+          <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-[var(--border)] pt-4 text-sm">
             <div>
-              <dt className="text-xs text-[#93a7cb]">{t('modalJoinSeason')}</dt>
-              <dd className="mt-0.5 font-medium text-[#f4f7fc] tabular-nums">
+              <dt className="text-xs text-[var(--muted-foreground)]">
+                {t('modalJoinSeason')}
+              </dt>
+              <dd className="mt-0.5 font-medium text-[var(--foreground)] tabular-nums">
                 {member.joinSeason}
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-[#93a7cb]">
+              <dt className="text-xs text-[var(--muted-foreground)]">
                 {lang === 'ko' ? '별자리 · 생일' : '星座 · 生日'}
               </dt>
-              <dd className="mt-0.5 flex items-center gap-1.5 font-medium text-[#f4f7fc] tabular-nums">
+              <dd className="mt-0.5 flex items-center gap-1.5 font-medium text-[var(--foreground)] tabular-nums">
                 <img
                   src={zodiac.iconPath}
                   alt={lang === 'ko' ? zodiac.ko : zodiac.zh}
@@ -170,20 +172,20 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
             </div>
             {(member.crossLeagueZh || member.crossLeagueKo) && (
               <div className="col-span-2">
-                <dt className="text-xs text-[#93a7cb]">
+                <dt className="text-xs text-[var(--muted-foreground)]">
                   {t('modalCrossLeague')}
                 </dt>
-                <dd className="mt-0.5 font-medium text-[#f4f7fc]">
+                <dd className="mt-0.5 font-medium text-[var(--foreground)]">
                   {lang === 'ko' ? member.crossLeagueKo : member.crossLeagueZh}
                 </dd>
               </div>
             )}
             <div className="col-span-2">
-              <dt className="text-xs text-[#93a7cb]">
+              <dt className="text-xs text-[var(--muted-foreground)]">
                 {t('modalCurrentStation')}
                 {currentMatchLabel ? `（${currentMatchLabel}）` : ''}
               </dt>
-              <dd className="mt-0.5 font-medium text-[#ff8a3d]">
+              <dd className="mt-0.5 font-medium text-[var(--primary)]">
                 {currentStationZone
                   ? `${currentStationZone} ${t('modalZoneSuffix')}`
                   : t('modalNotAssigned')}
@@ -191,12 +193,12 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
             </div>
           </dl>
 
-          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-white/10 pt-4">
+          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-4">
             <a
               href={member.igUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#f36f21] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#ff8538] ui-transition"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)] ui-transition"
             >
               <span>{t('openIg')}</span>
               <span className="text-xs opacity-90">{member.igHandle}</span>
@@ -206,8 +208,8 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
               onClick={() => onToggleFavorite(member.id)}
               className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-sm font-medium ui-transition cursor-pointer ${
                 isFavorite
-                  ? 'border-[#f36f21] bg-[#f36f21]/15 text-[#ff8a3d]'
-                  : 'border-white/15 bg-[#081126] text-[#c4d1e8] hover:border-white/30 hover:text-white'
+                  ? 'border-[var(--primary)] bg-[var(--primary)]/10 text-[var(--primary)]'
+                  : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]/50'
               }`}
             >
               <span>{isFavorite ? '♥' : '♡'}</span>

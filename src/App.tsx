@@ -119,7 +119,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh bg-[#081126] text-[#f4f7fc]">
+    <div className="bg-[var(--background)] text-[var(--foreground)]">
       <ArenaParallaxHero onJumpToRadar={scrollToRadar} />
 
       <main>
@@ -148,14 +148,14 @@ export const App: React.FC = () => {
       </main>
 
       {/* Fan-made Disclaimer & Official Links Footer */}
-      <footer className="border-t border-white/10 bg-[#050c1b]">
+      <footer className="border-t border-[var(--border)] bg-[var(--accent-navy)] text-white">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <h2 className="font-display text-lg font-bold text-[#f4f7fc]">
+              <h2 className="font-display text-lg font-bold text-white">
                 {t('disclaimerHeading')}
               </h2>
-              <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#93a7cb]">
+              <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#cbd5e8]">
                 {t('disclaimerBody')}
               </p>
             </div>
@@ -165,7 +165,7 @@ export const App: React.FC = () => {
                 href={TEAM_INFO.officialIgUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#ff8a3d] hover:text-white ui-transition"
+                className="font-medium text-[#ff9b59] hover:text-white ui-transition"
               >
                 {t('officialPilotsCrew')} ({TEAM_INFO.officialIgHandle}) ↗
               </a>
@@ -173,7 +173,7 @@ export const App: React.FC = () => {
                 href={TEAM_INFO.teamOfficialIgUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#c4d1e8] hover:text-white ui-transition"
+                className="text-[#dce4f5] hover:text-white ui-transition"
               >
                 {t('officialTeam')} ↗
               </a>
@@ -181,14 +181,14 @@ export const App: React.FC = () => {
                 href={TEAM_INFO.wikiUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#93a7cb] hover:text-white ui-transition"
+                className="text-[#a8b6d4] hover:text-white ui-transition"
               >
                 {t('wikiSource')} ↗
               </a>
             </div>
           </div>
 
-          <div className="mt-8 border-t border-white/8 pt-6 text-xs text-[#7388ad]">
+          <div className="mt-8 border-t border-white/12 pt-6 text-xs text-[#9aa8c7]">
             {lang === 'ko'
               ? 'Pilots Crew 비공식 팬 제작 응원 가이드 · 타오위안 아레나 전반전 좌석 시야 모델'
               : 'Pilots Crew 粉絲自製非官方應援指南 · 桃園巨蛋上半場座位視野模型'}
