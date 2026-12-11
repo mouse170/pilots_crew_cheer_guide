@@ -74,7 +74,7 @@ export const MemberDetailDialog: React.FC<MemberDetailDialogProps> = ({
         <div>
           {/* Compact crisp avatar header */}
           <div className="flex items-center gap-4 pr-10">
-            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-[var(--content)] ring-2 ring-[var(--primary)]/70 sm:h-24 sm:w-24">
+            <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-[var(--content)] ring-2 ring-[var(--primary)]/70">
               <MemberPortrait
                 member={member}
                 variant="avatar"

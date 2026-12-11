@@ -199,7 +199,7 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                 onClick={() => onOpenMemberDetail(member)}
                 className="group flex cursor-pointer items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 shadow-[0_2px_10px_rgba(24,31,68,0.04)] hover:border-[var(--primary)]/60 hover:shadow-[0_6px_20px_rgba(243,111,33,0.1)] ui-transition"
               >
-                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-[var(--content)] ring-2 ring-[var(--primary)]/55">
+                <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[var(--content)] ring-2 ring-[var(--primary)]/55">
                   <MemberPortrait
                     member={member}
                     variant="avatar"
