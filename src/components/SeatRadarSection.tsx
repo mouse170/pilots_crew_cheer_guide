@@ -891,6 +891,13 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
                     ? seatPoint.zone.subtitleKo
                     : seatPoint.zone.subtitleZh}
                 </p>
+                {(seatPoint.zone.sideDescZh || seatPoint.zone.sideDescKo) && (
+                  <p className="mt-1 text-[11px] font-medium text-[var(--primary)]">
+                    {lang === 'ko'
+                      ? `${seatPoint.zone.sideDescKo} (코트 기준 좌→우 내림차순)`
+                      : `${seatPoint.zone.sideDescZh}（面對球場由左至右遞減）`}
+                  </p>
+                )}
               </div>
               <span className="shrink-0 font-display text-sm font-bold text-[var(--primary)] tabular-nums">
                 {seatSelection.row} {t('rowUnit')} · {seatPoint.estimatedSeatNumber}{' '}
