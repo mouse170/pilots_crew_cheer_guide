@@ -13,6 +13,7 @@ export const ArenaParallaxHero: React.FC<ArenaParallaxHeroProps> = ({
   const [scrollY, setScrollY] = useState(0);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [showThemeVideo, setShowThemeVideo] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -203,7 +204,7 @@ export const ArenaParallaxHero: React.FC<ArenaParallaxHeroProps> = ({
             {t('heroSubtitle')}
           </p>
 
-          <div className="mt-8">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={onJumpToRadar}
@@ -225,7 +226,69 @@ export const ArenaParallaxHero: React.FC<ArenaParallaxHeroProps> = ({
                 />
               </svg>
             </button>
+
+            <button
+              type="button"
+              aria-expanded={showThemeVideo}
+              onClick={() => setShowThemeVideo((v) => !v)}
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--accent-navy)]/25 bg-white/85 px-5 py-3.5 text-base font-semibold text-[var(--accent-navy)] shadow-sm backdrop-blur-sm hover:border-[var(--primary)] hover:text-[var(--primary)] active:scale-[0.98] ui-transition cursor-pointer"
+            >
+              <svg
+                className="h-4 w-4 fill-current text-[var(--primary)]"
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+              >
+                <path d="M6.5 4.75a1 1 0 0 1 1.52-.85l8.25 5.25a1 1 0 0 1 0 1.7l-8.25 5.25a1 1 0 0 1-1.52-.85V4.75Z" />
+              </svg>
+              <span>
+                {showThemeVideo
+                  ? lang === 'ko'
+                    ? '테마송 닫기'
+                    : '收合年度主題曲'
+                  : lang === 'ko'
+                    ? '연간 테마송 재생'
+                    : '播放年度主題曲'}
+              </span>
+            </button>
           </div>
+
+          {showThemeVideo && (
+            <div className="mt-6 w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[#081126] p-2.5 shadow-[0_20px_48px_rgba(24,31,68,0.28)]">
+              <div className="mb-2 flex items-center justify-between px-1 text-xs text-slate-200">
+                <span className="font-semibold text-[#ff9e5e]">
+                  {lang === 'ko'
+                    ? 'Pilots Crew 연간 테마송'
+                    : 'Pilots Crew 年度主題曲'}
+                </span>
+                <div className="flex items-center gap-3">
+                  <a
+                    href="https://youtu.be/cSoyh7lPSCQ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] text-slate-300 hover:text-white underline"
+                  >
+                    YouTube ↗
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setShowThemeVideo(false)}
+                    className="rounded px-1.5 py-0.5 text-[11px] text-slate-300 hover:bg-white/10 hover:text-white cursor-pointer"
+                  >
+                    {lang === 'ko' ? '닫기' : '關閉'}
+                  </button>
+                </div>
+              </div>
+              <div className="aspect-video w-full overflow-hidden rounded-xl bg-black">
+                <iframe
+                  src="https://www.youtube.com/embed/cSoyh7lPSCQ?autoplay=1&rel=0"
+                  title="Pilots Crew 年度主題曲"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  className="h-full w-full border-0"
+                />
+              </div>
+            </div>
+          )}
 
           <p className="mt-6 text-sm font-medium text-[var(--muted-foreground)]">
             {lang === 'ko'
