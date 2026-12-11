@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #081126;
+  --bg-surface: #0f1c38;
+  --bg-elevated: #16284d;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(243, 111, 33, 0.42);
+  --text-primary: #f4f7fc;
+  --text-secondary: #c4d1e8;
+  --text-muted: #93a7cb;
+  --accent-orange: #f36f21;
+  --accent-orange-bright: #ff8a3d;
+  --status-green: #22c55e;
+  --status-yellow: #f59e0b;
+  --status-red: #ef4444;
+  --font-display: "Space Grotesk", "Noto Sans TC", "Noto Sans KR", system-ui, sans-serif;
+  --font-body: "Noto Sans TC", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Explicit smooth transitions (no transition: all) */
+.ui-transition {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Custom scrollbar for horizontal mobile strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
