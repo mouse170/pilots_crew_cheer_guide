@@ -1,4 +1,4 @@
-export type MemberCategory = 'mc' | 'tw_member' | 'kr_member';
+﻿export type MemberCategory = 'mc' | 'tw_member' | 'kr_member';
 
 export interface PilotsCrewMember {
   id: string;
@@ -59,8 +59,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioKo: '타오위안 아레나 홈 경기 MC로 활약하며 관중의 응원 열기를 이끕니다.',
     crossLeagueZh: '中華職棒 樂天桃猿 Rakuten Girls',
     crossLeagueKo: 'CPBL 라쿠텐 몽키스 Rakuten Girls',
-    portraitUrl: './images/members/tanya.webp',
-    avatarUrl: './images/avatars/tanya.webp',
+    portraitUrl: './images/members/tanya.webp?v=kv2',
+    avatarUrl: './images/avatars/tanya.webp?v=kv2',
   },
   {
     id: 'umia',
@@ -79,8 +79,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     roleNoteKo: '베테랑 멤버 · 스트릿 댄스 강사',
     bioZh: '2021-22 賽季創隊成員，MM POPPER 職業舞團與街舞老師，擅長 Popping 機械舞。綽號「羊肉爐小公主」「領航猿王心凌」，因欣賞球員陳則語選 3 號；2024-25 任副隊長、2025-26 升任隊長。',
     bioKo: '2021-22 시즌부터 활동 중인 원년 핵심 멤버이자 스트릿 댄스 강사입니다.',
-    portraitUrl: './images/members/umia.webp',
-    avatarUrl: './images/avatars/umia.webp',
+    portraitUrl: './images/members/umia.webp?v=kv2',
+    avatarUrl: './images/avatars/umia.webp?v=kv2',
   },
   {
     id: 'shen',
@@ -101,8 +101,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioKo: '유니 걸스 및 걸그룹 보컬 출신으로 현재 웨이취안 드래곤즈 치어리더를 겸임 중입니다.',
     crossLeagueZh: '味全龍 Dragon Beauties / 臺中連莊 ACE VIVA MC',
     crossLeagueKo: 'CPBL Dragon Beauties / 배구 Ace Viva MC',
-    portraitUrl: './images/members/shen.webp',
-    avatarUrl: './images/avatars/shen.webp',
+    portraitUrl: './images/members/shen.webp?v=kv2',
+    avatarUrl: './images/avatars/shen.webp?v=kv2',
   },
   {
     id: 'ning',
@@ -123,8 +123,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioKo: '타오위안 출신으로 DD52 연습생을 거쳐 농구·야구·배구 멀티 응원단으로 활약 중입니다.',
     crossLeagueZh: '中華職棒 味全龍小龍女 / 排球 Tokki Cutie',
     crossLeagueKo: 'CPBL Dragon Beauties / 배구 Tokki Cutie',
-    portraitUrl: './images/members/ning.webp',
-    avatarUrl: './images/avatars/ning.webp',
+    portraitUrl: './images/members/ning.webp?v=kv2',
+    avatarUrl: './images/avatars/ning.webp?v=kv2',
   },
   {
     id: 'kelly',
@@ -145,8 +145,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioKo: '중국문화대 연극학과 졸업, Zoom in 댄스팀 창립자이며 PLG 2024 신인상 TOP 10에 올랐습니다.',
     crossLeagueZh: '台灣職業排球 臺北伊斯特 Tokki Cutie',
     crossLeagueKo: '대만 프로배구 타이베이 이스트 Tokki Cutie',
-    portraitUrl: './images/members/kelly.webp',
-    avatarUrl: './images/avatars/kelly.webp',
+    portraitUrl: './images/members/kelly.webp?v=kv2',
+    avatarUrl: './images/avatars/kelly.webp?v=kv2',
   },
   {
     id: 'yuna',
@@ -167,8 +167,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioKo: '전국 스트릿 댄스 대회 입상 경력을 보유한 밝은 에너지의 응원 멤버입니다.',
     crossLeagueZh: '排球 桃氣女孩 / 統一獅 Uni Girls 練習生',
     crossLeagueKo: '배구 타오치 걸스 / CPBL Uni Girls 연습생',
-    portraitUrl: './images/members/yuna.webp',
-    avatarUrl: './images/avatars/yuna.webp',
+    portraitUrl: './images/members/yuna.webp?v=kv2',
+    avatarUrl: './images/avatars/yuna.webp?v=kv2',
   },
   {
     id: 'peichen',
@@ -189,8 +189,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioKo: '무용 강사로 활동하며 프로농구·프로야구·프로배구 무대를 넘나드는 실력파 멤버입니다.',
     crossLeagueZh: '味全龍 Dragon Beauties / 臺中連莊 Ace Viva',
     crossLeagueKo: 'CPBL Dragon Beauties / 배구 Ace Viva',
-    portraitUrl: './images/members/peichen.webp',
-    avatarUrl: './images/avatars/peichen.webp',
+    portraitUrl: './images/members/peichen.webp?v=kv2',
+    avatarUrl: './images/avatars/peichen.webp?v=kv2',
   },
   {
     id: 'eva',
@@ -209,8 +209,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     roleNoteKo: '현역 멤버 · 보컬 & 퍼포먼스',
     bioZh: '華岡藝校、臺北市立大學運動藝術系畢業。6 歲習舞並曾受阿沁培訓約三年，2017 年發行單曲《跳舞去旅行》、2018 年參加《聲林之王》，2024-25 賽季擔任 Pilots Crew 隊長。',
     bioKo: '화강예술고·타이베이시립대 출신으로 오디션 프로그램 참가 및 음원 발표 경력이 있습니다.',
-    portraitUrl: './images/members/eva.webp',
-    avatarUrl: './images/avatars/eva.webp',
+    portraitUrl: './images/members/eva.webp?v=kv2',
+    avatarUrl: './images/avatars/eva.webp?v=kv2',
   },
   {
     id: 'yipei',
@@ -231,8 +231,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioKo: '걸그룹 흑요정령 정식 멤버이자 2024-25 시즌 합류 후 깔끔한 퍼포먼스로 사랑받고 있습니다.',
     crossLeagueZh: '台灣職業排球 臺中連莊 Ace Viva',
     crossLeagueKo: '대만 프로배구 타이중 롄좡 Ace Viva',
-    portraitUrl: './images/members/yipei.webp',
-    avatarUrl: './images/avatars/yipei.webp',
+    portraitUrl: './images/members/yipei.webp?v=kv2',
+    avatarUrl: './images/avatars/yipei.webp?v=kv2',
   },
   {
     id: 'zi',
@@ -251,8 +251,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     roleNoteKo: '현역 멤버 · 공연예술 전공',
     bioZh: '私立樹德家商表演藝術科畢業，曾任 Willy 簡嘉彣〈你納欸離開〉MV 女主角；加入前為抖音人氣網紅，媒體稱號「忙內洋娃娃」。',
     bioKo: '공연예술 전공 및 뮤직비디오 주연 경력을 바탕으로 에너지 넘치는 응원을 선보입니다.',
-    portraitUrl: './images/members/zi.webp',
-    avatarUrl: './images/avatars/zi.webp',
+    portraitUrl: './images/members/zi.webp?v=kv2',
+    avatarUrl: './images/avatars/zi.webp?v=kv2',
   },
   {
     id: 'saebyeol',
@@ -273,8 +273,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioKo: 'KBL 수원 KT·대구 한국가스공사 및 KBO 한화 이글스 출신으로 2025-26 시즌 먼저 합류했습니다.',
     crossLeagueZh: '台灣職業排球 臺北伊斯特 Tokki Cutie',
     crossLeagueKo: '대만 프로배구 타이베이 이스트 Tokki Cutie',
-    portraitUrl: './images/members/saebyeol.webp',
-    avatarUrl: './images/avatars/saebyeol.webp',
+    portraitUrl: './images/members/saebyeol.webp?v=kv2',
+    avatarUrl: './images/avatars/saebyeol.webp?v=kv2',
   },
   {
     id: 'baixuan',
@@ -293,8 +293,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     roleNoteKo: '2026-27 신규 합류 멤버',
     bioZh: '曾為企排新北中纖 Power Me Girls 與臺北伊斯特 Tokki Cutie 成員，2026-27 賽季強勢加盟 Pilots Crew。',
     bioKo: '대만 배구 치어리딩 경험을 바탕으로 2026-27 시즌 Pilots Crew에 합류했습니다.',
-    portraitUrl: './images/members/baixuan.webp',
-    avatarUrl: './images/avatars/baixuan.webp',
+    portraitUrl: './images/members/baixuan.webp?v=kv2',
+    avatarUrl: './images/avatars/baixuan.webp?v=kv2',
   },
   {
     id: 'nabi',
@@ -313,8 +313,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     roleNoteKo: '2026-27 신규 합류 멤버',
     bioZh: '2025-26 曾為臺中連莊小魔女及洋基女孩成員，2026-27 賽季轉戰桃園巨蛋加入 Pilots Crew。',
     bioKo: '프로배구 및 농구 치어리딩 경력을 거쳐 2026-27 시즌 Pilots Crew에 합류했습니다.',
-    portraitUrl: './images/members/nabi.webp',
-    avatarUrl: './images/avatars/nabi.webp',
+    portraitUrl: './images/members/nabi.webp?v=kv2',
+    avatarUrl: './images/avatars/nabi.webp?v=kv2',
   },
   {
     id: 'anqi',
@@ -335,8 +335,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioKo: '스신대 출신으로 전 뮤즈 걸스 멤버이자 현재 CPBL Uni Girls를 겸임 중입니다.',
     crossLeagueZh: '中華職棒 統一 7-ELEVEn 獅 Uni Girls',
     crossLeagueKo: 'CPBL 퉁이 라이온즈 Uni Girls',
-    portraitUrl: './images/members/anqi.webp',
-    avatarUrl: './images/avatars/anqi.webp',
+    portraitUrl: './images/members/anqi.webp?v=kv2',
+    avatarUrl: './images/avatars/anqi.webp?v=kv2',
   },
   {
     id: 'minseo',
@@ -357,8 +357,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioKo: 'KBO KIA 타이거즈 치어리더로 활약 중이며 2026-27 시즌 파일럿츠 크루에 합류했습니다.',
     crossLeagueZh: '韓國職棒 起亞虎啦啦隊',
     crossLeagueKo: 'KBO KIA 타이거즈 치어리더',
-    portraitUrl: './images/members/minseo.webp',
-    avatarUrl: './images/avatars/minseo.webp',
+    portraitUrl: './images/members/minseo.webp?v=kv2',
+    avatarUrl: './images/avatars/minseo.webp?v=kv2',
   },
   {
     id: 'dabin',
@@ -379,8 +379,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioKo: 'KBO KIA 타이거즈 치어리더로 활약하며 밝은 팬 소통으로 주목받고 있습니다.',
     crossLeagueZh: '韓國職棒 起亞虎啦啦隊',
     crossLeagueKo: 'KBO KIA 타이거즈 치어리더',
-    portraitUrl: './images/members/dabin.webp',
-    avatarUrl: './images/avatars/dabin.webp',
+    portraitUrl: './images/members/dabin.webp?v=kv2',
+    avatarUrl: './images/avatars/dabin.webp?v=kv2',
   },
   {
     id: 'seoyoon',
@@ -401,8 +401,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioKo: 'KBO 한화 이글스 치어리더로 활약하며 2026-27 시즌 핵심 응원 구역을 책임집니다.',
     crossLeagueZh: '韓國職棒 韓華鷹啦啦隊',
     crossLeagueKo: 'KBO 한화 이글스 치어리더',
-    portraitUrl: './images/members/seoyoon.webp',
-    avatarUrl: './images/avatars/seoyoon.webp',
+    portraitUrl: './images/members/seoyoon.webp?v=kv2',
+    avatarUrl: './images/avatars/seoyoon.webp?v=kv2',
   },
   {
     id: 'miji',
@@ -423,8 +423,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioKo: 'KBO 퓨처스리그 울산 웨일즈 치어리더로 활약하며 2026-27 시즌 합류했습니다.',
     crossLeagueZh: 'KBO 未來聯盟 蔚山鯨魚啦啦隊',
     crossLeagueKo: 'KBO 퓨처스리그 울산 웨일즈',
-    portraitUrl: './images/members/miji.webp',
-    avatarUrl: './images/avatars/miji.webp',
+    portraitUrl: './images/members/miji.webp?v=kv2',
+    avatarUrl: './images/avatars/miji.webp?v=kv2',
   },
   {
     id: 'hyohee',
@@ -443,8 +443,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     roleNoteKo: '한국인 멤버 · K리그 응원 경력',
     bioZh: '2000 年生，2024 年夏季出道，曾任大田韓亞市民、PBA 撞球巡迴賽、光州 AI Peppers 與水原 FC 啦啦隊；學童時期曾為擊劍（銳劍）選手。',
     bioKo: '수원 FC 및 대전 하나 시티즌 치어리더 출신으로 2026-27 시즌 합류했습니다.',
-    portraitUrl: './images/members/hyohee.webp',
-    avatarUrl: './images/avatars/hyohee.webp',
+    portraitUrl: './images/members/hyohee.webp?v=kv2',
+    avatarUrl: './images/avatars/hyohee.webp?v=kv2',
   },
   {
     id: 'minsol',
@@ -463,8 +463,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     roleNoteKo: '한국인 멤버 · 2026-27 신규 합류',
     bioZh: '韓文名 김민솔，2026-27 賽季正式加盟 Pilots Crew，以亮眼笑容與節奏感在桃園巨蛋展現強大魅力。',
     bioKo: '2026-27 시즌 Pilots Crew에 합류해 밝은 미소와 리듬감으로 팬들과 소통합니다.',
-    portraitUrl: './images/members/minsol.webp',
-    avatarUrl: './images/avatars/minsol.webp',
+    portraitUrl: './images/members/minsol.webp?v=kv2',
+    avatarUrl: './images/avatars/minsol.webp?v=kv2',
   },
   {
     id: 'elsa',
@@ -483,8 +483,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     roleNoteKo: '연습생 승격 · 2026-27 정식 멤버',
     bioZh: '2025 年 9 月加入成為 Pilots Crew 實習空姐（練習生），歷經一季磨練後於 2026 年 10 月正式轉正登板。',
     bioKo: '2025년 9월 연습생으로 합류해 2026년 10월 정식 멤버로 승격했습니다.',
-    portraitUrl: './images/members/elsa.webp',
-    avatarUrl: './images/avatars/elsa.webp',
+    portraitUrl: './images/members/elsa.webp?v=kv2',
+    avatarUrl: './images/avatars/elsa.webp?v=kv2',
   },
   {
     id: 'weiwei',
@@ -503,8 +503,8 @@ export const MEMBERS: PilotsCrewMember[] = [
     roleNoteKo: '연습생 승격 · 2026-27 정식 멤버',
     bioZh: '2025 年 9 月 23 日以「實習空姐」加入，2026 年 10 月 15 日轉正。官方人設「冰山女神」，冷艷外表下具備極強的舞台能量。',
     bioKo: '2025년 9월 연습생 합류 후 2026년 10월 정식 멤버로 승격해 K구역에서 활약합니다.',
-    portraitUrl: './images/members/weiwei.webp',
-    avatarUrl: './images/avatars/weiwei.webp',
+    portraitUrl: './images/members/weiwei.webp?v=kv2',
+    avatarUrl: './images/avatars/weiwei.webp?v=kv2',
   },
 ];
 
@@ -534,26 +534,27 @@ export interface ZodiacInfo {
 export function getZodiacSign(month: number, day: number): ZodiacInfo {
   const md = month * 100 + day;
   if (md >= 120 && md <= 218)
-    return { id: 'aquarius', zh: '水瓶座', ko: '물병자리', iconPath: './images/zodiac/aquarius.png' };
+    return { id: 'aquarius', zh: '水瓶座', ko: '물병자리', iconPath: './images/zodiac/aquarius.png?v=kv2' };
   if (md >= 219 && md <= 320)
-    return { id: 'pisces', zh: '雙魚座', ko: '물고기자리', iconPath: './images/zodiac/pisces.png' };
+    return { id: 'pisces', zh: '雙魚座', ko: '물고기자리', iconPath: './images/zodiac/pisces.png?v=kv2' };
   if (md >= 321 && md <= 419)
-    return { id: 'aries', zh: '牡羊座', ko: '양자리', iconPath: './images/zodiac/aries.png' };
+    return { id: 'aries', zh: '牡羊座', ko: '양자리', iconPath: './images/zodiac/aries.png?v=kv2' };
   if (md >= 420 && md <= 520)
-    return { id: 'taurus', zh: '金牛座', ko: '황소자리', iconPath: './images/zodiac/taurus.png' };
+    return { id: 'taurus', zh: '金牛座', ko: '황소자리', iconPath: './images/zodiac/taurus.png?v=kv2' };
   if (md >= 521 && md <= 621)
-    return { id: 'gemini', zh: '雙子座', ko: '쌍둥이자리', iconPath: './images/zodiac/gemini.png' };
+    return { id: 'gemini', zh: '雙子座', ko: '쌍둥이자리', iconPath: './images/zodiac/gemini.png?v=kv2' };
   if (md >= 622 && md <= 722)
-    return { id: 'cancer', zh: '巨蟹座', ko: '게자리', iconPath: './images/zodiac/cancer.png' };
+    return { id: 'cancer', zh: '巨蟹座', ko: '게자리', iconPath: './images/zodiac/cancer.png?v=kv2' };
   if (md >= 723 && md <= 822)
-    return { id: 'leo', zh: '獅子座', ko: '사자자리', iconPath: './images/zodiac/leo.png' };
+    return { id: 'leo', zh: '獅子座', ko: '사자자리', iconPath: './images/zodiac/leo.png?v=kv2' };
   if (md >= 823 && md <= 922)
-    return { id: 'virgo', zh: '處女座', ko: '처녀자리', iconPath: './images/zodiac/virgo.png' };
+    return { id: 'virgo', zh: '處女座', ko: '처녀자리', iconPath: './images/zodiac/virgo.png?v=kv2' };
   if (md >= 923 && md <= 1023)
-    return { id: 'libra', zh: '天秤座', ko: '천칭자리', iconPath: './images/zodiac/libra.png' };
+    return { id: 'libra', zh: '天秤座', ko: '천칭자리', iconPath: './images/zodiac/libra.png?v=kv2' };
   if (md >= 1024 && md <= 1122)
-    return { id: 'scorpio', zh: '天蠍座', ko: '전갈자리', iconPath: './images/zodiac/scorpio.png' };
+    return { id: 'scorpio', zh: '天蠍座', ko: '전갈자리', iconPath: './images/zodiac/scorpio.png?v=kv2' };
   if (md >= 1123 && md <= 1221)
-    return { id: 'sagittarius', zh: '射手座', ko: '사수자리', iconPath: './images/zodiac/sagittarius.png' };
-  return { id: 'capricorn', zh: '摩羯座', ko: '염소자리', iconPath: './images/zodiac/capricorn.png' };
+    return { id: 'sagittarius', zh: '射手座', ko: '사수자리', iconPath: './images/zodiac/sagittarius.png?v=kv2' };
+  return { id: 'capricorn', zh: '摩羯座', ko: '염소자리', iconPath: './images/zodiac/capricorn.png?v=kv2' };
 }
+
