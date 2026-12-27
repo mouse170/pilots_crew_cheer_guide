@@ -274,7 +274,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
   return (
     <section
       id="radar-section"
-      className="relative mx-auto max-w-7xl xl:max-w-[1400px] px-4 py-14 sm:px-6 lg:px-8"
+      className="relative mx-auto max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1600px] px-4 py-14 sm:px-6 lg:px-8 xl:py-16"
     >
       {/* Section Header */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -471,7 +471,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
       </div>
 
       {/* Main Split Stage: Interactive Taoyuan Arena SVG (7 cols) + Fine Controls & Live Sightlines (5 cols) */}
-      <div className="mt-3 sm:mt-6 grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-12">
+      <div className="mt-3 sm:mt-6 grid grid-cols-1 gap-4 sm:gap-6 xl:gap-8 lg:grid-cols-12">
         {/* Left: Taoyuan Arena Interactive 2D Map */}
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2.5 shadow-[0_4px_20px_rgba(24,31,68,0.06)] sm:p-5 lg:col-span-7">
           <div className="mb-2 sm:mb-3 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-[var(--foreground)]">

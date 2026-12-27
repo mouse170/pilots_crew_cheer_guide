@@ -136,7 +136,7 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
   return (
     <section
       id="roster-section"
-      className="mx-auto max-w-7xl xl:max-w-[1400px] border-t border-[var(--border)] px-4 py-14 sm:px-6 lg:px-8"
+      className="mx-auto max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1600px] border-t border-[var(--border)] px-4 py-14 sm:px-6 lg:px-8 xl:py-16"
     >
       <div>
         <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl xl:text-4xl">
@@ -262,7 +262,7 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
             : '目前沒有符合條件的成員。'}
         </div>
       ) : (
-        <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3.5 lg:gap-4">
+        <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3.5 lg:gap-4 xl:grid-cols-4 2xl:grid-cols-5">
           {filteredMembers.map((member) => {
             const isFav = favoriteIds.includes(member.id);
             const isBday = member.birthMonth === currentMonth;

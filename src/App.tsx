@@ -150,13 +150,13 @@ export const App: React.FC = () => {
 
       {/* Fan-made Disclaimer & Official Links Footer */}
       <footer className="border-t border-[var(--border)] bg-[var(--accent-navy)] text-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1600px] px-4 py-12 sm:px-6 lg:px-8 xl:py-14">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <h2 className="font-display text-lg font-bold text-white">
+              <h2 className="font-display text-lg xl:text-xl font-bold text-white">
                 {t('disclaimerHeading')}
               </h2>
-              <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#cbd5e8]">
+              <p className="mt-2.5 max-w-3xl text-sm xl:text-base leading-relaxed text-[#cbd5e8]">
                 {t('disclaimerBody')}
               </p>
             </div>
