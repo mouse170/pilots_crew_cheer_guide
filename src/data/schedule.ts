@@ -40,6 +40,8 @@ export interface HomeGameScheduleItem {
  * （https://www.instagram.com/p/DgwyFyUI1Ki/）。2026-12-16 官方公布 12、1 月站位與兩處班表異動
  * （https://www.instagram.com/p/DhAckP3I2Pi/）：12/30 寧寧改娜比、1/9 ZI 改金世星；
  * 12/30、1/3、1/9、1/10、1/13 已補站位並設定 hasFirstHalfStation，2 月站位尚未公布。
+ * 東超開賽時間依官方文案為 12/30 19:10、1/3 17:10（2026-12-28 以領航猿飛行預告
+ * https://www.instagram.com/p/Dhemnl0ytJT/ 複核修正）。
  */
 export const FIRST_HALF_STATION_MATCHES: FirstHalfStationMatch[] = [
   {
@@ -47,7 +49,7 @@ export const FIRST_HALF_STATION_MATCHES: FirstHalfStationMatch[] = [
     date: '2026.12.30',
     dayOfWeekZh: '週三',
     dayOfWeekKo: '수요일',
-    tipOffTime: '19:00',
+    tipOffTime: '19:10',
     opponentZh: '阿布拉編織者',
     opponentKo: '阿布拉編織者',
     themeZh: 'EASL 東超主場',
@@ -74,7 +76,7 @@ export const FIRST_HALF_STATION_MATCHES: FirstHalfStationMatch[] = [
     date: '2027.01.03',
     dayOfWeekZh: '週日',
     dayOfWeekKo: '일요일',
-    tipOffTime: '17:00',
+    tipOffTime: '17:10',
     opponentZh: '香港東方',
     opponentKo: '香港東方',
     themeZh: 'EASL 東超主場',
@@ -219,7 +221,7 @@ export const HOME_GAME_SCHEDULES: HomeGameScheduleItem[] = [
     date: '2026.12.30',
     dayOfWeekZh: '週三',
     dayOfWeekKo: '수요일',
-    time: '19:00',
+    time: '19:10',
     opponentZh: '阿布拉編織者',
     opponentKo: '阿布拉編織者',
     themeZh: 'EASL 東超主場',
@@ -234,7 +236,7 @@ export const HOME_GAME_SCHEDULES: HomeGameScheduleItem[] = [
     date: '2027.01.03',
     dayOfWeekZh: '週日',
     dayOfWeekKo: '일요일',
-    time: '17:00',
+    time: '17:10',
     opponentZh: '香港東方',
     opponentKo: '香港東方',
     themeZh: 'EASL 東超主場',
