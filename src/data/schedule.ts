@@ -11,7 +11,10 @@ export interface FirstHalfStationMatch {
   themeZh: string;
   themeKo: string;
   postUrl: string;
-  /** Official first-half cheerleader station assignments (ONLY first half; second half omitted) */
+  /** Official first-half cheerleader station assignments (ONLY first half; second half omitted) * 2026-12-29 領航猿官方公告：因阿布拉編織者退出 EASL 2026–27 賽季，
+ * 12/30 主場賽事取消（https://www.instagram.com/p/Dhh_agjo5KK/），
+ * 已移除該場站位與班表資料。
+ */
   stations: Partial<Record<CheerStationZoneId, string[]>>;
   mcIds: string[];
   noteZh?: string;
@@ -44,33 +47,6 @@ export interface HomeGameScheduleItem {
  * https://www.instagram.com/p/Dhemnl0ytJT/ 複核修正）。
  */
 export const FIRST_HALF_STATION_MATCHES: FirstHalfStationMatch[] = [
-  {
-    matchId: '2026-12-30',
-    date: '2026.12.30',
-    dayOfWeekZh: '週三',
-    dayOfWeekKo: '수요일',
-    tipOffTime: '19:10',
-    opponentZh: '阿布拉編織者',
-    opponentKo: '阿布拉編織者',
-    themeZh: 'EASL 東超主場',
-    themeKo: 'EASL 홈 경기',
-    postUrl: 'https://www.instagram.com/p/DhAckP3I2Pi/',
-    stations: {
-      P: ['elsa'],
-      O: ['minsol'],
-      N: ['anqi'],
-      M: ['yipei'],
-      L: ['kelly'],
-      H: ['umia'],
-      G: ['seoyoon'],
-      F: ['nabi'],
-      E: ['shen'],
-      D: ['peichen'],
-    },
-    mcIds: [],
-    noteZh: '官方 2026-12-16 公布 12、1 月站位；本場站位圖共 10 位。班表異動：寧寧改由娜比出席，娜比站 F 區。原班表出席名單中的牙牙未列於站位圖，其當場角色官方未說明。',
-    noteKo: '2026-12-16 공식 발표 12·1월 배치입니다. 본 경기 배치도에는 10명이 있으며, 닝닝 대신 나비가 F구역에 배치되었습니다. 기존 명단의 야야는 배치도에 없고 역할은 공식 발표에 없습니다.',
-  },
   {
     matchId: '2027-01-03',
     date: '2027.01.03',
@@ -215,21 +191,6 @@ export const FIRST_HALF_STATION_MATCHES: FirstHalfStationMatch[] = [
 ];
 
 export const HOME_GAME_SCHEDULES: HomeGameScheduleItem[] = [
-  {
-    id: '2026-12-30',
-    monthGroup: '2026 年 12 月',
-    date: '2026.12.30',
-    dayOfWeekZh: '週三',
-    dayOfWeekKo: '수요일',
-    time: '19:10',
-    opponentZh: '阿布拉編織者',
-    opponentKo: '阿布拉編織者',
-    themeZh: 'EASL 東超主場',
-    themeKo: 'EASL 홈 경기',
-    attendingMemberIds: ['umia', 'shen', 'nabi', 'kelly', 'peichen', 'eva', 'yipei', 'anqi', 'seoyoon', 'minsol', 'elsa'],
-    hasFirstHalfStation: true,
-    postUrl: 'https://www.instagram.com/p/DhAckP3I2Pi/',
-  },
   {
     id: '2027-01-03',
     monthGroup: '2027 年 1 月',
