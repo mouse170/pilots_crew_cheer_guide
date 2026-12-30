@@ -44,7 +44,11 @@ export interface HomeGameScheduleItem {
  * （https://www.instagram.com/p/DhAckP3I2Pi/）：12/30 寧寧改娜比、1/9 ZI 改金世星；
  * 12/30、1/3、1/9、1/10、1/13 已補站位並設定 hasFirstHalfStation，2 月站位尚未公布。
  * 東超開賽時間依官方文案為 12/30 19:10、1/3 17:10（2026-12-28 以領航猿飛行預告
- * https://www.instagram.com/p/Dhemnl0ytJT/ 複核修正）。
+ * https://www.instagram.com/p/Dhemnl0ytJT/ 複核修正）。2026-12-30 官方更新 1/3 出席及站位
+ * （https://www.instagram.com/p/DhkildJo4Rm/）：新增凱莉（F 區）、Elsa（P 區）、油米（N 區）出席，
+ * 站位圖共 15 位；原 12/30 中場表演延至 1/3，第二組甘書潤改由寧寧出席
+ * （https://www.instagram.com/p/DhkFB7uz_CE/）。該更新圖表頭時間寫 17:00，與先前官方文案 17:10 不一致，
+ * 本檔保留 17:10 待官方後續確認。
  */
 export const FIRST_HALF_STATION_MATCHES: FirstHalfStationMatch[] = [
   {
@@ -57,23 +61,23 @@ export const FIRST_HALF_STATION_MATCHES: FirstHalfStationMatch[] = [
     opponentKo: '香港東方',
     themeZh: 'EASL 東超主場',
     themeKo: 'EASL 홈 경기',
-    postUrl: 'https://www.instagram.com/p/DhAckP3I2Pi/',
+    postUrl: 'https://www.instagram.com/p/DhkildJo4Rm/',
     stations: {
       Q: ['ning'],
-      P: ['anqi'],
+      P: ['anqi', 'elsa'],
       O: ['peichen'],
-      N: ['weiwei'],
+      N: ['weiwei', 'umia'],
       M: ['hyohee'],
       L: ['nabi'],
       H: ['minseo', 'eva'],
       G: ['shen'],
-      F: ['minsol'],
+      F: ['minsol', 'kelly'],
       E: ['miji'],
       D: ['yipei'],
     },
     mcIds: ['tanya'],
-    noteZh: '官方 2026-12-16 公布 12、1 月站位；本場站位圖共 12 位。金旼抒站 H 區，娜比站 L 區；MC 若潼出席但未列於站位圖。',
-    noteKo: '2026-12-16 공식 발표 12·1월 배치입니다. 본 경기 배치도에는 12명이 있으며, 김민서는 H구역, 나비는 L구역입니다. MC 타냐는 참석하나 배치도에 없습니다.',
+    noteZh: '官方 2026-12-30 更新 1/3 出席及站位：新增凱莉（F 區）、Elsa（P 區）、油米（N 區），本場站位圖共 15 位。金旼抒站 H 區，娜比站 L 區，兩人站位不變；MC 若潼出席但未列於站位圖。原 12/30 中場表演延至本場，第一組凱莉、金旼率、Elsa、安琪、姵宸，第二組油米、娜比、寧寧（原甘書潤改寧寧）、心璇、依沛。',
+    noteKo: '2026-12-30 공식 업데이트로 켈리(F구역), Elsa(P구역), 유미(N구역)가 추가되어 배치도에는 15명이 있습니다. 김민서는 H구역, 나비는 L구역으로 변동이 없습니다. MC 타냐는 참석하나 배치도에 없습니다.',
   },
   {
     matchId: '2027-01-09',
@@ -202,9 +206,9 @@ export const HOME_GAME_SCHEDULES: HomeGameScheduleItem[] = [
     opponentKo: '香港東方',
     themeZh: 'EASL 東超主場',
     themeKo: 'EASL 홈 경기',
-    attendingMemberIds: ['tanya', 'shen', 'ning', 'peichen', 'eva', 'yipei', 'nabi', 'anqi', 'minseo', 'miji', 'hyohee', 'minsol', 'weiwei'],
+    attendingMemberIds: ['tanya', 'umia', 'shen', 'ning', 'kelly', 'peichen', 'eva', 'yipei', 'nabi', 'anqi', 'minseo', 'miji', 'hyohee', 'minsol', 'elsa', 'weiwei'],
     hasFirstHalfStation: true,
-    postUrl: 'https://www.instagram.com/p/DhAckP3I2Pi/',
+    postUrl: 'https://www.instagram.com/p/DhkildJo4Rm/',
   },
   {
     id: '2027-01-09',
