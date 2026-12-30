@@ -7,7 +7,7 @@ export interface MemberTraitDef {
 
 export const MEMBER_TRAITS: MemberTraitDef[] = [
   // Role & Era
-  { id: 'captain', labelZh: '隊長資歷', labelKo: '주장 경력', group: 'role' },
+  { id: 'captain', labelZh: '曾任隊長', labelKo: '주장 경력', group: 'role' },
   { id: 'mc', labelZh: '專任 MC', labelKo: '전담 MC', group: 'role' },
   { id: 'trainee_grad', labelZh: '實習空姐轉正', labelKo: '연습생 정식 승격', group: 'role' },
   { id: 'kr_seven', labelZh: '韓籍七仙女', labelKo: '한국인 7선녀', group: 'role' },
@@ -16,6 +16,8 @@ export const MEMBER_TRAITS: MemberTraitDef[] = [
   // Cross-League Relationships
   { id: 'dragon_beauties', labelZh: '味全龍小龍女', labelKo: '웨이취안 드래곤즈', group: 'league' },
   { id: 'ace_viva', labelZh: '臺中連莊 ACE VIVA', labelKo: 'ACE VIVA', group: 'league' },
+  { id: 'uni_girls_trainee', labelZh: 'Uni Girls 練習生', labelKo: 'Uni Girls 연습생', group: 'league' },
+  { id: 'kbo_hanwha_past', labelZh: '曾效力 KBO 韓華鷹', labelKo: '전 KBO 한화 이글스', group: 'league' },
   { id: 'uni_girls', labelZh: '統一獅 Uni Girls', labelKo: '퉁이 라이온즈', group: 'league' },
   { id: 'tokki_cutie', labelZh: '伊斯特 Tokki Cutie', labelKo: '토키 큐티 (배구)', group: 'league' },
   { id: 'kbo_kia', labelZh: 'KBO 起亞虎', labelKo: 'KBO KIA 타이거즈', group: 'league' },
@@ -33,13 +35,13 @@ export const MEMBER_TRAIT_MAP: Record<string, string[]> = {
   shen: ['dragon_beauties', 'ace_viva'],
   ning: ['dragon_beauties', 'tokki_cutie', 'audition', 'perf_arts'],
   kelly: ['tokki_cutie', 'dance_pro', 'perf_arts'],
-  yuna: ['uni_girls', 'perf_arts'],
+  yuna: ['uni_girls_trainee', 'perf_arts'],
   peichen: ['dragon_beauties', 'dance_pro', 'perf_arts', 'ace_viva'],
   eva: ['captain', 'audition', 'perf_arts'],
   yipei: ['audition', 'ace_viva'],
   zi: ['perf_arts'],
-  saebyeol: ['kr_seven', 'tokki_cutie', 'kbo_hanwha'],
-  baixuan: ['new_2627', 'tokki_cutie'],
+  saebyeol: ['kr_seven', 'tokki_cutie', 'kbo_hanwha_past'],
+  baixuan: ['new_2627'],
   nabi: ['new_2627'],
   anqi: ['new_2627', 'uni_girls'],
   minseo: ['kr_seven', 'new_2627', 'kbo_kia', 'audition'],

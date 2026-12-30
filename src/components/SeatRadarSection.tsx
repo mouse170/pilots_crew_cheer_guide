@@ -135,7 +135,7 @@ export const SeatRadarSection: React.FC<SeatRadarSectionProps> = ({
     [seatSelection]
   );
 
-  // Evaluate EVERY first-half stationed member (plus active MCs stationed at P)
+  // Evaluate EVERY first-half stationed member (plus the MC (若潼 only) stationed at N)
   const evaluations: MemberSightEvaluation[] = useMemo(() => {
     const list: MemberSightEvaluation[] = [];
     const stationedSet = new Set<string>();
