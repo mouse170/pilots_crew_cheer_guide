@@ -60,7 +60,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     crossLeagueZh: '中華職棒 樂天桃猿 Rakuten Girls',
     crossLeagueKo: 'CPBL 라쿠텐 몽키스 Rakuten Girls',
     portraitUrl: './images/members/tanya.webp?v=kv4',
-    avatarUrl: './images/avatars/tanya.webp?v=kv4',
+    avatarUrl: './images/members/tanya.webp?v=kv5',
   },
   {
     id: 'umia',
@@ -80,7 +80,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioZh: '2021-22 賽季創隊成員，MM POPPER 職業舞團與街舞老師，擅長 Popping 機械舞。綽號「羊肉爐小公主」「領航猿王心凌」，因欣賞球員陳則語選 3 號；2024-25 任副隊長、2025-26 升任隊長（2026-27 續任與否未見官方公布）。',
     bioKo: '2021-22 시즌부터 활동 중인 원년 핵심 멤버이자 스트릿 댄스 강사입니다.',
     portraitUrl: './images/members/umia.webp?v=kv4',
-    avatarUrl: './images/avatars/umia.webp?v=kv4',
+    avatarUrl: './images/members/umia.webp?v=kv5',
   },
   {
     id: 'shen',
@@ -102,7 +102,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     crossLeagueZh: '味全龍 Dragon Beauties / 臺中連莊 ACE VIVA',
     crossLeagueKo: 'CPBL Dragon Beauties / 배구 Ace Viva',
     portraitUrl: './images/members/shen.webp?v=kv4',
-    avatarUrl: './images/avatars/shen.webp?v=kv4',
+    avatarUrl: './images/members/shen.webp?v=kv5',
   },
   {
     id: 'ning',
@@ -124,7 +124,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     crossLeagueZh: '中華職棒 味全龍小龍女 / 排球 Tokki Cutie',
     crossLeagueKo: 'CPBL Dragon Beauties / 배구 Tokki Cutie',
     portraitUrl: './images/members/ning.webp?v=kv4',
-    avatarUrl: './images/avatars/ning.webp?v=kv4',
+    avatarUrl: './images/members/ning.webp?v=kv5',
   },
   {
     id: 'kelly',
@@ -146,7 +146,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     crossLeagueZh: '台灣職業排球 臺北伊斯特 Tokki Cutie',
     crossLeagueKo: '대만 프로배구 타이베이 이스트 Tokki Cutie',
     portraitUrl: './images/members/kelly.webp?v=kv4',
-    avatarUrl: './images/avatars/kelly.webp?v=kv4',
+    avatarUrl: './images/members/kelly.webp?v=kv5',
   },
   {
     id: 'yuna',
@@ -168,7 +168,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     crossLeagueZh: '排球 桃氣女孩 / 統一獅 Uni Girls 練習生',
     crossLeagueKo: '배구 타오치 걸스 / CPBL Uni Girls 연습생',
     portraitUrl: './images/members/yuna.webp?v=kv4',
-    avatarUrl: './images/avatars/yuna.webp?v=kv4',
+    avatarUrl: './images/members/yuna.webp?v=kv5',
   },
   {
     id: 'peichen',
@@ -190,7 +190,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     crossLeagueZh: '味全龍 Dragon Beauties / 臺中連莊 Ace Viva',
     crossLeagueKo: 'CPBL Dragon Beauties / 배구 Ace Viva',
     portraitUrl: './images/members/peichen.webp?v=kv4',
-    avatarUrl: './images/avatars/peichen.webp?v=kv4',
+    avatarUrl: './images/members/peichen.webp?v=kv5',
   },
   {
     id: 'eva',
@@ -210,7 +210,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioZh: '華岡藝校、臺北市立大學運動藝術系畢業。6 歲習舞並曾受阿沁培訓約三年，2017 年發行單曲《跳舞去旅行》、2018 年參加《聲林之王》，2024-25 賽季擔任 Pilots Crew 隊長。',
     bioKo: '화강예술고·타이베이시립대 출신으로 오디션 프로그램 참가 및 음원 발표 경력이 있습니다.',
     portraitUrl: './images/members/eva.webp?v=kv4',
-    avatarUrl: './images/avatars/eva.webp?v=kv4',
+    avatarUrl: './images/members/eva.webp?v=kv5',
   },
   {
     id: 'yipei',
@@ -232,7 +232,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     crossLeagueZh: '台灣職業排球 臺中連莊 Ace Viva',
     crossLeagueKo: '대만 프로배구 타이중 롄좡 Ace Viva',
     portraitUrl: './images/members/yipei.webp?v=kv4',
-    avatarUrl: './images/avatars/yipei.webp?v=kv4',
+    avatarUrl: './images/members/yipei.webp?v=kv5',
   },
   {
     id: 'zi',
@@ -252,7 +252,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioZh: '私立樹德家商表演藝術科畢業，曾任 Willy 簡嘉彣〈你納欸離開〉MV 女主角；加入前為抖音人氣網紅，媒體稱號「忙內洋娃娃」。',
     bioKo: '공연예술 전공 및 뮤직비디오 주연 경력을 바탕으로 에너지 넘치는 응원을 선보입니다.',
     portraitUrl: './images/members/zi.webp?v=kv4',
-    avatarUrl: './images/avatars/zi.webp?v=kv4',
+    avatarUrl: './images/members/zi.webp?v=kv5',
   },
   {
     id: 'saebyeol',
@@ -274,7 +274,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     crossLeagueZh: '台灣職業排球 臺北伊斯特 Tokki Cutie',
     crossLeagueKo: '대만 프로배구 타이베이 이스트 Tokki Cutie',
     portraitUrl: './images/members/saebyeol.webp?v=kv4',
-    avatarUrl: './images/avatars/saebyeol.webp?v=kv4',
+    avatarUrl: './images/members/saebyeol.webp?v=kv5',
   },
   {
     id: 'baixuan',
@@ -294,7 +294,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioZh: '曾為企排新北中纖 Power Me Girls 與臺北伊斯特 Tokki Cutie 成員，2026-27 賽季強勢加盟 Pilots Crew。',
     bioKo: '대만 배구 치어리딩 경험을 바탕으로 2026-27 시즌 Pilots Crew에 합류했습니다.',
     portraitUrl: './images/members/baixuan.webp?v=kv4',
-    avatarUrl: './images/avatars/baixuan.webp?v=kv4',
+    avatarUrl: './images/members/baixuan.webp?v=kv5',
   },
   {
     id: 'nabi',
@@ -314,7 +314,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioZh: '2025-26 曾為臺中連莊小魔女及洋基女孩成員，2026-27 賽季轉戰桃園巨蛋加入 Pilots Crew。',
     bioKo: '프로배구 및 농구 치어리딩 경력을 거쳐 2026-27 시즌 Pilots Crew에 합류했습니다.',
     portraitUrl: './images/members/nabi.webp?v=kv4',
-    avatarUrl: './images/avatars/nabi.webp?v=kv4',
+    avatarUrl: './images/members/nabi.webp?v=kv5',
   },
   {
     id: 'anqi',
@@ -336,7 +336,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     crossLeagueZh: '中華職棒 統一 7-ELEVEn 獅 Uni Girls',
     crossLeagueKo: 'CPBL 퉁이 라이온즈 Uni Girls',
     portraitUrl: './images/members/anqi.webp?v=kv4',
-    avatarUrl: './images/avatars/anqi.webp?v=kv4',
+    avatarUrl: './images/members/anqi.webp?v=kv5',
   },
   {
     id: 'minseo',
@@ -358,7 +358,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     crossLeagueZh: '韓國職棒 起亞虎啦啦隊',
     crossLeagueKo: 'KBO KIA 타이거즈 치어리더',
     portraitUrl: './images/members/minseo.webp?v=kv4',
-    avatarUrl: './images/avatars/minseo.webp?v=kv4',
+    avatarUrl: './images/members/minseo.webp?v=kv5',
   },
   {
     id: 'dabin',
@@ -380,7 +380,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     crossLeagueZh: '韓國職棒 起亞虎啦啦隊',
     crossLeagueKo: 'KBO KIA 타이거즈 치어리더',
     portraitUrl: './images/members/dabin.webp?v=kv4',
-    avatarUrl: './images/avatars/dabin.webp?v=kv4',
+    avatarUrl: './images/members/dabin.webp?v=kv5',
   },
   {
     id: 'seoyoon',
@@ -402,7 +402,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     crossLeagueZh: '韓國職棒 韓華鷹啦啦隊',
     crossLeagueKo: 'KBO 한화 이글스 치어리더',
     portraitUrl: './images/members/seoyoon.webp?v=kv4',
-    avatarUrl: './images/avatars/seoyoon.webp?v=kv4',
+    avatarUrl: './images/members/seoyoon.webp?v=kv5',
   },
   {
     id: 'miji',
@@ -424,7 +424,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     crossLeagueZh: 'KBO 未來聯盟 蔚山鯨魚啦啦隊',
     crossLeagueKo: 'KBO 퓨처스리그 울산 웨일즈',
     portraitUrl: './images/members/miji.webp?v=kv4',
-    avatarUrl: './images/avatars/miji.webp?v=kv4',
+    avatarUrl: './images/members/miji.webp?v=kv5',
   },
   {
     id: 'hyohee',
@@ -446,7 +446,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     crossLeagueZh: '歷屆：大田韓亞市民／光州 AI Peppers／水原 FC',
     crossLeagueKo: '경력: 대전 하나 시티즌·광주 AI 페퍼스·수원 FC',
     portraitUrl: './images/members/hyohee.webp?v=kv4',
-    avatarUrl: './images/avatars/hyohee.webp?v=kv4',
+    avatarUrl: './images/members/hyohee.webp?v=kv5',
   },
   {
     id: 'minsol',
@@ -466,7 +466,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioZh: '韓文名 김민솔，2026-27 賽季正式加盟 Pilots Crew，以亮眼笑容與節奏感在桃園巨蛋展現強大魅力。',
     bioKo: '2026-27 시즌 Pilots Crew에 합류해 밝은 미소와 리듬감으로 팬들과 소통합니다.',
     portraitUrl: './images/members/minsol.webp?v=kv4',
-    avatarUrl: './images/avatars/minsol.webp?v=kv4',
+    avatarUrl: './images/members/minsol.webp?v=kv5',
   },
   {
     id: 'elsa',
@@ -486,7 +486,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioZh: '2025 年 9 月加入成為 Pilots Crew 實習空姐（練習生），歷經一季磨練後於 2026 年 10 月正式轉正登板。',
     bioKo: '2025년 9월 연습생으로 합류해 2026년 10월 정식 멤버로 승격했습니다.',
     portraitUrl: './images/members/elsa.webp?v=kv4',
-    avatarUrl: './images/avatars/elsa.webp?v=kv4',
+    avatarUrl: './images/members/elsa.webp?v=kv5',
   },
   {
     id: 'weiwei',
@@ -506,7 +506,7 @@ export const MEMBERS: PilotsCrewMember[] = [
     bioZh: '2025 年 9 月 23 日以「實習空姐」加入，2026 年 10 月 15 日轉正。官方人設「冰山女神」，冷艷外表下具備極強的舞台能量。',
     bioKo: '2025년 9월 연습생 합류 후 2026년 10월 정식 멤버로 승격해 K구역에서 활약합니다.',
     portraitUrl: './images/members/weiwei.webp?v=kv4',
-    avatarUrl: './images/avatars/weiwei.webp?v=kv4',
+    avatarUrl: './images/members/weiwei.webp?v=kv5',
   },
 ];
 

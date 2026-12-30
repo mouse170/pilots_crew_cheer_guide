@@ -17,7 +17,8 @@ export const MemberPortrait: React.FC<MemberPortraitProps> = ({
   priority = false,
 }) => {
   const [failed, setFailed] = useState(false);
-  const src = variant === 'avatar' ? member.avatarUrl : member.portraitUrl;
+  const [usePortrait, setUsePortrait] = useState(false);
+  const src = variant === 'avatar' && !usePortrait ? member.avatarUrl : member.portraitUrl;
 
   if (failed) {
     return (
@@ -36,7 +37,7 @@ export const MemberPortrait: React.FC<MemberPortraitProps> = ({
       alt={alt ?? `${member.nameZh} #${member.number}`}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
-      onError={() => setFailed(true)}
+      onError={() => (variant === 'avatar' && !usePortrait ? setUsePortrait(true) : setFailed(true))}
       className={`object-cover ${className}`}
       style={
         variant === 'portrait' && member.portraitPosition
