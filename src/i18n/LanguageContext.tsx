@@ -12,7 +12,7 @@ const DICT = {
     navSchedule: '主場班表',
     heroTitle: 'Pilots Crew 桃園巨蛋應援指南',
     heroSubtitle:
-      '點選桃園巨蛋座位區並切換攝影器材，即時檢視上半場啦啦隊視野黃金區與 22 位全體成員圖鑑。',
+      '點選桃園巨蛋座位區並切換攝影器材，即時檢視上半場啦啦隊視野黃金區與 22 位成員圖鑑（MC 1 位、台籍 14 位、韓籍 7 位）。',
     heroCta: '啟動座位視野雷達',
     radarHeading: '桃園巨蛋上半場座位視野雷達',
     radarLead:
@@ -34,7 +34,7 @@ const DICT = {
     mobileStripTitle: '面前焦點與主推相對視野',
     oshiRadarTitle: '我的主推距離追蹤',
     noOshiOnDuty: '您收藏的主推未排入本場上半場站位，可於下方圖鑑點選愛心加入主推。',
-    notInFirstHalfTitle: '本場未列入上半場站位／MC 成員',
+    notInFirstHalfTitle: '本場未列入上半場站位成員',
     allStationListTitle: '全場上半場站位視角評估（依綜合視野排序）',
     legendGreen: '綠燈 · 黃金好拍',
     legendYellow: '黃燈 · 安全可拍',
@@ -43,7 +43,7 @@ const DICT = {
     legendCheerZone: '應援區',
     rosterHeading: 'Pilots Crew 全體成員圖鑑',
     rosterLead:
-      '完整收錄 2026–27 賽季 22 位現役與應援成員（含韓籍七仙女），支援主推收藏、本月壽星篩選與官方 IG 直達。',
+      '完整收錄 2026–27 賽季 22 位成員（MC 1 位、台籍 14 位、韓籍 7 位），支援主推收藏、本月壽星篩選與官方 IG 直達。',
     filterAll: '全部成員',
     filterMc: 'MC',
     filterTw: '台籍成員',
@@ -80,7 +80,7 @@ const DICT = {
     modalBirthday: '出生月日',
     modalCrossLeague: '同步／歷屆跨聯盟',
     modalCurrentStation: '目前選擇場次上半場站位',
-    modalNotAssigned: '未排入本場上半場站位（或擔任 MC）',
+    modalNotAssigned: '未排入本場上半場站位',
     modalZoneSuffix: '區應援',
     courtsideTurnTip: '提醒：您選擇的場邊席位於應援區前方，啦啦隊就在身後近距離位置，拍攝時需回頭轉身。',
   },

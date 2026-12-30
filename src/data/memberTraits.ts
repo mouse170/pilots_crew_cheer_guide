@@ -15,6 +15,7 @@ export const MEMBER_TRAITS: MemberTraitDef[] = [
 
   // Cross-League Relationships
   { id: 'dragon_beauties', labelZh: '味全龍小龍女', labelKo: '웨이취안 드래곤즈', group: 'league' },
+  { id: 'ace_viva', labelZh: '臺中連莊 ACE VIVA', labelKo: 'ACE VIVA', group: 'league' },
   { id: 'uni_girls', labelZh: '統一獅 Uni Girls', labelKo: '퉁이 라이온즈', group: 'league' },
   { id: 'tokki_cutie', labelZh: '伊斯特 Tokki Cutie', labelKo: '토키 큐티 (배구)', group: 'league' },
   { id: 'kbo_kia', labelZh: 'KBO 起亞虎', labelKo: 'KBO KIA 타이거즈', group: 'league' },
@@ -29,13 +30,13 @@ export const MEMBER_TRAITS: MemberTraitDef[] = [
 export const MEMBER_TRAIT_MAP: Record<string, string[]> = {
   tanya: ['mc', 'perf_arts'],
   umia: ['captain', 'dance_pro'],
-  shen: ['dragon_beauties', 'uni_girls'],
+  shen: ['dragon_beauties', 'ace_viva'],
   ning: ['dragon_beauties', 'tokki_cutie', 'audition', 'perf_arts'],
   kelly: ['tokki_cutie', 'dance_pro', 'perf_arts'],
   yuna: ['uni_girls', 'perf_arts'],
-  peichen: ['dragon_beauties', 'dance_pro', 'perf_arts'],
+  peichen: ['dragon_beauties', 'dance_pro', 'perf_arts', 'ace_viva'],
   eva: ['captain', 'audition', 'perf_arts'],
-  yipei: ['audition'],
+  yipei: ['audition', 'ace_viva'],
   zi: ['perf_arts'],
   saebyeol: ['kr_seven', 'tokki_cutie', 'kbo_hanwha'],
   baixuan: ['new_2627', 'tokki_cutie'],

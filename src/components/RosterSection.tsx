@@ -262,7 +262,7 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
             : '目前沒有符合條件的成員。'}
         </div>
       ) : (
-        <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3.5 lg:gap-4 xl:grid-cols-4 xl:gap-5">
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-3.5 lg:gap-4 xl:grid-cols-4 xl:gap-5">
           {filteredMembers.map((member) => {
             const isFav = favoriteIds.includes(member.id);
             const isBday = member.birthMonth === currentMonth;
@@ -388,7 +388,7 @@ export const RosterSection: React.FC<RosterSectionProps> = ({
                               prev === trait.id ? null : trait.id
                             );
                           }}
-                          className={`max-w-full truncate rounded-md border px-1.5 py-0.5 xl:px-2.5 xl:py-1 text-[9px] sm:text-[10px] xl:text-xs font-medium ui-transition cursor-pointer ${
+                          className={`max-w-full truncate rounded-md border px-1.5 py-0.5 xl:px-2.5 xl:py-1 text-[13px] font-medium ui-transition cursor-pointer ${
                             isTagActive
                               ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
                               : 'border-[var(--border)] bg-[var(--content)]/70 text-[var(--muted-foreground)] hover:border-[var(--primary)]/60 hover:text-[var(--primary)]'

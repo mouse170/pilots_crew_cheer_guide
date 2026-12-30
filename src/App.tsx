@@ -5,7 +5,6 @@ import {
   FIRST_HALF_STATION_MATCHES,
   getMemberStationZone,
 } from './data/schedule';
-import { ArenaParallaxHero } from './components/ArenaParallaxHero';
 import { SeatRadarSection } from './components/SeatRadarSection';
 import { RosterSection } from './components/RosterSection';
 import { ScheduleSection } from './components/ScheduleSection';
@@ -120,7 +119,6 @@ export const App: React.FC = () => {
 
   return (
     <div className="bg-[var(--background)] text-[var(--foreground)]">
-      <ArenaParallaxHero onJumpToRadar={scrollToRadar} />
 
       <main>
         <SeatRadarSection

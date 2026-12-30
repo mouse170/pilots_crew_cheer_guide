@@ -1,6 +1,6 @@
 # Pilots Crew 設計系統規範（DESIGN.md）
 
-依循 `stitch-design`、`gemini-frontend-design` 與 `nano-banana-parallax` 規範，還原 2026–27 賽季桃園璞園領航猿啦啦隊 **Pilots Crew** 官方航廈日光主視覺風格。
+依循 `stitch-design`、`gemini-frontend-design` 規範，還原 2026–27 賽季桃園璞園領航猿啦啦隊 **Pilots Crew** 官方航廈日光主視覺風格。
 
 ## 1. 視覺氛圍與色彩標定（Color Calibration）
 
